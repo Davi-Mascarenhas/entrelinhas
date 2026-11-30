@@ -1,6 +1,6 @@
 # Atualizações manuais
 
-A 2.4.3-rc.1 está no canal de prévias; a 2.4.2 permanece no canal estável. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas no Linux e no Windows. [Relatório da prévia](validation-2.4.3-rc.1.md).
+A 2.4.3 estável está disponível nos canais `stable` e `preview`, incluindo a atualização de quem instalou a 2.4.3-rc.1. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas para futuras prévias. [Relatório da versão estável](validation-2.4.3.md).
 
 Em **Configurações → Sobre**, **Procurar atualização** pede autorização para consultar versões estáveis e pré-releases no GitHub. Recusar não faz requisições. Cada nova consulta exige outra autorização; abrir o app ou as configurações não procura versões automaticamente.
 

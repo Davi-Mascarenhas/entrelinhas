@@ -1,6 +1,6 @@
 # Validação do Entrelinhas no Windows
 
-A [prévia 2.4.3-rc.1](validation-2.4.3-rc.1.md) passou em 58 verificações Windows, incluindo as oito bordas/cantos das imagens, alinhamento dos marcadores e margens persistidas do Zen. [Execução validada](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/45301977277). A promoção à 2.4.3 estável aguarda o teste do usuário.
+A [2.4.3 estável](validation-2.4.3.md), aprovada pelo usuário após a prévia, passou em 58 verificações Windows, incluindo as bordas/cantos das imagens, alinhamento dos marcadores e margens persistidas do Zen. [Execução validada](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/46337773709).
 
 O instalador é x64 e ainda não possui assinatura Authenticode. Os pacotes de atualização possuem assinatura criptográfica própria. O workflow `Windows installer` executa testes em Windows Server 2025 com WebView2. Ele publica o instalador somente como artefato validado quando todo o job passa; logs, capturas do wizard e das telas do app ficam em `windows-test-evidence`. O SHA do commit e os checksums acompanham o artefato.
 
@@ -28,6 +28,6 @@ Para a conferência manual em uma máquina Windows 11, registrar edição/build 
 - [ ] Atualizar/reinstalar com projetos e preferências existentes; confirmar que documentos e padrões foram preservados.
 - [ ] Desinstalar sem apagar dados; confirmar remoção de atalhos/registro e preservação da biblioteca e dos arquivos pessoais, inclusive um arquivo salvo na pasta de instalação.
 
-A publicação segue a validação automatizada dos pacotes finais. O usuário autorizou a 2.4.2 estável após testar a barra de ferramentas e a correção da coluna no Zen. Outras versões durante a avaliação remota permanecem em pré-release até nova autorização. Assinatura Authenticode depende da aprovação e configuração de um provedor; veja a [política de assinatura](code-signing-policy.md). Não adicionar uma exceção permanente de segurança para executar testes.
+A publicação segue a validação automatizada dos pacotes finais. Em 29/11/2026, o usuário aprovou as alterações da 2.4.3-rc.1 e autorizou publicar a 2.4.3 estável. Outras versões durante a avaliação remota permanecem em pré-release até nova autorização. Assinatura Authenticode depende da aprovação e configuração de um provedor; veja a [política de assinatura](code-signing-policy.md). Não adicionar uma exceção permanente de segurança para executar testes.
 
 A suíte também inspeciona o subsistema gráfico do PE e confirma que o processo não possui console. Dois instaladores exclusivos de teste validam a atualização real e o reinício; pacotes adulterados, chave desconhecida e versão adulterada são rejeitados. Os builds de teste nunca são publicados.
