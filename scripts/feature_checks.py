@@ -61,7 +61,14 @@ def exercise(app, output, wait, passed):
     passed('comandos /lista e /tabela nas nove variantes em seis idiomas, teclado/mouse, texto preservado e Esc fecha apenas o menu')
     app.editor('editor.commands.setContent("<p>Cor e escrita.</p>");editor.commands.focus("end");return true');app.reveal()
     if not app.js('return !!document.querySelector(".formatting")'): app.click('[aria-label="Ferramentas de formatação"]')
-    app.editor('editor.chain().focus().selectAll().run();return true')
+    # Seleção pelo mouse, como no uso real; não disputar foco com comandos assíncronos.
+    app.click('.editor-scroll:not(.inactive) .tiptap p');app.paint()
+    app.call('/actions', method='DELETE')
+    point = app.editor('const a=editor.view.coordsAtPos(1),b=editor.view.coordsAtPos(15);return {x:Math.ceil(a.left),end:Math.ceil(b.right)+1,y:Math.floor((a.top+a.bottom)/2)}')
+    app.call('/actions', {'actions':[{'type':'pointer','id':'mouse','parameters':{'pointerType':'mouse'},'actions':[
+        {'type':'pointerMove','origin':'viewport','x':point['x'],'y':point['y']}, {'type':'pause','duration':400},
+        {'type':'pointerDown','button':0}, {'type':'pointerMove','origin':'viewport','x':point['end'],'y':point['y'],'duration':200}, {'type':'pointerUp','button':0}]}]})
+    wait(lambda: app.editor('const {from,to}=editor.state.selection;return !editor.state.selection.empty&&editor.state.doc.textBetween(from,to)==="Cor e escrita."'), 'arraste real seleciona o texto antes da paleta')
     app.click('[aria-label="Cor do texto"]')
     wait(lambda: app.js('return !!document.querySelector(".color-palette")'), 'paleta local')
     assert not app.js('return !!document.querySelector(".modal-backdrop")')
