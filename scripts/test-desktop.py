@@ -172,6 +172,26 @@ class Desktop:
     def editor(self, expression, *args):
         return self.js('const editor=document.querySelector(".editor-scroll:not(.inactive) .tiptap").editor;' + expression, *args)
 
+    def select_text_with_mouse(self):
+        # Para os documentos curtos dos testes de formatação, selecionar pelo
+        # gesto real evita que um focus() assíncrono substitua a seleção da API.
+        self.click('.editor-scroll:not(.inactive) .tiptap p')
+        self.paint()
+        self.call('/actions', method='DELETE')
+        point = self.editor('let from,to;editor.state.doc.descendants((n,p)=>{if(n.isText){from??=p;to=p+n.nodeSize}});const a=editor.view.coordsAtPos(from),b=editor.view.coordsAtPos(to);return {from,to,x:Math.ceil(a.left),y:Math.floor((a.top+a.bottom)/2),endX:Math.ceil(b.right)+1,endY:Math.floor((b.top+b.bottom)/2)}')
+        assert self.js('return arguments[0].x>=0&&arguments[0].endX<innerWidth&&arguments[0].y>=0&&arguments[0].endY<innerHeight', point), point
+        self.call('/actions', {'actions': [{'type': 'pointer', 'id': 'mouse', 'parameters': {'pointerType': 'mouse'}, 'actions': [
+            {'type': 'pointerMove', 'origin': 'viewport', 'x': point['x'], 'y': point['y']},
+            {'type': 'pause', 'duration': 400}, {'type': 'pointerDown', 'button': 0},
+            {'type': 'pointerMove', 'origin': 'viewport', 'x': point['endX'], 'y': point['endY'], 'duration': 200},
+            {'type': 'pointerUp', 'button': 0},
+        ]}]})
+        try:
+            wait(lambda: self.editor('const s=editor.state.selection;return !s.empty&&s.from<=arguments[0]&&s.to>=arguments[1]', point['from'], point['to']), 'seleção real do texto de formatação')
+        except Exception as error:
+            state = self.editor('const s=editor.state.selection;return {selection:s.toJSON(),selected:editor.state.doc.textBetween(s.from,s.to),dom:window.getSelection()?.toString(),composing:editor.view.composing,text:editor.getText()}')
+            raise AssertionError({'gesture': point, 'state': state}) from error
+
     def reveal(self):
         if self.js('return !!document.querySelector(".find-bar")'):
             self.js('document.querySelector(".find-bar").querySelector(".icon-button:last-of-type").click()')

@@ -86,11 +86,11 @@ def exercise(app, output, wait, passed):
 
     lists = [('ordered','<ol start="4"><li><p>Uma ideia</p></li><li><p>Outra ideia</p></li></ol>'),('bullet','<ul><li><p>Uma ideia</p></li><li><p>Outra ideia</p></li></ul>'),('task','<ul data-type="taskList"><li data-type="taskItem" data-checked="false"><p>Uma ideia</p></li><li data-type="taskItem" data-checked="true"><p>Outra ideia</p></li></ul>')]
     for kind, html in lists:
-        app.editor('editor.commands.setContent(arguments[0]);editor.commands.selectAll();return true',html)
+        app.editor('editor.commands.setContent(arguments[0]);return true',html)
         if not app.js('return document.querySelector(arguments[0]).getAttribute("aria-pressed")==="true"', '[aria-label="Ferramentas de formatação"]'): app.click('[aria-label="Ferramentas de formatação"]')
         previous = None
         for alignment, label in [('center','Centralizar'),('right','Alinhar à direita'),('left','Alinhar à esquerda')]:
-            app.editor('editor.commands.selectAll();return true');app.paint()
+            app.select_text_with_mouse()
             wait(lambda:app.js('return !!document.querySelector(arguments[0])','[aria-label="'+label+'"]'),'mostrar alinhamento '+label)
             app.js('document.querySelector(arguments[0]).scrollIntoView({block:"nearest",inline:"center"})', '[aria-label="'+label+'"]')
             app.click('[aria-label="'+label+'"]');app.paint()
