@@ -4,6 +4,6 @@
 - Ao concluir uma versão nova, compilar e executar as verificações apropriadas antes de atualizar a instalação local com `scripts/install-local.sh`. Conferir a versão instalada e o hash do executável.
 - Preservar projetos, preferências e documentos. Não encerrar ou reiniciar uma janela existente que possa conter alterações não salvas. Atualizar o executável para a próxima abertura e avisar quando uma janela aberta ainda estiver executando a versão anterior.
 - Essa preferência não autoriza consultas automáticas à internet pelo aplicativo: a busca de atualizações continua manual e depende da autorização apresentada na interface.
-- O usuário pediu a 2.4.3 em prévia para testar o redimensionamento de imagens, o alinhamento das listas e as margens do Zen. Publicar a 2.4.3-rc.1 como pré-release; promover para a 2.4.3 estável somente após seu teste e nova autorização.
+- Em 29/11/2026, o usuário confirmou que testou e aprovou todas as alterações da 2.4.3-rc.1 e autorizou publicar a 2.4.3 estável. Compilar e validar os pacotes finais antes da publicação. Para versões futuras durante o uso remoto, retomar as pré-releases até nova autorização.
 - Enviar capturas reais das mudanças visuais ao longo do trabalho, usando perfis e documentos de teste para preservar a privacidade. Incluir capturas e resultados na entrega da prévia.
 - Continuar com commits incrementais `uN - descrição curta` e pushes sem force. Publicar a estável autorizada somente com as validações e evidências concluídas.
