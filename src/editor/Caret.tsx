@@ -30,8 +30,28 @@ export function Caret({ editor, enabled }: { editor: Editor; enabled: boolean })
         }
         try {
           const coords = editor.view.coordsAtPos(selection.head)
-          const parent = dom.closest('.editor-scroll')!.getBoundingClientRect()
-          if (coords.bottom < parent.top || coords.top > parent.bottom) {
+          // O cursor é fixo; precisa respeitar também os recortes internos da tabela.
+          const elementAtCaret = editor.view.domAtPos(selection.head)
+          const container =
+            elementAtCaret.node instanceof Element
+              ? elementAtCaret.node
+              : elementAtCaret.node.parentElement
+          const clips = [
+            dom.closest('.editor-scroll')!,
+            container?.closest('.tableWrapper'),
+          ].filter((element): element is Element => Boolean(element))
+          const bounds = clips.map((element) => element.getBoundingClientRect())
+          const left = Math.max(0, ...bounds.map((rect) => rect.left))
+          const right = Math.min(innerWidth, ...bounds.map((rect) => rect.right))
+          const top = Math.max(0, ...bounds.map((rect) => rect.top))
+          const bottom = Math.min(innerHeight, ...bounds.map((rect) => rect.bottom))
+          dom.classList.add('block-ready')
+          if (
+            coords.bottom <= top ||
+            coords.top >= bottom ||
+            coords.left < left ||
+            coords.left >= right
+          ) {
             setRect(null)
             return
           }
@@ -66,9 +86,9 @@ export function Caret({ editor, enabled }: { editor: Editor; enabled: boolean })
           dom.classList.add('block-ready')
           setRect({
             left: coords.left,
-            top: coords.top,
-            width: Math.max(5, width),
-            height: coords.bottom - coords.top,
+            top: Math.max(top, coords.top),
+            width: Math.min(Math.max(5, width), right - coords.left),
+            height: Math.min(bottom, coords.bottom) - Math.max(top, coords.top),
           })
         } catch {
           dom.classList.remove('block-ready')

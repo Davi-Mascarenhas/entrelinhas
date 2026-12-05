@@ -618,8 +618,7 @@ export default function App() {
     link === null,
   )
   const formattingVisible =
-    (!immersive || !preferences.zenHideFormatting) &&
-    (toolbar || selectionToolsVisible || immersive)
+    (!immersive || !preferences.zenHideFormatting) && (toolbar || selectionToolsVisible)
   const tabsVisible = notes.length > 1
   const newTabShortcut = Object.entries(preferences.shortcuts).some(
     ([action, shortcut]) => action !== 'new' && shortcut === 'Ctrl+T',
