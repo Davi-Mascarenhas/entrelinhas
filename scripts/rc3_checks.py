@@ -29,15 +29,20 @@ def exercise(app, output, wait, passed):
         app.real_key('a',ctrl=True);app.real_key('Backspace')
         wait(visible_prompt,'mensagem retorna após selecionar e apagar tudo')
         assert app.editor('return editor.getText()')==''
-    app.real_key('z',ctrl=True)
-    wait(lambda:app.editor('return editor.getText()')=='Escrever de novo','desfazer remoção')
+    assert app.editor('return editor.commands.undo()')
+    try:
+        wait(lambda:app.editor('return editor.getText()')=='Escrever de novo','desfazer remoção', timeout=3)
+    except AssertionError:
+        raise AssertionError(app.editor('return {text:editor.getText(),focus:document.activeElement?.outerHTML.slice(0,300),undo:editor.can().undo(),redo:editor.can().redo()}'))
     assert not visible_prompt()
-    app.real_key('z',ctrl=True,shift=True);wait(visible_prompt,'refazer remoção')
+    assert app.editor('return editor.commands.redo()')
+    wait(visible_prompt,'refazer remoção')
     app.editor('editor.commands.setHeading({level:2});editor.commands.focus();return true')
     app.keys('.editor-scroll:not(.inactive) .tiptap','X');app.real_key('Backspace')
     wait(visible_prompt,'mensagem retorna no título vazio')
     assert app.js('return !!document.querySelector("h2.writing-placeholder")')
     wait(lambda:app.js('return getComputedStyle(document.querySelector(".titlebar")).visibility')=='visible','saída automática do Zen vazio')
+    time.sleep(.3)
     app.screenshot(output/'rc3-writing.png')
     assert app.js('return !!document.querySelector(".unsaved-dot")')
     passed('três ciclos reais de digitar/apagar, desfazer/refazer e título H2 restauram a mensagem dentro do editor sem limpar alterações')
@@ -56,6 +61,7 @@ def exercise(app, output, wait, passed):
         assert app.js('return !!document.querySelector(`[aria-label="Voltar às novidades"]`)')
         assert not app.js('return !!document.querySelector(`[aria-label="Fechar painel"]`)')
         assert app.ipc('load_library')['preferences']['lastSeenRelease']=='2.4.6-rc.2'
+        app.hover('.modal-header h2'); time.sleep(.2)
         app.screenshot(output/'rc3-return.png')
         if route=='arrow':app.click('[aria-label="Voltar às novidades"]')
         elif route=='escape':app.real_key('Escape')

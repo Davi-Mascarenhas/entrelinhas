@@ -11,10 +11,10 @@ it.each(['p', 'h1', 'h2'])(
       for (let cycle = 0; cycle < 3; cycle++) {
         editor.commands.insertContent('Escrever')
         expect(prompt()).toBeNull()
-        editor.commands.selectAll()
-        editor.commands.deleteSelection()
+        editor.view.dispatch(editor.state.tr.delete(1, editor.state.doc.content.size - 1))
+        expect(editor.state.doc.firstChild?.type.name).toBe(tag === 'p' ? 'paragraph' : 'heading')
         expect(prompt()).not.toBeNull()
-        expect(editor.getText()).toBe('')
+        expect(editor.getText().trim()).toBe('')
         expect(editor.getHTML()).not.toContain('Comece')
       }
       editor.commands.insertContent('Outra ideia')

@@ -154,7 +154,7 @@ export function compareReleaseVersions(left: string, right: string) {
 
 export function releaseNewsFor(version: string, since = '', latestOnly = false): NewsPage[] {
   const base = version.split('-')[0].split('+')[0]
-  const preview = version.includes('-')
+  const preview = version.split('+')[0].includes('-')
   const catalog = preview ? previewCatalog : releaseCatalog
   return catalog
     .filter((release) => {
