@@ -46,7 +46,7 @@ describe('novidades acumuladas por versão', () => {
     expect(compareReleaseVersions('2.4.5-beta.1', '2.4.5-rc.1')).toBe(-1)
     expect(compareReleaseVersions('2.4.5+build.1', '2.4.5')).toBe(0)
     expect(releaseNewsFor('2.4.6-rc.3', '2.4.6-rc.2').at(-1)?.release).toBe('2.4.6-rc.3')
-    expect(releaseNewsFor('2.4.6', '2.4.6-rc.3')).toHaveLength(1)
+    expect(releaseNewsFor('2.4.6', '2.4.6-rc.3')).toHaveLength(3)
     expect(releaseNewsFor('2.4.5-rc.1', '2.4.5-rc.1')).toHaveLength(0)
   })
   it('persiste o marco sem perder preferências anteriores e rejeita valores inválidos', () => {
@@ -81,8 +81,19 @@ it('separa cada RC da estável e preserva notas exatas das prévias', () => {
   )
   expect(releaseNewsFor('2.4.6-rc.2', '', true)[0].title).toBe('Seis atmosferas, com mais cor.')
   const stable = releaseNewsFor('2.4.6', '2.4.6-rc.3')
-  expect(stable).toHaveLength(1)
+  expect(stable).toHaveLength(3)
   expect(stable[0].description).not.toContain('prévia')
   expect(stable[0].release).toBe('2.4.6')
   expect(releaseNewsFor('2.4.6-rc.3', '2.4.5').every((p) => p.release.includes('-rc.'))).toBe(true)
+})
+
+it('apresenta a síntese estável desde 2.4.5 ou qualquer RC, sem textos de prévia', () => {
+  for (const since of ['2.4.5', '2.4.6-rc.1', '2.4.6-rc.2', '2.4.6-rc.3']) {
+    const pages = releaseNewsFor('2.4.6', since)
+    expect(pages).toHaveLength(3)
+    expect(pages.every((p) => p.release === '2.4.6')).toBe(true)
+    expect(pages.map((p) => p.description).join(' ')).not.toMatch(/prévia|\bRC\b|beta/)
+    expect(pages.every((p) => p.image?.includes('/news/stable-2.4.6-'))).toBe(true)
+  }
+  expect(releaseNewsFor('2.4.6', '', true)).toHaveLength(3)
 })

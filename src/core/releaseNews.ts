@@ -60,10 +60,26 @@ export const releaseCatalog = [
       {
         title: 'Seis atmosferas para suas palavras.',
         description:
-          'Carmim traz um vermelho profundo; Pride combina ameixa, lavanda e detalhes de arco-íris; Maré ilumina a escrita em azul e verde-mar. Seus temas anteriores continuam aqui.',
+          'Carmim aquece a tela em vermelho profundo; Pride celebra com arco-íris pixelado e detalhes coloridos; Maré traz uma luz azul suave. Escolha entre seis atmosferas.',
         action: 'themes',
-        image: '/news/themes-2.4.6.png',
+        image: '/news/stable-2.4.6-themes.png',
         label: 'Escolher meu tema',
+      },
+      {
+        title: 'Explore e volte ao seu ritmo.',
+        description:
+          'Experimente as configurações e retome esta apresentação pela seta, por Esc ou clicando fora. Você pode rever as novidades quando quiser em Configurações → Sobre.',
+        action: 'themes',
+        image: '/news/stable-2.4.6-return.png',
+        label: 'Explorar a aparência',
+      },
+      {
+        title: 'Cada ideia merece um novo começo.',
+        description:
+          'Seu espaço continua pronto para a próxima ideia. Ao esvaziar um parágrafo ou título, a mensagem para começar reaparece, sem alterar a formatação ou o histórico.',
+        action: 'zen',
+        image: '/news/stable-2.4.6-writing.png',
+        label: 'Experimentar o editor',
       },
     ],
   },
