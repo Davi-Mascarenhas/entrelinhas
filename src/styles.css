@@ -125,18 +125,18 @@
 }
 :root[data-theme='tide'],
 .theme-preview.tide {
-  --bg: #eef4f6;
-  --surface: #f9fbfc;
-  --sidebar: #e2ebef;
-  --text: #233d47;
-  --muted: #526d79;
-  --faint: #68838e;
-  --border: #c6d6dd;
-  --hover: #d5e2e8;
-  --accent: #2b6979;
+  --bg: #edf3f8;
+  --surface: #f8fbfd;
+  --sidebar: #e0e9f1;
+  --text: #233c49;
+  --muted: #526c7b;
+  --faint: #68828f;
+  --border: #c5d4df;
+  --hover: #d3e0eb;
+  --accent: #2c677d;
   --accent-text: #fff;
-  --accent-soft: #d4e5eb;
-  --selection: #79aebd66;
+  --accent-soft: #d2e3ed;
+  --selection: #79aabd66;
   --shadow: 0 20px 80px #25434b26;
   --danger: #a43e42;
 }
@@ -175,6 +175,39 @@
   background:
     var(--pride-spectrum) right / 48px 2px no-repeat,
     linear-gradient(var(--border), var(--border));
+}
+
+:root[data-theme='pride']
+  :is(
+    .settings-nav button.selected,
+    .theme-choice.selected,
+    .cursor-choice.selected,
+    .toolbar-choices > button.selected
+  ) {
+  position: relative;
+}
+:root[data-theme='pride']
+  :is(
+    .settings-nav button.selected,
+    .theme-choice.selected,
+    .cursor-choice.selected,
+    .toolbar-choices > button.selected
+  )::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: inset(0 calc(100% - 3px) 0 0);
+  background: linear-gradient(
+    180deg,
+    #ed919f 0% 16.66%,
+    #eeb583 16.66% 33.33%,
+    #e6d68e 33.33% 50%,
+    #91c7a3 50% 66.66%,
+    #8bb9e4 66.66% 83.33%,
+    #c5a5e8 83.33% 100%
+  );
+  pointer-events: none;
 }
 
 * {

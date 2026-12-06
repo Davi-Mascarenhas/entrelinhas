@@ -61,6 +61,14 @@ def exercise(app, output, wait, passed):
         assert app.js('return document.documentElement.style.colorScheme') == ('light' if theme in ('light','tide') else 'dark')
         assert app.js('return document.querySelectorAll(".theme-choice[aria-pressed=true]").length') == 1
         app.screenshot(output/f'themes-{theme}-settings.png')
+        if theme == 'pride':
+            assert app.js('const s=getComputedStyle(document.querySelector(".settings-nav button.selected"),"::before");return s.pointerEvents==="none"&&s.backgroundImage.includes("gradient")&&s.clipPath!=="none"')
+            app.click('[data-section=editor]')
+            assert app.js('return getComputedStyle(document.querySelector("[data-section=appearance]"),"::before").content') in ('none','normal')
+            assert app.js('return getComputedStyle(document.querySelector("[data-section=editor]"),"::before").backgroundImage.includes("gradient")')
+            app.screenshot(output/'themes-pride-editor-settings.png')
+            app.click('[data-section=appearance]')
+
         app.click('[role=combobox][aria-label="Posição da navegação"]')
         assert app.js('return getComputedStyle(document.querySelector(".select-options")).backgroundColor === getComputedStyle(document.querySelector(".modal")).backgroundColor')
         app.real_key('Escape')
