@@ -6,11 +6,11 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ![Uma pausa para escrever no Entrelinhas, em Sépia Noturno](docs/screenshots/theme-sepia.png)
 
-[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.6](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6)
+[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.7](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.7)
 
 ## Encontre seu ritmo
 
-- **Escreva com calma.** O modo Zen recolhe a navegação ao digitar. Esc traz os controles de volta; as ferramentas podem ficar embaixo ou na lateral.
+- **Escreva com calma.** A lateral começa recolhida a cada abertura. O modo Zen recolhe a navegação ao digitar. Esc traz os controles de volta; as ferramentas podem ficar embaixo ou na lateral.
 - **Dê forma às ideias.** Títulos, listas, tarefas, tabelas, imagens redimensionáveis e vinte comandos ao digitar `/`.
 - **Organize sem mover seus arquivos.** Projetos reúnem referências a documentos em qualquer pasta. Guias mantêm várias notas à mão.
 - **Ajuste seu espaço.** Temas, fontes, margens, zoom e atalhos personalizáveis. Nove variantes em seis idiomas.
