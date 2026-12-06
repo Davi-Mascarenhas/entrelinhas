@@ -68,7 +68,7 @@ class Desktop:
         library = wait(lambda: self.ipc('load_library'), 'SQLite')
         stored_theme = library['preferences'].get('theme', 'light')
         wait(lambda: self.js('return document.documentElement.dataset.theme') == stored_theme, 'aplicar preferências carregadas')
-        needs_choice = not library['preferences'].get('themeChosen', stored_theme in ('light', 'dark', 'sepia') and 'theme' in library['preferences'])
+        needs_choice = not library['preferences'].get('themeChosen', stored_theme in ('light', 'dark', 'sepia', 'carmine', 'pride', 'tide') and 'theme' in library['preferences'])
         needs_welcome = not library['preferences'].get('onboardingCompleted', not needs_choice)
         if needs_welcome:
             wait(lambda: self.js('return !!document.querySelector(".welcome-modal")'), 'apresentação inicial')
@@ -291,7 +291,7 @@ def native_chooser(data_home, filename=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression'], default='all')
+    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression','themes'], default='all')
     parser.add_argument('--binary', default='src-tauri/target/debug/entrelinhas')
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
@@ -329,6 +329,16 @@ def main():
             print('OK · ' + name, flush=True)
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'WebDriver')
+            if args.batch == 'themes':
+                app.start(choose_theme=False)
+                from theme_checks import exercise
+                exercise(app, output, wait, passed)
+                (output.parent / 'desktop-results.json').write_text(json.dumps({
+                    'passed':len(results), 'checks':results, 'batch':'themes',
+                    'version':app.ipc('plugin:app|version'), 'sha256':hashlib.sha256((root/args.binary).read_bytes()).hexdigest(),
+                    'engine':'Tauri 2 / WebKitGTK', 'developmentServer':app.js('return location.origin.includes("1420")'),
+                },ensure_ascii=False,indent=2))
+                return
             first_file = downloads / 'Primeiro arquivo.md'
             first_file.write_text('# Primeiro documento\n\nAberto pelo sistema.', encoding='utf-8')
             app.start(choose_theme=False, launch_args=[str(first_file)])
@@ -343,7 +353,7 @@ def main():
             assert 'Etapa 2 de 4' in app.js('return document.querySelector(".welcome-modal").innerText')
             app.screenshot(output / 'welcome.png')
             app.click('.welcome-actions .primary')
-            assert app.js('return document.querySelectorAll(".welcome-modal .theme-choice").length') == 3
+            assert app.js('return document.querySelectorAll(".welcome-modal .theme-choice").length') == 6
             app.screenshot(output / 'welcome-theme.png')
             app.click('[aria-label="Usar tema Sépia Noturno"]')
             wait(lambda: app.ipc('load_library')['preferences'].get('themeChosen'), 'persistir escolha inicial')

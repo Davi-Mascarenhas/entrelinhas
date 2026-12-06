@@ -5,7 +5,7 @@ on:
       validation_scope:
         description: 'Testes: suíte completa ou novidades da versão'
         type: choice
-        options: [all, news]
+        options: [all, news, themes]
         default: all
   push:
     branches: [main]
@@ -27,6 +27,7 @@ on:
       - 'scripts/image_list_zen_checks.py'
       - 'scripts/window_table_checks.py'
       - 'scripts/news_checks.py'
+      - 'scripts/theme_checks.py'
       - 'scripts/update_checks.py'
       - 'scripts/windows_update_checks.py'
       - 'scripts/check-windows-subsystem.py'
@@ -71,10 +72,10 @@ jobs:
       - run: npm ci
       - name: Frontend checks
         run: |
-          if ($env:ENTRELINHAS_TEST_BATCH -eq 'news') {
+          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes')) {
             npx tsc -b
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts
+            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx
           } else {
             npm run check
           }
@@ -82,7 +83,7 @@ jobs:
           npm run format:check
       - name: Rust checks on Windows
         run: |
-          if ($env:ENTRELINHAS_TEST_BATCH -eq 'news') {
+          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes')) {
             cargo test --manifest-path src-tauri/Cargo.toml --lib database::tests::projects_keep_external_files_and_no_drafts --locked
           } else {
             cargo test --manifest-path src-tauri/Cargo.toml --lib --locked
@@ -102,7 +103,7 @@ jobs:
         run: python scripts/check-windows-subsystem.py src-tauri/target/release/entrelinhas.exe
       - name: Cache compiled Windows dependencies before GUI tests
         uses: actions/cache/save@v4
-        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.rust-cache.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH == 'all' && steps.rust-cache.outputs.cache-hit != 'true'
         with:
           path: |
             ~/.cargo/registry
@@ -111,7 +112,7 @@ jobs:
           key: windows-cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
       - name: Restore isolated updater fixtures for identical app sources
         id: updater-fixtures
-        if: env.ENTRELINHAS_TEST_BATCH != 'news'
+        if: env.ENTRELINHAS_TEST_BATCH == 'all'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -121,10 +122,10 @@ jobs:
             artifacts/update-fixtures/test.key.pub
           key: windows-updater-fixtures-v1-${{ hashFiles('src/**', 'public/**', 'assets/**', 'src-tauri/src/**', 'src-tauri/Cargo.*', 'src-tauri/build.rs', 'src-tauri/*.json', 'src-tauri/capabilities/**', 'src-tauri/windows/**', 'src-tauri/icons/**', 'src-tauri/resources/**', 'package*.json', 'vite.config.ts', 'tsconfig.json', 'scripts/build-update-fixtures.py') }}
       - name: Build isolated updater test installers
-        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.updater-fixtures.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH == 'all' && steps.updater-fixtures.outputs.cache-hit != 'true'
         run: python scripts/build-update-fixtures.py
       - name: Cache disposable fixtures without private keys
-        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.updater-fixtures.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH == 'all' && steps.updater-fixtures.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |

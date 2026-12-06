@@ -132,7 +132,7 @@ def webview_driver(output):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['all','news'], default='all')
+    parser.add_argument('--batch', choices=['all','news','themes'], default='all')
     parser.add_argument('--installer', required=True, type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/windows')
     args = parser.parse_args()
@@ -185,6 +185,19 @@ def main():
         txt.write_text('**Texto literal** 日本語', encoding='utf-8')
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'Edge WebDriver')
+            if args.batch == 'themes':
+                app.start()
+                assert app.ipc('plugin:app|version') == version
+                from theme_checks import exercise
+                exercise(app, output, wait, passed)
+                assert defaults_snapshot() == baseline
+                app.close()
+                (output / 'results.json').write_text(json.dumps({
+                    'version':version, 'platform':platform.platform(), 'webview2':runtime_version,
+                    'passed':len(results), 'checks':results, 'batch':'themes',
+                    'installerSha256':hashlib.sha256(installer.read_bytes()).hexdigest(),
+                },ensure_ascii=False,indent=2),encoding='utf-8')
+                return
             if args.batch == 'news':
                 app.start()
                 assert app.ipc('plugin:app|version') == version
