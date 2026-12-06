@@ -31,7 +31,10 @@ def exercise(app, output, wait, passed):
     preferences.update(autoImmersive=False, lastSeenRelease=version, fontSize=19, cursor='hidden')
     app.ipc('save_preferences', preferences=preferences)
     def restart():
-        app.click('.window-controls button:last-child')
+        try:
+            app.click('.window-controls button:last-child')
+        except RuntimeError as error:
+            if 'Session terminated without a reply' not in str(error): raise
         time.sleep(.2)
         app.stop(); app.start()
     restart()
@@ -45,6 +48,11 @@ def exercise(app, output, wait, passed):
     wait(lambda: not app.js('return !!document.querySelector(".writing-hint")'), 'desfazer esconde dica')
     app.editor('editor.commands.redo();return true')
     wait(lambda: app.js('return !!document.querySelector(".writing-hint")'), 'refazer restaura dica')
+    app.click('[aria-label="Modo Zen"]')
+    wait(lambda: app.js('return getComputedStyle(document.querySelector(".titlebar")).visibility') == 'hidden', 'Zen vazio')
+    assert app.js('return getComputedStyle(document.querySelector(".writing-hint")).visibility') == 'visible'
+    app.screenshot(output/'rc2-empty-hint.png')
+    app.real_key('Escape'); app.reveal()
     passed('dica acompanha conteúdo vazio, apagar, desfazer e refazer sem limpar o estado de alterações')
 
     app.editor('editor.commands.setContent(arguments[0]);return true', '''
@@ -141,6 +149,7 @@ def exercise(app, output, wait, passed):
     wait(lambda: app.js('return !!document.querySelector("[data-news-action=themes]")'), 'novidades da atualização')
     assert app.js('return !!document.querySelector(".news-preview")')
     wait(lambda: app.js('const image=document.querySelector(".news-media img");return image&&image.complete&&image.naturalWidth>0'), 'captura atual nas novidades')
+    time.sleep(.6)  # Aguarda a pintura do bitmap no WebKit após o carregamento.
     app.screenshot(output/'rc2-news.png')
     app.click('[data-news-action=themes]')
     assert app.js('return document.querySelectorAll(".settings-content .theme-choice").length') == 6
