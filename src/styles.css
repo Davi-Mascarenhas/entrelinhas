@@ -89,6 +89,97 @@
   --shadow: 0 20px 80px #17130f99;
   --danger: #e29a7f;
 }
+:root[data-theme='carmine'],
+.theme-preview.carmine {
+  --bg: #211619;
+  --surface: #302126;
+  --sidebar: #291b20;
+  --text: #f1dfe1;
+  --muted: #b99aa2;
+  --faint: #96747e;
+  --border: #53343f;
+  --hover: #432b34;
+  --accent: #e7a0ae;
+  --accent-text: #30151d;
+  --accent-soft: #50303b;
+  --selection: #bd607570;
+  --shadow: 0 20px 80px #12080c99;
+  --danger: #ffc18b;
+}
+:root[data-theme='pride'],
+.theme-preview.pride {
+  --bg: #201c26;
+  --surface: #2b2533;
+  --sidebar: #25202d;
+  --text: #eee5f3;
+  --muted: #b0a0bd;
+  --faint: #8e7e9c;
+  --border: #493c55;
+  --hover: #3b3046;
+  --accent: #c5a5e8;
+  --accent-text: #281a37;
+  --accent-soft: #453251;
+  --selection: #ac80d56b;
+  --shadow: 0 20px 80px #100b1799;
+  --danger: #f3a09d;
+}
+:root[data-theme='tide'],
+.theme-preview.tide {
+  --bg: #eef5f4;
+  --surface: #f9fcfb;
+  --sidebar: #e2edec;
+  --text: #233e43;
+  --muted: #526f74;
+  --faint: #68878b;
+  --border: #c6d9d8;
+  --hover: #d5e5e3;
+  --accent: #286c70;
+  --accent-text: #fff;
+  --accent-soft: #d4e8e5;
+  --selection: #79b7bd66;
+  --shadow: 0 20px 80px #254b4926;
+  --danger: #a43e42;
+}
+:root {
+  --pride-spectrum: linear-gradient(
+    90deg,
+    #ed919f 0% 16.66%,
+    #eeb583 16.66% 33.33%,
+    #e6d68e 33.33% 50%,
+    #91c7a3 50% 66.66%,
+    #8bb9e4 66.66% 83.33%,
+    #c5a5e8 83.33% 100%
+  );
+}
+/* Decoração da janela: permanece no Zen, sem interceptar escrita ou cliques. */
+:root[data-theme='pride'] .app::after {
+  content: '';
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  width: 30px;
+  height: 18px;
+  background:
+    var(--pride-spectrum) bottom right / 30px 2px no-repeat,
+    linear-gradient(0deg, #c5a5e8, #8bb9e4, #91c7a3, #e6d68e, #eeb583, #ed919f) bottom right / 2px
+      18px no-repeat;
+  border-bottom-right-radius: 3px;
+  pointer-events: none;
+  z-index: 30;
+}
+:root[data-theme='pride'] .statusbar {
+  padding-right: 54px;
+}
+:root[data-theme='pride'] .settings-content h3::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 14px;
+  background:
+    var(--pride-spectrum) right / 48px 2px no-repeat,
+    linear-gradient(var(--border), var(--border));
+}
+
 * {
   box-sizing: border-box;
 }
@@ -1478,11 +1569,12 @@ p {
 .theme-options,
 .cursor-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 24px;
 }
 .theme-choice {
+  min-width: 0;
   flex-direction: column;
   padding: 7px;
   border: 1px solid var(--border);
@@ -1499,7 +1591,9 @@ p {
   align-items: center;
   gap: 5px;
   font-size: 10px;
-  white-space: nowrap;
+  justify-content: center;
+  flex-wrap: wrap;
+  line-height: 1.5;
   padding-bottom: 4px;
 }
 .theme-preview {
@@ -1521,6 +1615,21 @@ p {
 .theme-preview.sepia {
   background: #29251f;
   color: #e6d4b7;
+}
+.theme-preview.carmine,
+.theme-preview.pride,
+.theme-preview.tide {
+  background: var(--bg);
+  color: var(--text);
+}
+.theme-preview.pride::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 36px;
+  height: 2px;
+  background: var(--pride-spectrum);
 }
 .theme-preview i {
   height: 2px;

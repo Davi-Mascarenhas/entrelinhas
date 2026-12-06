@@ -2,7 +2,7 @@ import type { JSONContent } from '@tiptap/core'
 import type { Language } from '../i18n'
 
 export type DocumentFormat = 'md' | 'txt'
-export type Theme = 'light' | 'dark' | 'sepia'
+export type Theme = 'light' | 'dark' | 'sepia' | 'carmine' | 'pride' | 'tide'
 export type ShortcutAction =
   'new' | 'open' | 'save' | 'saveAs' | 'close' | 'find' | 'replace' | 'immersive' | 'settings'
 

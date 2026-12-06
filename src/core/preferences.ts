@@ -1,4 +1,5 @@
 import type { Preferences } from './types'
+import { themeIds } from './themes'
 import { isLanguage } from '../i18n'
 import { isAssignableShortcut } from './shortcuts'
 
@@ -47,9 +48,9 @@ export function readPreferences(value: unknown): Preferences {
   if (!value || typeof value !== 'object') return result
   const input = value as Record<string, unknown>
   // Uma instalação anterior já pode ter escolhido seu tema antes desta opção existir.
-  result.themeChosen = ['light', 'dark', 'sepia'].includes(input.theme as string)
-  const choices = {
-    theme: ['light', 'dark', 'sepia'],
+  result.themeChosen = themeIds.some((theme) => theme === input.theme)
+  const choices: Record<string, readonly string[]> = {
+    theme: [...themeIds],
     cursor: ['block', 'thin', 'hidden'],
     defaultFormat: ['md', 'txt'],
     fontFamily: ['serif', 'sans', 'mono'],

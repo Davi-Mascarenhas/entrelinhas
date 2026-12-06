@@ -87,13 +87,16 @@ describe('primeira escolha de tema', () => {
     expect(readPreferences({}).themeChosen).toBe(false)
     expect(readPreferences({}).onboardingCompleted).toBe(false)
   })
-  it.each(['light', 'dark', 'sepia'])('preserva o tema %s de instalações anteriores', (theme) => {
-    expect(readPreferences({ theme })).toMatchObject({
-      theme,
-      themeChosen: true,
-      onboardingCompleted: true,
-    })
-  })
+  it.each(['light', 'dark', 'sepia', 'carmine', 'pride', 'tide'])(
+    'preserva o tema %s de instalações anteriores',
+    (theme) => {
+      expect(readPreferences({ theme })).toMatchObject({
+        theme,
+        themeChosen: true,
+        onboardingCompleted: true,
+      })
+    },
+  )
   it('respeita uma apresentação ainda não concluída', () => {
     expect(readPreferences({ theme: 'dark', themeChosen: false }).themeChosen).toBe(false)
     expect(

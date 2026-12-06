@@ -1,3 +1,4 @@
+import { themeColorScheme } from './core/themes'
 import {
   useCallback,
   useEffect,
@@ -493,10 +494,10 @@ export default function App() {
   }, [language])
   useEffect(() => {
     document.documentElement.dataset.theme = preferences.theme
-    document.documentElement.style.colorScheme = preferences.theme === 'light' ? 'light' : 'dark'
+    document.documentElement.style.colorScheme = themeColorScheme(preferences.theme)
     if (isTauri())
       void getCurrentWindow()
-        .setTheme(preferences.theme === 'light' ? 'light' : 'dark')
+        .setTheme(themeColorScheme(preferences.theme))
         .catch((error) => notify(errorMessage(error)))
   }, [preferences.theme, notify])
   useZenEscape(preferences.onboardingCompleted && !updateInstalling, () => {

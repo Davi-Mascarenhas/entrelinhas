@@ -44,6 +44,9 @@ it.each([
   ['Claro', 'light'],
   ['Escuro', 'dark'],
   ['Sépia Noturno', 'sepia'],
+  ['Carmim', 'carmine'],
+  ['Pride', 'pride'],
+  ['Maré', 'tide'],
 ])('apresenta boas-vindas, permite escolher %s e recusar o padrão', async (label, theme) => {
   const preview = vi.fn(),
     complete = vi.fn()

@@ -1,5 +1,5 @@
 import { tr } from '../i18n'
-import { Sun, Moon, Coffee } from 'lucide-react'
+import { Sun, Moon, Coffee, Flame, Rainbow, Waves } from 'lucide-react'
 import type { Theme } from '../core/types'
 
 const themes = [
@@ -10,6 +10,24 @@ const themes = [
     label: 'Sépia Noturno',
     icon: Coffee,
     description: 'Tons quentes para escrever com calma.',
+  },
+  {
+    id: 'carmine',
+    label: 'Carmim',
+    icon: Flame,
+    description: 'Vermelho profundo, calor discreto.',
+  },
+  {
+    id: 'pride',
+    label: 'Pride',
+    icon: Rainbow,
+    description: 'Ameixa e lavanda, com um toque de arco-íris.',
+  },
+  {
+    id: 'tide',
+    label: 'Maré',
+    icon: Waves,
+    description: 'Luz suave em azul e verde-mar.',
   },
 ] as const
 
