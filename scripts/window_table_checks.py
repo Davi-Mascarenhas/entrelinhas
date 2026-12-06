@@ -1,5 +1,6 @@
 """Regressões de janela, ações da tabela, barra Zen e recorte do cursor."""
 import json
+import time
 
 
 def exercise(app, output, wait, passed):
@@ -63,8 +64,14 @@ def exercise(app, output, wait, passed):
     action('deleteColumn'); assert dimensions() == [4,4]
     action('toggleHeaderRow')
     app.screenshot(output/'table-expanded.png')
+    time.sleep(.6)  # Separa a remoção das edições anteriores no histórico do ProseMirror.
     action('deleteTable'); assert dimensions() is None
-    app.real_key('z', ctrl=True); wait(lambda: dimensions() == [4,4], 'desfazer remoção da tabela')
+    app.real_key('z', ctrl=True)
+    try:
+        wait(lambda: dimensions() == [4,4], 'desfazer remoção da tabela')
+    except Exception:
+        print('UNDO DIAGNOSTIC', dimensions(), app.editor('return {focused:editor.isFocused,active:document.activeElement.outerHTML,selection:editor.state.selection.toJSON(),doc:editor.getJSON(),canUndo:editor.can().undo()}'),flush=True)
+        raise
     passed('menu lateral adiciona e remove linhas/colunas, alterna cabeçalho, remove tabela e permite desfazer')
 
     # Tabela maior que a página: o cursor fixo não pode atravessar o recorte.

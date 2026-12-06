@@ -978,6 +978,7 @@ version = "2.4.4-rc.1"
 dependencies = [
  "base64 0.22.1",
  "gio",
+ "gtk",
  "rusqlite",
  "rustix",
  "semver",

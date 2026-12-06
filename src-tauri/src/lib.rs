@@ -204,6 +204,19 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
+            // O contorno pertence ao WebView. O tema GTK também arredonda a
+            // janela sem decoração, inclusive embaixo quando maximizada.
+            #[cfg(target_os = "linux")]
+            if let Some(window) = app.get_webview_window("main") {
+                use gtk::prelude::*;
+                let native = window.gtk_window()?;
+                let css = gtk::CssProvider::new();
+                css.load_from_data(b"window, window decoration { border-radius: 0; }")?;
+                native
+                    .style_context()
+                    .add_provider(&css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+            }
+
             let data = app.path().app_data_dir()?;
             app.manage(AppState {
                 database: data.join("library.sqlite3"),
