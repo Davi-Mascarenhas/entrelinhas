@@ -28,7 +28,7 @@ def exercise(app, output, wait, passed):
 
     # Preferências da biblioteca de teste; reiniciar nunca toca na janela pessoal.
     preferences = app.ipc('load_library')['preferences']
-    preferences.update(autoImmersive=False, lastSeenRelease=version, fontSize=19)
+    preferences.update(autoImmersive=False, lastSeenRelease=version, fontSize=19, cursor='hidden')
     app.ipc('save_preferences', preferences=preferences)
     def restart():
         app.click('.window-controls button:last-child')
@@ -44,6 +44,11 @@ def exercise(app, output, wait, passed):
         <h2>Um pouco de espaço</h2>
         <p>Hoje, a lista pode ser curta. Guardar uma lembrança. Dar nome a uma vontade. Deixar uma linha esperando pela próxima.</p>
         <p>O resto pode chegar devagar.</p>''')
+    app.js('document.querySelector(".window-title").focus()')
+    app.real_key('Enter')
+    app.fill('[aria-label="Título do documento"]', 'Pequenas coisas')
+    app.click('[data-inline-rename] button[type=submit]')
+    wait(lambda: not app.js('return !!document.querySelector("[data-inline-rename]")'), 'título de demonstração')
     before = app.editor('return editor.getJSON()')
     app.js('window.themeUpdateCalls=0;const invoke=window.__TAURI_INTERNALS__.invoke;window.__TAURI_INTERNALS__.invoke=(command,...args)=>{if(command==="check_update")window.themeUpdateCalls++;return invoke(command,...args)}')
     for theme, label in THEMES:
@@ -64,6 +69,8 @@ def exercise(app, output, wait, passed):
         app.click('.editor-scroll:not(.inactive) .tiptap h1')
         app.real_key('Escape')
         wait(lambda: app.js('return document.querySelector(".app").classList.contains("immersive")'), 'entrar no Zen')
+        wait(lambda: app.js('return getComputedStyle(document.querySelector(".titlebar")).visibility') == 'hidden', 'terminar a transição do Zen')
+        app.stable_element('.writing-paper')
         app.paint()
         corner = app.js('const s=getComputedStyle(document.querySelector(".app"),"::after");return {content:s.content,position:s.position,pointer:s.pointerEvents,bg:s.backgroundImage}')
         if theme == 'pride':
@@ -81,15 +88,18 @@ def exercise(app, output, wait, passed):
     translations = {row[0]:row for row in rows}
     app.key(',',ctrl=True)
     app.call('/window/rect', {'width':720,'height':480})
+    def section(name):
+        app.js('document.querySelector(arguments[0]).scrollIntoView({block:"nearest"})', '[data-section='+name+']')
+        app.click('[data-section='+name+']')
     for index, language in enumerate(['pt-BR','en','ja','zh-CN','de','pt-PT','es-419','es-ES','zh-TW']):
-        app.click('[data-section=language]'); app.language(language)
-        app.click('[data-section=appearance]')
+        section('language'); app.language(language)
+        section('appearance')
         labels = app.js('return [...document.querySelectorAll(".theme-choice")].map(e=>e.getAttribute("aria-label"))')
         assert labels == [translations[label][index] for _,label in THEMES]
         assert app.js('return [...document.querySelectorAll(".theme-choice")].every(e=>e.scrollWidth<=e.clientWidth)')
         app.screenshot(output/f'themes-small-{language}.png')
     passed('seis opções traduzidas nas nove variantes, sem corte horizontal dos cartões na janela mínima')
-    app.click('[data-section=language]'); app.language('pt-BR'); app.click('[data-section=appearance]')
+    section('language'); app.language('pt-BR'); section('appearance')
     app.call('/window/rect', {'width':1180,'height':780})
     for theme, label in THEMES:
         if not app.js('return !!document.querySelector(".settings-layout")'):
