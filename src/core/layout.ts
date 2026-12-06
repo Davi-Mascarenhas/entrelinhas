@@ -11,6 +11,7 @@ export function getWritingLayout(
   preferences: LayoutPreferences,
   tabsVisible = true,
   immersive = false,
+  formattingVisible = true,
 ) {
   const padding = 32
   const minimumWritingWidth = 320
@@ -35,7 +36,9 @@ export function getWritingLayout(
   const obstacles = (position: Preferences['tabsPosition']) => {
     const edge = edges(position)
     const dock =
-      preferences.formattingPosition === 'side' && !(immersive && preferences.zenHideFormatting)
+      formattingVisible &&
+      preferences.formattingPosition === 'side' &&
+      !(immersive && preferences.zenHideFormatting)
         ? 72
         : 0
     return {

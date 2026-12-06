@@ -627,7 +627,13 @@ export default function App() {
   )
     ? preferences.shortcuts.new
     : 'Ctrl+T'
-  const layout = getWritingLayout(windowWidth, preferences, tabsVisible, immersive)
+  const layout = getWritingLayout(
+    windowWidth,
+    preferences,
+    tabsVisible,
+    immersive,
+    formattingVisible,
+  )
   const style = {
     '--sidebar-width': `${layout.sidebarWidth}px`,
     '--writing-width': `${layout.writingWidth}px`,

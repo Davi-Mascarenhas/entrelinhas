@@ -111,3 +111,9 @@ it('respeita o recuo Zen escolhido, preserva a largura mínima e não altera o m
       expect(getWritingLayout(width, { ...p, zenSideMargin: 16 }, true)).toEqual(normal)
     }
 })
+
+it('libera a reserva lateral quando a barra já estava desligada ao entrar no Zen', () => {
+  const preferences = { ...defaultPreferences, formattingPosition: 'side' as const }
+  expect(getWritingLayout(720, preferences, true, true, false).writingWidth).toBe(608)
+  expect(getWritingLayout(720, preferences, true, true, true).writingWidth).toBe(464)
+})
