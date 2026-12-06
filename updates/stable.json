@@ -1,15 +1,15 @@
 {
-  "version": "2.4.6",
-  "notes": "Seis temas para escrever, apresentação de novidades renovada com retorno à página de origem e mensagem restaurada no editor vazio.",
-  "pub_date": "2026-12-06T15:43:06Z",
+  "version": "2.4.7",
+  "notes": "A lateral dos projetos começa recolhida ao abrir; durante a sessão, a escolha e o comportamento do Zen permanecem preservados.",
+  "pub_date": "2026-12-06T17:12:29Z",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6/Entrelinhas_2.4.6_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGszYW5IL0pDTUQ3Nyt5NXM1QTBhUk0vbVVCZmRZOEdMbEpYQVFNaHJDaFNMSHRKT3dCWENNN0c4UnZhUkxWaFVvR2I0ZlFuNlZ6ZkdMZGd4bHVadEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTcxNTMyCWZpbGU6RW50cmVsaW5oYXNfMi40LjZfYW1kNjQuZGViCXZlcnNpb246Mi40LjYKUzduZGlWN0hhUjVudytBTjhCMktDaG5iRkhTOElNTWlaVUVjZ0hINnJ6d3dJUTltOWlwV2hvWStRSittRkVHUGVzTnhJZ2tPQ3NWVGF1QzFwUFpOQmc9PQo="
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.7/Entrelinhas_2.4.7_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGkzOHZDME1nZlV1aGd0UXZnZnJVWVpsYXBHbndpOE9qaHY1cTJTTGNPRkdQbTVqQ0tYWXdyZXBPZHR6cSs4NHZIZ2JyemUwczIxVDJtR21nN3Q3RXdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTc2ODAzCWZpbGU6RW50cmVsaW5oYXNfMi40LjdfYW1kNjQuZGViCXZlcnNpb246Mi40LjcKb0N6SllVNHdxU24vTjVDWXM2dXpOVmdvZUxvdGNScWtOSW9rY1VkUXpoQnREWjF4RTMxbWV2WDlVMnZYS1VBa1NiMjFGb1BDaCtTYnJYR2ZhNTBrQlE9PQo="
     },
     "windows-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6/Entrelinhas_2.4.6_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RHRlNHBhZEptT0dNbVFDWWo5ZFF1WEQweTFKam9VZGUyek1tbEpocGYrdnZhZjQ1Sjdnd0NxTUp5S2p1RGtZQXFGM0wvNS9ZTmlFaXBqUnIwbytWbFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTcxNTUzCWZpbGU6RW50cmVsaW5oYXNfMi40LjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjIuNC42Ckh4b2dJSnl1dEh4eFN5VlhOWm5ybzdXTzNhVjJqZjZOYkpTTzhBbDRUVHZ3K1p2WXRmWm9wR2hTdnczeGNkUHBMZzZoSVVOQVI4T3EyZVRHaDVLOUNRPT0K"
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.7/Entrelinhas_2.4.7_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RHRFbWZjTWtHVFFDZDZXYkI3WXBsb0hxczRMTUpFU2xGU2ZZVWx4eXZxMUQydGxiVDRCUU5Gbm5ud2NQOC9kRUVPU0lCeHljWTl4ZG9OR1F0T3lHb2dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTc2OTU2CWZpbGU6RW50cmVsaW5oYXNfMi40LjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjIuNC43CklOZGhuSXpuUEE3U1JEOHROQmxhbUxubTFUTkpaUmR1L0I3OWZSdmMvdVlNZldKUUZVenhhQ3gwY01rZVlDUEMwcGh0MzFLMmZHbGtOS1pPSlBIK0JBPT0K"
     }
   }
 }
