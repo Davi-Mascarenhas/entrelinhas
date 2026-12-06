@@ -53,7 +53,7 @@ class WindowsDesktop(desktop_tests.Desktop):
         self.session = result['sessionId']
         self.call('/timeouts', {'implicit': 3000})
         wait(lambda: self.js('return !!document.querySelector(".tiptap")?.editor'), 'editor WebView2', 40)
-        stored_theme = self.ipc('load_library')['preferences'].get('theme', 'light')
+        stored_theme = wait(lambda: self.ipc('load_library'), 'SQLite pronto no WebView2')['preferences'].get('theme', 'light')
         wait(lambda: self.js('return document.documentElement.dataset.theme') == stored_theme, 'aplicar preferências carregadas')
 
     def close(self):
