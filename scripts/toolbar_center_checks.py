@@ -19,7 +19,7 @@ def exercise(app, output, wait, passed):
     assert app.ipc('load_library')['preferences']['lineHeight']==1.5
     assert app.js('const s=getComputedStyle(document.querySelector(".tiptap"));return Math.abs(parseFloat(s.lineHeight)/parseFloat(s.fontSize)-1.5)<.001')
     passed('padrão antigo de 1,85 migra para 1,5 e é aplicado à área de escrita')
-    app.editor('editor.commands.setContent("<h1>Um espaço para escrever</h1><p>Suas ferramentas, sempre por perto.</p>");editor.commands.focus("end");return true')
+    app.editor('editor.commands.setContent("<h1>Um espaço para escrever</h1><p>Uma ideia ganha forma.<br>Outra encontra a próxima linha.<br>Escrever fica mais natural.</p>");editor.commands.focus("end");return true')
     if not app.js('return !!document.querySelector(".formatting:not(.compact)")'):app.click('[aria-label="Ferramentas de formatação"]')
     measurements=[]
     def measure(height,side):
@@ -43,8 +43,9 @@ def exercise(app, output, wait, passed):
     app.key(',',ctrl=True);app.click('[data-section=toolbar]')
     for mode in ['buttons','both','number']:
         app.click('[aria-label="Controle de tamanho do texto"]');app.click(f'.select-options [data-value={mode}]')
-        gap=app.js('const b=document.querySelector("[aria-label=\"Controle de tamanho do texto\"]"),t=b.closest(".setting-row").querySelector("span");return b.getBoundingClientRect().left-t.getBoundingClientRect().right')
+        gap=app.js('const r=[...document.querySelectorAll(".setting-row")].find(r=>r.textContent.includes("Controle de tamanho do texto")),b=r.querySelector("button"),t=r.querySelector("span");return b.getBoundingClientRect().left-t.getBoundingClientRect().right')
         assert gap>=19,gap
+        if mode=="both":app.screenshot(output/'toolbar-settings-both.png')
     app.screenshot(output/'toolbar-settings.png');app.click('.modal-header button')
     passed('seletor de tamanho separado do texto por 20 px nas três opções das configurações')
     restart('2.4.8')
