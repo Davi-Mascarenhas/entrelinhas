@@ -2211,9 +2211,7 @@ body,
   width: var(--writing-width);
   max-width: none;
   margin-inline: var(--writing-offset) 0;
-  transition:
-    width 0.2s ease,
-    margin-inline-start 0.2s ease;
+  transition: none;
 }
 .nav-button > span {
   min-width: 0;
@@ -3559,4 +3557,8 @@ body,
 .formatting-side .formatting-shell {
   display: flex;
   min-height: 0;
+}
+
+.formatting-side .formatting-dock:not(:empty) {
+  align-items: flex-start;
 }
