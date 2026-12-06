@@ -99,6 +99,7 @@ export default function App() {
   const notesRef = useRef(notes)
   notesRef.current = notes
   const preferencesQueue = useRef<Promise<void>>(Promise.resolve())
+  const pendingPreferences = useRef<Preferences | null>(null)
   const dialog = useDialog()
   const [activeId, setActiveIdState] = useState(() => notes[0].id)
   const [immersive, setImmersive] = useState(false),
@@ -335,7 +336,9 @@ export default function App() {
   }, [notify])
   useEffect(() => {
     if (!preferencesLoaded || (!preferences.themeChosen && !preferences.languageChosen)) return
+    pendingPreferences.current = preferences
     const timer = setTimeout(() => {
+      pendingPreferences.current = null
       preferencesQueue.current = preferencesQueue.current
         .catch(() => {})
         .then(() => backend.preferences(preferences))
@@ -374,6 +377,10 @@ export default function App() {
           if (!(await lifecycle.current.mayDiscard(note))) return
         }
         await preferencesQueue.current
+        if (pendingPreferences.current) {
+          await backend.preferences(pendingPreferences.current)
+          pendingPreferences.current = null
+        }
         await getCurrentWindow().destroy()
       } catch (error) {
         notify(errorMessage(error))

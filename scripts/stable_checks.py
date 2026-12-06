@@ -4,6 +4,9 @@ import time
 
 def exercise(app, output, wait, passed):
     version=app.ipc('plugin:app|version')
+    if version=='2.4.8':
+        from writing_checks import exercise as check_writing
+        return check_writing(app,output,wait,passed)
     if version=='2.4.7':
         from startup_checks import exercise as check_startup
         return check_startup(app,output,wait,passed)

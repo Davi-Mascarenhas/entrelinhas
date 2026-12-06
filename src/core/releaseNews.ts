@@ -96,6 +96,19 @@ export const releaseCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.8',
+    pages: [
+      {
+        title: 'Mais fluidez para suas ideias.',
+        description:
+          'Comandos com navegação suave, citações de documentos com @ e uma barra mais enxuta. Escolha os controles de tamanho, alterne o alinhamento e crie links com texto próprio.',
+        action: 'themes',
+        label: 'Ver nas configurações',
+        image: '/news/writing-2.4.8.png',
+      },
+    ],
+  },
 ] as const
 
 // Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.

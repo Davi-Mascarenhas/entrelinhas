@@ -72,6 +72,7 @@ it.each([720, 920, 1180, 1920])(
         for (const formattingPosition of ['bottom', 'side'] as const) {
           const preferences = Object.freeze({
             ...defaultPreferences,
+            sidebarVisible: true,
             sidebarSide,
             tabsPosition,
             formattingPosition,

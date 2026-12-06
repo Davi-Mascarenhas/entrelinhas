@@ -5312,5 +5312,118 @@
     "Al abrir la aplicación, la barra de proyectos aparece contraída. Abre tu espacio cuando quieras; el modo Zen sigue respetando tu elección al escribir.",
     "Al abrir la aplicación, la barra de proyectos aparece contraída. Abre tu espacio cuando quieras; el modo Zen sigue respetando tu elección al escribir.",
     "應用程式開啟時，專案側欄預設收起。隨時展開你的空間；Zen模式仍會保留你書寫時的選擇。"
+  ],
+  [
+    "Citar documento",
+    "Mention a document",
+    "文書を参照",
+    "引用文档",
+    "Dokument erwähnen",
+    "Referir documento",
+    "Mencionar documento",
+    "Mencionar documento",
+    "引用文件"
+  ],
+  [
+    "Diminuir tamanho do texto",
+    "Decrease text size",
+    "文字サイズを小さく",
+    "减小字号",
+    "Text verkleinern",
+    "Diminuir tamanho do texto",
+    "Reducir tamaño de texto",
+    "Reducir tamaño de texto",
+    "縮小字型"
+  ],
+  [
+    "Aumentar tamanho do texto",
+    "Increase text size",
+    "文字サイズを大きく",
+    "增大字号",
+    "Text vergrößern",
+    "Aumentar tamanho do texto",
+    "Aumentar tamaño de texto",
+    "Aumentar tamaño de texto",
+    "放大字型"
+  ],
+  [
+    "Restaurar tamanho do texto",
+    "Reset text size",
+    "文字サイズをリセット",
+    "重置字号",
+    "Textgröße zurücksetzen",
+    "Repor tamanho do texto",
+    "Restablecer tamaño de texto",
+    "Restablecer tamaño de texto",
+    "重設字型大小"
+  ],
+  [
+    "Controle de tamanho do texto",
+    "Text size controls",
+    "文字サイズの操作",
+    "字号控件",
+    "Bedienung der Textgröße",
+    "Controlo do tamanho do texto",
+    "Controles de tamaño de texto",
+    "Controles de tamaño de texto",
+    "字型大小控制"
+  ],
+  ["Número", "Number", "数値", "数字", "Zahl", "Número", "Número", "Número", "數字"],
+  [
+    "A− e A+",
+    "A− and A+",
+    "A− と A+",
+    "A− 和 A+",
+    "A− und A+",
+    "A− e A+",
+    "A− y A+",
+    "A− y A+",
+    "A− 和 A+"
+  ],
+  ["Ambos", "Both", "両方", "两者", "Beides", "Ambos", "Ambos", "Ambos", "兩者"],
+  [
+    "Alinhamento",
+    "Alignment",
+    "配置",
+    "对齐",
+    "Ausrichtung",
+    "Alinhamento",
+    "Alineación",
+    "Alineación",
+    "對齊"
+  ],
+  ["Listas", "Lists", "リスト", "列表", "Listen", "Listas", "Listas", "Listas", "清單"],
+  [
+    "Texto visível",
+    "Visible text",
+    "表示するテキスト",
+    "显示文本",
+    "Sichtbarer Text",
+    "Texto visível",
+    "Texto visible",
+    "Texto visible",
+    "顯示文字"
+  ],
+  [
+    "Mais fluidez para suas ideias.",
+    "More flow for your ideas.",
+    "アイデアをもっとスムーズに。",
+    "让灵感更流畅。",
+    "Mehr Leichtigkeit für Ihre Ideen.",
+    "Mais fluidez para as suas ideias.",
+    "Más fluidez para tus ideas.",
+    "Más fluidez para tus ideas.",
+    "讓靈感更流暢。"
+  ],
+  [
+    "Comandos com navegação suave, citações de documentos com @ e uma barra mais enxuta. Escolha os controles de tamanho, alterne o alinhamento e crie links com texto próprio.",
+    "Smooth command navigation, document mentions with @ and a slimmer toolbar. Choose size controls, cycle alignment and create links with your own text.",
+    "コマンドの移動をスムーズにし、@で文書を参照。ツールバーもコンパクトに。文字サイズの操作を選び、配置を切り替え、表示テキスト付きリンクを作成できます。",
+    "命令导航更顺畅，@可引用文档，工具栏更简洁。选择字号控件、切换对齐方式，并自定义链接文本。",
+    "Flüssige Befehlsnavigation, Dokumentverweise mit @ und eine kompaktere Werkzeugleiste. Größensteuerung wählen, Ausrichtung wechseln und Links mit eigenem Text erstellen.",
+    "Comandos com navegação suave, referências a documentos com @ e uma barra mais compacta. Escolha os controlos de tamanho, alterne o alinhamento e crie ligações com texto próprio.",
+    "Navegación fluida de comandos, menciones de documentos con @ y una barra más compacta. Elige controles de tamaño, alterna la alineación y crea enlaces con texto propio.",
+    "Navegación fluida de comandos, menciones de documentos con @ y una barra más compacta. Elige controles de tamaño, alterna la alineación y crea enlaces con texto propio.",
+    "命令導覽更順暢，@可引用文件，工具列更精簡。選擇字型大小控制、切換對齊方式，並自訂連結文字。"
   ]
 ]

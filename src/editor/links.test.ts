@@ -70,3 +70,14 @@ it('não aplica um formulário antigo a um documento alterado', () => {
   expect(applyLinkSelection(target, 'example.com')).toBe(false)
   expect(editor.getHTML()).toBe('<p>Outro documento</p>')
 })
+it('insere texto visível com endereço sem seleção e preserva a seleção quando existe', () => {
+  editor = new Editor({ extensions: editorExtensions(false), content: '<p>Antes</p>' })
+  editor.commands.setTextSelection(6)
+  expect(applyLinkSelection(captureLinkSelection(editor), 'example.com', 'Site')).toBe(true)
+  expect(editor.getText()).toBe('AntesSite')
+  editor.commands.setTextSelection({ from: 1, to: 6 })
+  expect(applyLinkSelection(captureLinkSelection(editor), 'other.example', 'Não substituir')).toBe(
+    true,
+  )
+  expect(editor.getText()).toBe('AntesSite')
+})

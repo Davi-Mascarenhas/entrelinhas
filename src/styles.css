@@ -2989,9 +2989,7 @@ body,
 
 /* O modo Zen libera a altura dos controles e suaviza o texto junto às bordas. */
 .app {
-  transition:
-    grid-template-rows 0.2s ease,
-    grid-template-columns 0.2s ease;
+  transition: grid-template-rows 0.2s ease;
 }
 .document-toolbar,
 .editor-top-space,

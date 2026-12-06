@@ -10,8 +10,6 @@ import {
   Underline,
   Strikethrough,
   List,
-  ListOrdered,
-  ListTodo,
   Quote,
   Code2,
   Link,
@@ -275,27 +273,36 @@ export function Formatting({
             </IconButton>
           </div>
           <span className="tool-divider" />
-          <IconButton
-            label={tr('Lista com marcadores')}
-            aria-pressed={editor.isActive('bulletList')}
-            onClick={() => editor.chain().focus().toggleBulletList().run()}
-          >
-            <List size={16} />
-          </IconButton>
-          <IconButton
-            label={tr('Lista numerada')}
-            aria-pressed={editor.isActive('orderedList')}
-            onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          >
-            <ListOrdered size={16} />
-          </IconButton>
-          <IconButton
-            label={tr('Checklist')}
-            aria-pressed={editor.isActive('taskList')}
-            onClick={() => editor.chain().focus().toggleTaskList().run()}
-          >
-            <ListTodo size={16} />
-          </IconButton>
+          <Select
+            label={tr('Listas')}
+            icon={<List size={16} />}
+            value={
+              editor.isActive('bulletList')
+                ? 'bullet'
+                : editor.isActive('orderedList')
+                  ? 'number'
+                  : editor.isActive('taskList')
+                    ? 'tasks'
+                    : ''
+            }
+            onChange={(value) => {
+              if (value === 'bullet') editor.chain().focus().toggleBulletList().run()
+              if (value === 'number') editor.chain().focus().toggleOrderedList().run()
+              if (value === 'tasks') editor.chain().focus().toggleTaskList().run()
+              if (!value) {
+                if (editor.isActive('bulletList')) editor.chain().focus().toggleBulletList().run()
+                else if (editor.isActive('orderedList'))
+                  editor.chain().focus().toggleOrderedList().run()
+                else if (editor.isActive('taskList')) editor.chain().focus().toggleTaskList().run()
+              }
+            }}
+            options={[
+              { value: '', label: tr('Texto') },
+              { value: 'bullet', label: tr('Lista com marcadores') },
+              { value: 'number', label: tr('Lista numerada') },
+              { value: 'tasks', label: tr('Checklist') },
+            ]}
+          />
           <IconButton
             label={tr('Citação')}
             aria-pressed={editor.isActive('blockquote')}

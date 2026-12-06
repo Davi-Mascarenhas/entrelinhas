@@ -34,11 +34,11 @@ export function applyLinkSelection(target: LinkSelection, href: string, text = '
   if (normalized === null || editor.isDestroyed || !editor.state.doc.eq(doc)) return false
   const chain = editor.chain().setTextSelection({ from, to })
   if (from === to) chain.extendMarkRange('link')
-  if (normalized && from === to && !editor.isActive('link') && text.trim())
+  if (normalized && from === to && !editor.isActive('link'))
     return chain
       .insertContent({
         type: 'text',
-        text: text.trim(),
+        text: text.trim() || normalized,
         marks: [{ type: 'link', attrs: { href: normalized } }],
       })
       .focus()
