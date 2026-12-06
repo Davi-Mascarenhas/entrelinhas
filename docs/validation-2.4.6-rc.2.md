@@ -43,3 +43,7 @@ A migração RC1 → RC2 e a reabertura em Sobre foram verificadas em outra inst
 [Execução 47661035251](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47661035251): 13 verificações nativas aprovadas no instalador e no aplicativo WebView2 em Windows Server 2025, incluindo digitar, apagar, desfazer e refazer. TypeScript, 56 testes frontend focados, Rustfmt, Clippy e um teste Rust de persistência aprovados. Fonte: `9c0e42c`; as alterações posteriores registram testes, documentação e capturas, sem diferenças no código de produção.
 
 Os dois pacotes têm assinaturas Ed25519 verificadas, vinculadas à versão 2.4.6-rc.2. Os hashes e resultados acompanham a prévia em `artifacts/release-2.4.6-rc.2/`.
+
+## Publicação
+
+[2.4.6-rc.2 publicada como pré-release](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.2). Os downloads públicos dos dois instaladores e assinaturas são idênticos aos arquivos validados; as assinaturas e versões foram verificadas novamente. Somente o canal preview foi atualizado. A versão estável permanece 2.4.5; a promoção para 2.4.6 aguarda aprovação.

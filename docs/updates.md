@@ -1,6 +1,6 @@
 # Atualizações manuais
 
-A 2.4.5 estável continua disponível no canal `stable`, incluindo a atualização de quem instalou a 2.4.5-rc.1. O canal `preview` oferece a [2.4.6-rc.1](validation-2.4.6-rc.1.md), com seis temas, após validar os pacotes Linux e Windows. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas para futuras prévias. [Relatório da versão estável](validation-2.4.5.md).
+A 2.4.5 estável continua disponível no canal `stable`, incluindo a atualização de quem instalou a 2.4.5-rc.1. O canal `preview` oferece a [2.4.6-rc.2](validation-2.4.6-rc.2.md), com seis temas, após validar os pacotes Linux e Windows. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas para futuras prévias. [Relatório da versão estável](validation-2.4.5.md).
 
 Em **Configurações → Sobre**, **Procurar atualização** pede autorização para consultar versões estáveis e pré-releases no GitHub. Recusar não faz requisições. Cada nova consulta exige outra autorização; abrir o app ou as configurações não procura versões automaticamente.
 
@@ -34,7 +34,7 @@ Em 05/12/2026, o usuário autorizou publicar a 2.4.4 aprovada e a 2.4.5 estável
 
 O gerador está em `scripts/prepare-update-manifest.py` e requer as dependências de `scripts/requirements-release.txt`. Exemplo após publicar os artefatos: `python3 scripts/prepare-update-manifest.py --version 2.3.0 --assets artifacts/release-2.3.0 --channel stable --notes "Comandos de escrita, edição direta e modo Zen."`. Ele verifica as assinaturas Ed25519/Minisign, a versão assinada e os hashes publicados pelo GitHub antes de escrever o manifesto.
 
-O canal estável oferece a 2.4.5 e o canal de prévias oferece a 2.4.6-rc.1, com Windows e Linux. A publicação da prévia preserva a indicação de versão estável mais recente no GitHub. Nenhuma prévia é baixada automaticamente; ela exige a escolha explícita na ação secundária.
+O canal estável oferece a 2.4.5 e o canal de prévias oferece a 2.4.6-rc.2, com Windows e Linux. A publicação da prévia preserva a indicação de versão estável mais recente no GitHub. Nenhuma prévia é baixada automaticamente; ela exige a escolha explícita na ação secundária.
 
 ## Novidades após atualizar
 
