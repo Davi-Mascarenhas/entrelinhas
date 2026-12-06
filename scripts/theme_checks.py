@@ -140,6 +140,8 @@ def exercise(app, output, wait, passed):
     app.ipc('save_preferences',preferences=preferences);restart()
     wait(lambda: app.js('return !!document.querySelector("[data-news-action=themes]")'), 'novidades da atualização')
     assert app.js('return !!document.querySelector(".news-preview")')
+    wait(lambda: app.js('const image=document.querySelector(".news-media img");return image&&image.complete&&image.naturalWidth>0'), 'captura atual nas novidades')
+    app.screenshot(output/'rc2-news.png')
     app.click('[data-news-action=themes]')
     assert app.js('return document.querySelectorAll(".settings-content .theme-choice").length') == 6
     passed('atualizar da 2.4.5 apresenta os temas com aviso de RC e abre diretamente Aparência')
