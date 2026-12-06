@@ -18,7 +18,7 @@ O menu acompanha o cursor durante a entrada automática no Zen. Não aparece den
 
 Digite `@` para citar documentos salvos do projeto ou recentes da biblioteca. Continue digitando para filtrar o título; setas e Enter inserem a citação, e um clique nela abre o documento local. As referências são preservadas no Markdown.
 
-Na barra, um botão alterna os três alinhamentos e o menu de listas reúne marcadores, numeração e tarefas. Em **Configurações → Barra de formatação**, escolha tamanho por número, botões A−/A+ ou ambos. Sobre o número, a roda do mouse aumenta ou diminui o tamanho do texto selecionado. O botão de restaurar retoma o tamanho padrão. Ao inserir um link, preencha endereço e texto visível; uma seleção existente já preenche o texto e permanece preservada.
+Na barra, um botão alterna os três alinhamentos e o menu de listas reúne marcadores, numeração e tarefas. Em **Configurações → Barra de formatação**, escolha tamanho por número, botões A−/A+ ou ambos. Sobre o número, a roda do mouse aumenta ou diminui o tamanho do texto selecionado. O menu de estilo também permite restaurar o tamanho padrão. Ao inserir um link, preencha endereço e texto visível; uma seleção existente já preenche o texto e permanece preservada.
 
 A paleta de cores abre junto ao botão e aplica a escolha imediatamente, preservando a seleção. Duplo clique no título permite editar o nome na própria barra: Enter confirma e Esc cancela. Mudar de documento cancela uma edição ainda não confirmada; salvar e fechar aguardam uma renomeação já confirmada.
 

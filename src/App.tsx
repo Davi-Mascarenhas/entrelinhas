@@ -846,7 +846,7 @@ export default function App() {
         <div className="document-area">
           <div className="document-toolbar chrome">
             <div className="document-navigation">
-              {!preferences.sidebarVisible && (
+              {!preferences.sidebarVisible && preferences.sidebarSide === 'left' && (
                 <IconButton
                   className="show-navigation"
                   label={tr('Mostrar navegação')}
@@ -857,11 +857,7 @@ export default function App() {
                     }))
                   }
                 >
-                  {preferences.sidebarSide === 'right' ? (
-                    <PanelRightOpen size={17} />
-                  ) : (
-                    <PanelLeftOpen size={17} />
-                  )}
+                  <PanelLeftOpen size={17} />
                 </IconButton>
               )}
               <div className="document-menu-wrapper">
@@ -1017,6 +1013,20 @@ export default function App() {
               >
                 <SlidersHorizontal size={17} />
               </IconButton>
+              {!preferences.sidebarVisible && preferences.sidebarSide === 'right' && (
+                <IconButton
+                  className="show-navigation"
+                  label={tr('Mostrar navegação')}
+                  onClick={() =>
+                    setPreferences((current) => ({
+                      ...current,
+                      sidebarVisible: true,
+                    }))
+                  }
+                >
+                  <PanelRightOpen size={17} />
+                </IconButton>
+              )}
               <IconButton
                 label={tr('Modo Zen')}
                 data-shortcut={formatShortcut(preferences.shortcuts.immersive)}

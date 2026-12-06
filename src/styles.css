@@ -3405,10 +3405,7 @@ body,
 .sidebar-right .document-navigation {
   flex: 1;
 }
-.sidebar-right .show-navigation {
-  order: 2;
-  margin-left: auto;
-}
+
 .statusbar > *,
 .status-right {
   min-width: 0;
@@ -3434,4 +3431,132 @@ body,
   overscroll-behavior: contain;
   overflow-anchor: none;
   position: fixed;
+}
+
+/* Ferramentas compactas, sem trilhos de rolagem nem setas nos seletores. */
+.formatting-shell {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.formatting {
+  scrollbar-width: none;
+}
+.formatting::-webkit-scrollbar {
+  display: none;
+}
+.formatting .select-trigger > svg:last-child {
+  display: none;
+}
+.formatting .select-trigger .select-label {
+  display: none;
+}
+.formatting .select-trigger .select-choice-icon {
+  display: inline-flex;
+}
+.formatting .select-trigger {
+  width: 27px;
+  min-width: 27px;
+  padding: 4px;
+  justify-content: center;
+}
+.formatting .font-size-tools input {
+  width: 28px;
+  height: 27px;
+  border-radius: 5px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  cursor: ns-resize;
+}
+.formatting .font-size-tools input:hover,
+.formatting .font-size-tools input:focus {
+  background: var(--hover);
+}
+.formatting input::-webkit-inner-spin-button,
+.formatting input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.toolbar-overflow {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--muted);
+}
+.toolbar-overflow .vertical-hint {
+  display: none;
+}
+.formatting-bottom .toolbar-overflow {
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: var(--surface);
+}
+.formatting-bottom .toolbar-overflow-before {
+  left: 0;
+  border-radius: 8px 0 0 8px;
+}
+.formatting-bottom .toolbar-overflow-after {
+  right: 0;
+  border-radius: 0 8px 8px 0;
+}
+.formatting-side .formatting-dock:not(:empty) {
+  top: var(--toolbar-top, 144px);
+  width: 48px;
+  padding: 0;
+}
+.formatting-side .formatting-shell {
+  width: 38px;
+  max-height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 4px 18px #00000008;
+  overflow: hidden;
+}
+.formatting-side .formatting {
+  width: 36px;
+  max-height: inherit;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 12px 0;
+}
+.formatting-side .formatting .select-trigger {
+  width: 27px;
+}
+.formatting-side .toolbar-overflow {
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--surface);
+}
+.formatting-side .toolbar-overflow-before {
+  top: 0;
+}
+.formatting-side .toolbar-overflow-after {
+  bottom: 0;
+}
+.formatting-side .toolbar-overflow .vertical-hint {
+  display: block;
+}
+.formatting-side .toolbar-overflow .horizontal-hint {
+  display: none;
+}
+.formatting-side.sidebar-right:has(.formatting) .document-toolbar {
+  padding-left: 64px;
+}
+.formatting-side.sidebar-left:has(.formatting) .document-toolbar {
+  padding-right: 64px;
+}
+.formatting-side .formatting-shell {
+  display: flex;
+  min-height: 0;
 }

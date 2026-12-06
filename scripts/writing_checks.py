@@ -5,7 +5,7 @@ from pathlib import Path
 def exercise(app, output, wait, passed):
     version=app.ipc('plugin:app|version'); assert version=='2.4.8'
     def restart(since=None):
-        p=app.ipc('load_library')['preferences'];p.update(autoImmersive=False,theme='tide',cursor='hidden',lastSeenRelease=since or version,sidebarSide='right',fontSizeControl='both')
+        p=app.ipc('load_library')['preferences'];p.update(autoImmersive=False,theme='tide',cursor='hidden',lastSeenRelease=since or version,sidebarSide='right',fontSizeControl='number')
         app.ipc('save_preferences',preferences=p)
         try: app.click('.window-controls button:last-child')
         except RuntimeError as e:
@@ -30,7 +30,7 @@ def exercise(app, output, wait, passed):
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"center"})')
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"right"})')
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"left"})')
-    app.click('[aria-label="Aumentar tamanho do texto"]');assert app.editor('return editor.getAttributes("textStyle").fontSize')=='20px'
+    app.fill('.font-size-tools input','20');app.real_key('Enter');assert app.editor('return editor.getAttributes("textStyle").fontSize')=='20px'
     app.real_wheel('.font-size-tools input',-100)
     assert app.editor('return editor.getAttributes("textStyle").fontSize')=='21px'
     app.click('[aria-label="Inserir link"]')
@@ -41,7 +41,7 @@ def exercise(app, output, wait, passed):
     assert app.js('return document.querySelector(".modal-body input").value===""')
     app.fill('.modal-body input','Meu site');app.fill('.modal-body input[placeholder="exemplo.com"]','example.org');app.click('.modal-actions .primary')
     assert app.editor('return editor.getText().includes("Meu site")')
-    passed('alinhamento cíclico, tamanho por botões/roda e links com/sem seleção')
+    passed('alinhamento cíclico, tamanho por número/roda e links com/sem seleção')
     # Both project and recent registered documents are available after reload.
     base=output.parent.resolve();project='writing-test'
     app.ipc('upsert_project',project={'id':project,'name':'Escrita','color':'#61755b','icon':'📖','position':0})
@@ -49,7 +49,7 @@ def exercise(app, output, wait, passed):
         path=str(base/(name+'.md'))
         app.ipc('save_document',request={'path':path,'content':'# '+name,'expectedVersion':None,'overwrite':True,'projectId':pid,'assets':[]})
     restart()
-    assert app.ipc('load_library')['preferences']['fontSizeControl']=='both'
+    assert app.ipc('load_library')['preferences']['fontSizeControl']=='number'
     app.editor('editor.commands.setContent("<p>@</p>");editor.commands.focus("end");return true');app.paint()
     wait(lambda:app.js('return document.querySelectorAll(".slash-menu [data-document]").length===2'),'menções biblioteca')
     app.real_key('ArrowDown');app.real_key('Enter')
@@ -77,11 +77,18 @@ def exercise(app, output, wait, passed):
         measurements.append(app.js('const a=document.querySelector(".sidebar").getBoundingClientRect(),b=document.querySelector(".statusbar").getBoundingClientRect();return Math.abs(a.left-b.right)'))
     assert max(measurements)<2,measurements
     app.key(',',ctrl=True);app.click('[data-section=toolbar]');app.click('[data-formatting-position=side]');app.click('.modal-header button')
-    wait(lambda:app.js('return getComputedStyle(document.querySelector(".formatting")).backgroundColor!=="rgba(0, 0, 0, 0)"'),'superfície lateral')
+    wait(lambda:app.js('return getComputedStyle(document.querySelector(".formatting-shell")).backgroundColor!=="rgba(0, 0, 0, 0)"'),'superfície lateral')
     if app.js('return !!document.querySelector(".formatting.compact")'): app.click('[aria-label="Ferramentas de formatação"]')
     app.editor('editor.commands.setContent("<h1>Ideias em movimento</h1><p>Uma escrita mais leve, com ferramentas sempre por perto.</p>");editor.commands.focus("end");return true');app.paint()
+    assert app.js('const t=document.querySelector(".formatting").getBoundingClientRect(),h=document.querySelector(".document-toolbar").getBoundingClientRect();return t.top>=h.top')
+    assert app.js('return getComputedStyle(document.querySelector(".formatting")).scrollbarWidth==="none"')
     app.screenshot(output/'writing-toolbar.png')
     app.call('/window/rect',{'width':720,'height':480})
+    wait(lambda:app.js('return !!document.querySelector(".toolbar-overflow-after")'),'indicador inferior de ferramentas')
+    app.screenshot(output/'writing-toolbar-small.png')
+    app.real_wheel('.formatting',900)
+    wait(lambda:app.js('return !!document.querySelector(".toolbar-overflow-before")'),'indicador superior ao rolar')
+    app.screenshot(output/'writing-toolbar-scrolled.png')
     assert app.js('return document.querySelector(".statusbar").scrollWidth<=document.querySelector(".statusbar").clientWidth')
     app.call('/window/rect',{'width':1000,'height':740})
     passed('botão recolhido acompanha lado direito; rodapé acompanha navegação; barra lateral tem fundo e janela mínima não transborda')
