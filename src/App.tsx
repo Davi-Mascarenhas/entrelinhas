@@ -632,7 +632,7 @@ export default function App() {
     preferences,
     tabsVisible,
     immersive,
-    formattingVisible,
+    !immersive || formattingVisible,
   )
   const style = {
     '--sidebar-width': `${layout.sidebarWidth}px`,
