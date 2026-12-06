@@ -81,9 +81,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run format:check
       - name: Rust checks on Windows
-        if: env.ENTRELINHAS_TEST_BATCH != 'news'
         run: |
-          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked
+          if ($env:ENTRELINHAS_TEST_BATCH -eq 'news') {
+            cargo test --manifest-path src-tauri/Cargo.toml --lib database::tests::projects_keep_external_files_and_no_drafts --locked
+          } else {
+            cargo test --manifest-path src-tauri/Cargo.toml --lib --locked
+          }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo clippy --manifest-path src-tauri/Cargo.toml --lib --locked -- -D warnings
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -99,7 +102,7 @@ jobs:
         run: python scripts/check-windows-subsystem.py src-tauri/target/release/entrelinhas.exe
       - name: Cache compiled Windows dependencies before GUI tests
         uses: actions/cache/save@v4
-        if: steps.rust-cache.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.rust-cache.outputs.cache-hit != 'true'
         with:
           path: |
             ~/.cargo/registry

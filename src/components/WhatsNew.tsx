@@ -28,6 +28,7 @@ export function WhatsNew({
       <div className="news-content">
         {version.includes('-') && (
           <p className="news-preview" role="note">
+            <strong>{version}</strong> ·{' '}
             {tr('Esta é uma versão de testes (beta ou RC). Bugs podem ser encontrados.')}
           </p>
         )}

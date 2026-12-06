@@ -3201,3 +3201,32 @@ body,
     margin-inline: 20px;
   }
 }
+
+.news-media img[src='/news/window.png'] {
+  object-fit: contain;
+}
+.news-dots button {
+  width: 20px;
+  height: 24px;
+  background: transparent;
+  position: relative;
+}
+.news-dots button::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  inset: 0;
+  margin: auto;
+}
+.news-dots button[aria-current] {
+  background: transparent;
+}
+.news-dots button[aria-current]::after {
+  background: var(--accent);
+}
+.news-copy h3:focus-visible {
+  outline: none;
+}

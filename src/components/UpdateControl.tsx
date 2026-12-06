@@ -93,15 +93,15 @@ export function UpdateControl({
         </p>
       )}
       <div className="update-actions">
+        <button type="button" disabled={busy} onClick={() => void u.check()}>
+          <RefreshCw size={15} aria-hidden="true" />{' '}
+          {u.phase === 'error' && !u.info ? tr('Tentar novamente') : tr('Procurar atualização')}
+        </button>
         {onWhatsNew && (
           <button type="button" data-news-reopen disabled={busy} onClick={onWhatsNew}>
             {tr('Ver novidades desta versão')}
           </button>
         )}
-        <button type="button" disabled={busy} onClick={() => void u.check()}>
-          <RefreshCw size={15} aria-hidden="true" />{' '}
-          {u.phase === 'error' && !u.info ? tr('Tentar novamente') : tr('Procurar atualização')}
-        </button>
         {preview && u.info && u.phase !== 'saved' && (
           <button
             type="button"
