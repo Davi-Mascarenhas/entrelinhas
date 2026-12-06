@@ -31,6 +31,7 @@ on:
       - 'scripts/rc3_checks.py'
       - 'scripts/stable_checks.py'
       - 'scripts/writing_checks.py'
+      - 'scripts/toolbar_center_checks.py'
       - 'scripts/update_checks.py'
       - 'scripts/windows_update_checks.py'
       - 'scripts/check-windows-subsystem.py'
