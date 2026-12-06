@@ -38,3 +38,15 @@ Fonte do código final: `e8df72e`. O `.deb` usa `2.4.6~rc.3`, ordenado antes da 
 ![Novidades próprias da RC3](screenshots/rc3-2.4.6-news.png)
 
 ![Página da correção da mensagem](screenshots/rc3-2.4.6-news-writing.png)
+
+## Windows, instalação e pacotes finais
+
+[Execução Windows 47664513726](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47664513726): seis verificações nativas aprovadas (wizard e instalação mais os mesmos quatro cenários funcionais) em Windows Server 2025 com WebView2 158.0.4370.45. TypeScript, 63 testes frontend focados, Rustfmt, Clippy e um teste Rust de persistência aprovados.
+
+Linux e Windows foram compilados de `e8df72e`; os commits seguintes registram apenas documentação e evidências. As assinaturas Ed25519 dos dois pacotes foram verificadas, incluindo a versão assinada. São assinaturas do atualizador, não certificados Authenticode.
+
+Instalação Linux: **2.4.6-rc.3**, SHA-256 `4bdab5300c5ee37cf1dccd715382cf28e0892eb151dc56930be50daad5cc6b39`, idêntico ao executável final extraído e validado. Documentos e preferências foram preservados e nenhuma janela pessoal foi reiniciada. Os hashes dos pacotes, resultados estruturados e capturas estão em `artifacts/release-2.4.6-rc.3/` e acompanham a prévia.
+
+![Mensagem no editor Windows](screenshots/rc3-2.4.6-windows-writing.png)
+
+![Seta de retorno no Windows](screenshots/rc3-2.4.6-windows-return.png)
