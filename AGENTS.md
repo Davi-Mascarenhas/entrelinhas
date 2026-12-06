@@ -13,3 +13,5 @@
 - Em 06/12/2026, o usuário determinou que toda publicação inclua a apresentação de novidades dentro do aplicativo, com textos e capturas atuais, traduções e validação da abertura após atualizar e da reabertura em Sobre. Não publicar uma versão com apresentação herdada ou desatualizada.
 - Manter novidades de beta/RC por versão exata, independentes do catálogo estável. Cada prévia relata o que mudou naquela prévia; a estável recebe uma apresentação própria, revisada e mais polida, com síntese dos recursos finais, sem enumerar os ajustes de cada RC. Ao promover, revisar textos e imagens e validar que notas de prévias não aparecem na apresentação estável.
 - A 2.4.6-rc.3 está autorizada; a publicação da 2.4.6 estável continua dependendo de aprovação posterior do usuário.
+
+- Em 06/12/2026, após aprovar a RC3, o usuário autorizou publicar a 2.4.6 estável, com uma apresentação própria reunindo as novidades desde a 2.4.5. Validar os pacotes finais e a apresentação antes da publicação, sem nova confirmação.
