@@ -115,7 +115,7 @@ export const releaseCatalog = [
       {
         title: 'Ferramentas no ponto certo.',
         description:
-          'A barra lateral fica centralizada na vertical. Em janelas mais baixas, ganha mais espaço acima e abaixo para continuar confortável.',
+          'A barra lateral fica centralizada, com mais respiro em janelas baixas. O espaçamento padrão entre linhas passa a 1,5 e os controles de tamanho ficam mais organizados nas configurações.',
         action: 'toolbar',
         label: 'Ver nas configurações',
         image: '/news/toolbar-2.4.9.png',

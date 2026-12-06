@@ -20,6 +20,7 @@ export interface Preferences {
   fontFamily: 'serif' | 'sans' | 'mono'
   fontSize: number
   lineHeight: number
+  lineHeightVersion: 1
   zoom: number
   editorWidth: number
   sidebarSide: 'left' | 'right'

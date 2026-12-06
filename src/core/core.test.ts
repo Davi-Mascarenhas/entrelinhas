@@ -143,3 +143,12 @@ it('migra as margens Zen com valores iguais e valida ajustes independentes', () 
     zenSideMargin: 56,
   })
 })
+
+it('usa entrelinha natural e migra o padrão antigo somente uma vez', () => {
+  expect(defaultPreferences.lineHeight).toBe(1.5)
+  expect(readPreferences({}).lineHeight).toBe(1.5)
+  const migrated = readPreferences({ lineHeight: 1.85 })
+  expect(migrated).toMatchObject({ lineHeight: 1.5, lineHeightVersion: 1 })
+  expect(readPreferences({ lineHeight: 1.7 }).lineHeight).toBe(1.7)
+  expect(readPreferences({ ...migrated, lineHeight: 1.85 }).lineHeight).toBe(1.85)
+})

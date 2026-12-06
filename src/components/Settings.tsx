@@ -497,8 +497,8 @@ export function Settings({
               <p className="muted small">
                 {tr('Na lateral, a formatação fica do lado oposto aos projetos.')}
               </p>
-              <label>
-                {tr('Controle de tamanho do texto')}
+              <label className="setting-row">
+                <span>{tr('Controle de tamanho do texto')}</span>
                 <Select
                   label={tr('Controle de tamanho do texto')}
                   value={p.fontSizeControl}

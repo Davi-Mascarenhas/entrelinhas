@@ -5438,14 +5438,14 @@
     "工具恰到好處。"
   ],
   [
-    "A barra lateral fica centralizada na vertical. Em janelas mais baixas, ganha mais espaço acima e abaixo para continuar confortável.",
-    "The side toolbar is vertically centered. Shorter windows leave more space above and below it for comfortable use.",
-    "サイドツールバーを縦方向の中央に配置。高さの低いウィンドウでは上下の余白を広げ、快適に使えます。",
-    "侧边工具栏垂直居中。窗口较矮时，上下留出更多空间，使用更舒适。",
-    "Die seitliche Werkzeugleiste ist vertikal zentriert. In niedrigeren Fenstern bleibt oben und unten mehr Platz für eine angenehme Bedienung.",
-    "A barra lateral fica centrada na vertical. Em janelas mais baixas, ganha mais espaço acima e abaixo para continuar confortável.",
-    "La barra lateral queda centrada verticalmente. En ventanas más bajas, deja más espacio arriba y abajo para seguir siendo cómoda.",
-    "La barra lateral queda centrada verticalmente. En ventanas más bajas, deja más espacio arriba y abajo para seguir siendo cómoda.",
-    "側邊工具列垂直置中。視窗較矮時，上下留出更多空間，使用更舒適。"
+    "A barra lateral fica centralizada, com mais respiro em janelas baixas. O espaçamento padrão entre linhas passa a 1,5 e os controles de tamanho ficam mais organizados nas configurações.",
+    "The side toolbar is centered, with more room in shorter windows. Default line spacing is now 1.5, and size controls are better spaced in settings.",
+    "サイドツールバーを中央に配置し、低いウィンドウでは余白を広げました。標準の行間は1.5になり、設定のサイズ操作も見やすく整えました。",
+    "侧边工具栏居中，较矮的窗口留有更多空间。默认行距改为1.5，设置中的字号控件间距也更舒适。",
+    "Die seitliche Werkzeugleiste ist zentriert und hat in niedrigeren Fenstern mehr Platz. Der Standardzeilenabstand beträgt jetzt 1,5, und die Größensteuerung ist in den Einstellungen übersichtlicher angeordnet.",
+    "A barra lateral fica centrada, com mais espaço em janelas baixas. O espaçamento predefinido entre linhas passa a 1,5 e os controlos de tamanho ficam mais organizados nas definições.",
+    "La barra lateral queda centrada, con más espacio en ventanas bajas. El interlineado predeterminado pasa a 1,5 y los controles de tamaño quedan mejor separados en la configuración.",
+    "La barra lateral queda centrada, con más espacio en ventanas bajas. El interlineado predeterminado pasa a 1,5 y los controles de tamaño quedan mejor separados en los ajustes.",
+    "側邊工具列置中，較矮的視窗留有更多空間。預設行距改為1.5，設定中的字型大小控制間距也更舒適。"
   ]
 ]

@@ -5,15 +5,20 @@ import json
 
 def exercise(app, output, wait, passed):
     version=app.ipc('plugin:app|version');assert version=='2.4.9'
-    def restart(since=None):
+    def restart(since=None, old_spacing=False):
         time.sleep(.25)
         p=app.ipc('load_library')['preferences'];p.update(autoImmersive=False,formattingPosition='side',fontSizeControl='number',theme='tide',cursor='hidden',lastSeenRelease=since or version)
+        if old_spacing: p['lineHeight']=1.85;p.pop('lineHeightVersion',None)
         app.ipc('save_preferences',preferences=p)
         try:app.click('.window-controls button:last-child')
         except RuntimeError as e:
             if 'Session terminated without a reply' not in str(e):raise
         time.sleep(.2);app.stop();app.start()
-    restart()
+    restart(old_spacing=True)
+    wait(lambda:app.ipc('load_library')['preferences'].get('lineHeightVersion')==1,'migração do espaçamento')
+    assert app.ipc('load_library')['preferences']['lineHeight']==1.5
+    assert app.js('const s=getComputedStyle(document.querySelector(".tiptap"));return Math.abs(parseFloat(s.lineHeight)/parseFloat(s.fontSize)-1.5)<.001')
+    passed('padrão antigo de 1,85 migra para 1,5 e é aplicado à área de escrita')
     app.editor('editor.commands.setContent("<h1>Um espaço para escrever</h1><p>Suas ferramentas, sempre por perto.</p>");editor.commands.focus("end");return true')
     if not app.js('return !!document.querySelector(".formatting:not(.compact)")'):app.click('[aria-label="Ferramentas de formatação"]')
     measurements=[]
@@ -35,6 +40,13 @@ def exercise(app, output, wait, passed):
     (output.parent/'toolbar-geometry.json').write_text(json.dumps(measurements,indent=2))
     passed('barra centralizada nas duas laterais, em 780 e 480 px; recuos maiores na janela baixa e ferramentas acessíveis por rolagem')
     measure(780,'final')
+    app.key(',',ctrl=True);app.click('[data-section=toolbar]')
+    for mode in ['buttons','both','number']:
+        app.click('[aria-label="Controle de tamanho do texto"]');app.click(f'.select-options [data-value={mode}]')
+        gap=app.js('const b=document.querySelector("[aria-label=\"Controle de tamanho do texto\"]"),t=b.closest(".setting-row").querySelector("span");return b.getBoundingClientRect().left-t.getBoundingClientRect().right')
+        assert gap>=19,gap
+    app.screenshot(output/'toolbar-settings.png');app.click('.modal-header button')
+    passed('seletor de tamanho separado do texto por 20 px nas três opções das configurações')
     restart('2.4.8')
     wait(lambda:app.js('return !!document.querySelector(".whats-new")'),'novidades 2.4.9')
     if (Path(__file__).resolve().parents[1]/'public/news/toolbar-2.4.9.png').exists():

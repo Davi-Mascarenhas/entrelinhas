@@ -16,7 +16,8 @@ export const defaultPreferences: Preferences = {
   defaultFormat: 'md',
   fontFamily: 'serif',
   fontSize: 19,
-  lineHeight: 1.85,
+  lineHeight: 1.5,
+  lineHeightVersion: 1,
   zoom: 100,
   editorWidth: 740,
   sidebarSide: 'left',
@@ -77,6 +78,9 @@ export function readPreferences(value: unknown): Preferences {
     if (typeof n === 'number' && Number.isFinite(n))
       Object.assign(result, { [key]: Math.min(max, Math.max(min, n)) })
   }
+  // Migra apenas o padrão anterior; o marcador preserva escolhas futuras de 1,85.
+  if (input.lineHeightVersion !== 1 && input.lineHeight === 1.85)
+    result.lineHeight = defaultPreferences.lineHeight
   for (const key of [
     'themeChosen',
     'autoImmersive',
