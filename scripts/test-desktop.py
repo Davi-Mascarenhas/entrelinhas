@@ -115,8 +115,8 @@ class Desktop:
             mark_native_dialog()
         self.call('/element/' + element + '/click', {})
 
-    def choose(self, label, value):
-        self.click(f'[role="combobox"][aria-label="{label}"]')
+    def choose(self, label, value, scope=""):
+        self.click(f'{scope}[role="combobox"][aria-label="{label}"]')
         wait(lambda: self.js('return !!document.querySelector(".select-options")'), 'abrir menu ' + label)
         assert self.js('const r=document.querySelector(".select-options").getBoundingClientRect();return r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight'), 'Menu fora dos limites da janela.'
         self.click(f'.select-options [role="option"][data-value="{value}"]')
@@ -291,6 +291,7 @@ def native_chooser(data_home, filename=None):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression'], default='all')
     parser.add_argument('--binary', default='src-tauri/target/debug/entrelinhas')
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
@@ -360,16 +361,25 @@ def main():
             wait(lambda: app.editor('return editor.getText().startsWith("Primeiro documento")'), 'abrir arquivo que aguardava a apresentação')
             assert app.js('return document.querySelectorAll(".tiptap").length') == 1
             passed('arquivo recebido na primeira execução aguarda o fim da apresentação')
-            from language_checks import exercise as check_languages
-            check_languages(app, output, wait, passed)
-            from feature_checks import exercise as check_features
-            check_features(app, output, wait, passed)
-            from image_list_zen_checks import exercise as check_image_list_zen
-            check_image_list_zen(app, output, wait, passed)
-            from window_table_checks import exercise as check_window_table
-            check_window_table(app, output, wait, passed)
-            from regression_checks import exercise as check_regressions
-            check_regressions(app, output, wait, passed)
+            import importlib
+            batches = [
+                ('language', 'language_checks'), ('features', 'feature_checks'),
+                ('image-list-zen', 'image_list_zen_checks'), ('window-table', 'window_table_checks'),
+                ('regression', 'regression_checks'),
+            ]
+            for batch, module in batches:
+                if args.batch in ('all', batch):
+                    if args.batch != 'all' and batch == 'regression':
+                        app.click('[aria-label="Ferramentas de formatação"]')
+                    importlib.import_module(module).exercise(app, output, wait, passed)
+            if args.batch not in ('all', 'core'):
+                (output.parent / 'desktop-results.json').write_text(json.dumps({
+                    'passed':len(results), 'checks':results, 'batch':args.batch,
+                    'version':native_version, 'sha256':hashlib.sha256((root/args.binary).read_bytes()).hexdigest(),
+                    'engine':'Tauri 2 / WebKitGTK', 'developmentServer':development_server,
+                },ensure_ascii=False,indent=2))
+                print(f'\n{len(results)} verificações desktop passaram no lote {args.batch}.',flush=True)
+                return
             app.ipc('forget_document', path=str(first_file))
             app.click('[aria-label="Fechar aplicativo"]')
             time.sleep(.3)
@@ -606,8 +616,12 @@ def main():
             before_tools = app.js('return document.querySelector(".editor-scroll:not(.inactive) .tiptap").getBoundingClientRect().toJSON()')
             app.key('f', ctrl=True, shift=True)
             wait(lambda: app.js('return document.querySelector(".app").classList.contains("immersive")'), 'ocultar ferramentas inferiores')
+            app.stable_element('.editor-scroll:not(.inactive) .writing-paper')
             after_tools = app.js('return document.querySelector(".editor-scroll:not(.inactive) .tiptap").getBoundingClientRect().toJSON()')
-            assert before_tools['left'] == after_tools['left'] and before_tools['width'] == after_tools['width']
+            # O Zen libera a coluna dos projetos; medir durante a transição
+            # fazia a asserção antiga depender da velocidade do WebView.
+            assert after_tools['width'] >= before_tools['width'], (before_tools, after_tools)
+            assert abs(after_tools['left'] + after_tools['width'] / 2 - 360) < 1, after_tools
             assert app.js('return !!document.querySelector(".formatting")'), 'A barra deve continuar no Zen por padrão.'
             app.reveal()
             app.call('/window/rect', original_rect)
@@ -621,14 +635,14 @@ def main():
             passed('seletores de cor próprios preservam o formulário e a seleção do texto')
             app.editor('editor.commands.focus("end");return true')
             app.click('[aria-label="Inserir tabela"]')
-            app.choose('Editar tabela', 'row')
+            app.choose('Editar tabela', 'row', scope='.formatting ')
             assert app.js('return document.querySelectorAll(".editor-scroll:not(.inactive) table tr").length') == 4
-            app.choose('Editar tabela', 'column')
+            app.choose('Editar tabela', 'column', scope='.formatting ')
             assert app.js('return document.querySelectorAll(".editor-scroll:not(.inactive) table tr:first-child > *").length') == 4
-            app.choose('Editar tabela', 'delete-row')
-            app.choose('Editar tabela', 'delete-column')
+            app.choose('Editar tabela', 'delete-row', scope='.formatting ')
+            app.choose('Editar tabela', 'delete-column', scope='.formatting ')
             assert app.js('return document.querySelectorAll(".editor-scroll:not(.inactive) table tr").length') == 3
-            app.choose('Editar tabela', 'delete')
+            app.choose('Editar tabela', 'delete', scope='.formatting ')
             assert not app.js('return !!document.querySelector(".editor-scroll:not(.inactive) table")')
             passed('menu de tabela executa adição e remoção de linhas e colunas')
             # Insere a imagem pela mesma transação utilizada pelo comando do editor.
