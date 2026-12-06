@@ -13,10 +13,3 @@ playwright-report/
 artifacts/
 __pycache__/
 *.pyc
-
-# Instruções e registros locais de manutenção
-/AGENTS.md
-/docs/validation-*.md
-/docs/preview-*.md
-/docs/desktop-results.json
-/docs/signpath-application.md
