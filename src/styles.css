@@ -157,15 +157,15 @@
   position: fixed;
   right: 12px;
   bottom: 8px;
-  width: 32px;
-  height: 32px;
-  background: url('/pride-corner.svg') center / 32px 32px no-repeat;
+  width: 112px;
+  height: 112px;
+  background: url('/pride-corner.svg') center / 112px 112px no-repeat;
   image-rendering: pixelated;
   pointer-events: none;
   z-index: 30;
 }
 :root[data-theme='pride'] .statusbar {
-  padding-right: 54px;
+  padding-right: 132px;
 }
 :root[data-theme='pride'] .settings-content h3::after {
   content: '';
