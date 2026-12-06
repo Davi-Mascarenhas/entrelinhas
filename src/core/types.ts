@@ -12,6 +12,7 @@ export interface Preferences {
   theme: Theme
   themeChosen: boolean
   onboardingCompleted: boolean
+  lastSeenRelease: string
   cursor: 'block' | 'thin' | 'hidden'
   autoImmersive: boolean
   askBeforeDiscard: boolean

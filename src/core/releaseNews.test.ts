@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { version } from '../../package.json'
+import { defaultPreferences, readPreferences } from './preferences'
+import {
+  compareReleaseVersions,
+  createNewsDemo,
+  releaseCatalog,
+  releaseNewsFor,
+  shouldShowReleaseNews,
+} from './releaseNews'
+
+describe('novidades acumuladas por versão', () => {
+  it('inclui as versões puladas em ordem e exclui as já vistas e futuras', () => {
+    expect(releaseNewsFor('2.4.5', '2.4.3').map((page) => page.release)).toEqual([
+      '2.4.4',
+      '2.4.4',
+      '2.4.4',
+      '2.4.5',
+    ])
+    expect(releaseNewsFor('2.4.5', '2.4.4').map((page) => page.action)).toEqual(['about'])
+    expect(releaseNewsFor('2.4.4', '2.4.3')).toHaveLength(3)
+    expect(releaseNewsFor('2.4.5', '2.4.5')).toEqual([])
+    expect(releaseNewsFor('2.4.5', '2.4.6')).toEqual([])
+  })
+  it('migra sem histórico e reabre apenas a última versão manualmente', () => {
+    expect(releaseNewsFor('2.4.5')).toHaveLength(4)
+    expect(releaseNewsFor('2.4.5', '', true).map((page) => page.release)).toEqual(['2.4.5'])
+    expect(releaseCatalog.at(-1)?.version).toBe(version.split('-')[0])
+  })
+  it('não repete na mesma versão, nem após instalar do zero ou fazer downgrade', () => {
+    const existing = { ...defaultPreferences, onboardingCompleted: true }
+    expect(shouldShowReleaseNews(existing, '2.4.5')).toBe(true)
+    expect(shouldShowReleaseNews({ ...existing, lastSeenRelease: '2.4.5' }, '2.4.5')).toBe(false)
+    expect(shouldShowReleaseNews(defaultPreferences, '2.4.5')).toBe(false)
+    expect(shouldShowReleaseNews({ ...existing, lastSeenRelease: '2.4.6' }, '2.4.5')).toBe(false)
+  })
+  it('distingue RC, beta e estável, incluindo índices numéricos', () => {
+    expect(compareReleaseVersions('2.4.5', '2.4.5-rc.1')).toBe(1)
+    expect(compareReleaseVersions('2.4.5-rc.10', '2.4.5-rc.2')).toBe(1)
+    expect(compareReleaseVersions('2.4.5-beta.1', '2.4.5-rc.1')).toBe(-1)
+    expect(compareReleaseVersions('2.4.5+build.1', '2.4.5')).toBe(0)
+    expect(releaseNewsFor('2.4.5-rc.1', '2.4.4').at(-1)?.release).toBe('2.4.5-rc.1')
+    expect(releaseNewsFor('2.4.5', '2.4.5-rc.1')).toHaveLength(1)
+  })
+  it('persiste o marco sem perder preferências anteriores e rejeita valores inválidos', () => {
+    expect(
+      readPreferences({ theme: 'sepia', fontSize: 23, lastSeenRelease: '2.4.5-rc.1' }),
+    ).toMatchObject({ theme: 'sepia', fontSize: 23, lastSeenRelease: '2.4.5-rc.1' })
+    expect(readPreferences({ lastSeenRelease: 245 }).lastSeenRelease).toBe('')
+    expect(readPreferences({ lastSeenRelease: '<bad>' }).lastSeenRelease).toBe('')
+  })
+  it('cria demonstrações independentes e sem caminho em disco', () => {
+    const table = createNewsDemo('table'),
+      zen = createNewsDemo('zen')
+    expect(table.id).not.toBe(zen.id)
+    expect(table.path).toBeNull()
+    expect(table.projectId).toBeNull()
+    expect(table.dirty).toBe(true)
+    expect(table.content.content?.[0].type).toBe('table')
+    expect(zen.content.content?.[0].type).toBe('paragraph')
+    table.content.content!.push({ type: 'paragraph' })
+    expect(createNewsDemo('table').content.content).toHaveLength(2)
+  })
+})

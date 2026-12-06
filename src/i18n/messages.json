@@ -4858,5 +4858,192 @@
     "Alternar encabezado de tabla",
     "Alternar encabezado de tabla",
     "切換表格標題列"
+  ],
+  [
+    "Uma janela com contorno mais suave.",
+    "A smoother window.",
+    "よりなめらかなウィンドウ。",
+    "更流畅的窗口轮廓。",
+    "Ein Fenster mit sanfteren Konturen.",
+    "Uma janela com contorno mais suave.",
+    "Una ventana con contornos más suaves.",
+    "Una ventana con contornos más suaves.",
+    "更流暢的視窗輪廓。"
+  ],
+  [
+    "Cantos contínuos ao restaurar e os quatro cantos preenchidos ao maximizar. Experimente alternar o tamanho da janela.",
+    "Smooth corners when restored, filled corners when maximized. Try changing the window size.",
+    "通常表示ではなめらかな角、最大化では四隅まで表示します。ウィンドウのサイズを切り替えてみましょう。",
+    "还原时采用平滑圆角，最大化时填满四角。试试切换窗口大小。",
+    "Sanfte Ecken im normalen Fenster, ausgefüllte Ecken beim Maximieren. Probiere die Fenstergröße aus.",
+    "Cantos contínuos ao restaurar e os quatro cantos preenchidos ao maximizar. Experimente alternar o tamanho da janela.",
+    "Esquinas suaves al restaurar y completas al maximizar. Prueba cambiar el tamaño de la ventana.",
+    "Esquinas suaves al restaurar y completas al maximizar. Prueba a cambiar el tamaño de la ventana.",
+    "還原時採用平滑圓角，最大化時填滿四角。試試切換視窗大小。"
+  ],
+  [
+    "Testar a janela",
+    "Try the window",
+    "ウィンドウを試す",
+    "试用窗口",
+    "Fenster ausprobieren",
+    "Experimentar a janela",
+    "Probar la ventana",
+    "Probar la ventana",
+    "試用視窗"
+  ],
+  [
+    "Sua tabela pode crescer.",
+    "Room for your table to grow.",
+    "表をもっと自由に。",
+    "表格可以继续扩展。",
+    "Deine Tabelle kann wachsen.",
+    "A sua tabela pode crescer.",
+    "Tu tabla puede crecer.",
+    "Tu tabla puede crecer.",
+    "表格可以繼續擴充。"
+  ],
+  [
+    "Selecione uma célula e aproxime o mouse da esquerda da linha. Adicione linhas e colunas, alterne o cabeçalho ou remova o que não precisa.",
+    "Select a cell and move to the left of its row. Add rows and columns, toggle the header or remove what you no longer need.",
+    "セルを選択し、行の左側にマウスを移動します。行や列の追加、見出しの切り替え、不要な項目の削除ができます。",
+    "选中单元格，将鼠标移至该行左侧。添加行列、切换表头或删除不需要的内容。",
+    "Wähle eine Zelle und bewege die Maus links neben die Zeile. Füge Zeilen und Spalten hinzu, ändere die Kopfzeile oder entferne Unnötiges.",
+    "Selecione uma célula e aproxime o rato da esquerda da linha. Adicione linhas e colunas, alterne o cabeçalho ou remova o que não precisa.",
+    "Selecciona una celda y mueve el mouse a la izquierda de la fila. Añade filas y columnas, cambia el encabezado o elimina lo que no necesitas.",
+    "Selecciona una celda y mueve el ratón a la izquierda de la fila. Añade filas y columnas, cambia el encabezado o elimina lo que no necesitas.",
+    "選取儲存格，將滑鼠移至該列左側。新增列與欄、切換標題列或刪除不需要的內容。"
+  ],
+  [
+    "Testar a tabela",
+    "Try the table",
+    "表を試す",
+    "试用表格",
+    "Tabelle ausprobieren",
+    "Experimentar a tabela",
+    "Probar la tabla",
+    "Probar la tabla",
+    "試用表格"
+  ],
+  [
+    "Zen do seu jeito.",
+    "Zen, your way.",
+    "自分らしいZen。",
+    "随心使用禅模式。",
+    "Zen nach deinem Geschmack.",
+    "Zen à sua maneira.",
+    "Zen a tu manera.",
+    "Zen a tu manera.",
+    "隨心使用禪模式。"
+  ],
+  [
+    "A barra desligada continua desligada no Zen. Experimente em um rascunho separado; Esc traz os controles de volta.",
+    "A hidden toolbar stays hidden in Zen. Try it in a separate draft; Esc brings the controls back.",
+    "非表示のツールバーはZenでも非表示のままです。別の下書きで試せます。Escで操作部に戻れます。",
+    "隐藏的工具栏在禅模式下仍保持隐藏。可在单独的草稿中体验，按Esc恢复控件。",
+    "Eine ausgeblendete Werkzeugleiste bleibt auch in Zen verborgen. Probiere es in einem eigenen Entwurf aus; Esc bringt die Bedienelemente zurück.",
+    "A barra desativada continua desativada no Zen. Experimente num rascunho separado; Esc traz os controlos de volta.",
+    "La barra oculta sigue oculta en Zen. Pruébalo en un borrador aparte; Esc recupera los controles.",
+    "La barra oculta sigue oculta en Zen. Pruébalo en un borrador aparte; Esc recupera los controles.",
+    "隱藏的工具列在禪模式下仍保持隱藏。可在獨立草稿中體驗，按Esc恢復控制項。"
+  ],
+  [
+    "Testar o modo Zen",
+    "Try Zen mode",
+    "Zenモードを試す",
+    "试用禅模式",
+    "Zen-Modus ausprobieren",
+    "Experimentar o modo Zen",
+    "Probar el modo Zen",
+    "Probar el modo Zen",
+    "試用禪模式"
+  ],
+  [
+    "As novidades agora vêm com você.",
+    "What's new comes with you.",
+    "新機能をいつでも確認。",
+    "新功能介绍随时可看。",
+    "Die Neuigkeiten begleiten dich.",
+    "As novidades agora vêm consigo.",
+    "Las novedades te acompañan.",
+    "Las novedades te acompañan.",
+    "新功能介紹隨時可看。"
+  ],
+  [
+    "Depois de atualizar, conheça o que mudou. Feche quando quiser e volte em Configurações → Sobre → Atualizações.",
+    "See what changed after updating. Close whenever you like and return through Settings → About → Updates.",
+    "更新後に変更点を確認できます。いつでも閉じられ、設定→このアプリについて→更新から再表示できます。",
+    "更新后了解变化，随时关闭，并可在设置→关于→更新中重新查看。",
+    "Entdecke nach dem Update die Änderungen. Schließe die Übersicht jederzeit und öffne sie unter Einstellungen → Über → Updates erneut.",
+    "Depois de atualizar, conheça o que mudou. Feche quando quiser e volte em Definições → Sobre → Atualizações.",
+    "Conoce los cambios después de actualizar. Cierra cuando quieras y vuelve en Configuración → Acerca de → Actualizaciones.",
+    "Conoce los cambios después de actualizar. Cierra cuando quieras y vuelve en Configuración → Acerca de → Actualizaciones.",
+    "更新後了解變更，隨時關閉，並可在設定→關於→更新中重新查看。"
+  ],
+  [
+    "Ver nas configurações",
+    "Find it in Settings",
+    "設定で確認",
+    "在设置中查看",
+    "In den Einstellungen ansehen",
+    "Ver nas definições",
+    "Ver en configuración",
+    "Ver en configuración",
+    "在設定中查看"
+  ],
+  [
+    "Novidades da versão {version}",
+    "What's new in {version}",
+    "{version}の新機能",
+    "{version}版本的新功能",
+    "Neu in Version {version}",
+    "Novidades da versão {version}",
+    "Novedades de la versión {version}",
+    "Novedades de la versión {version}",
+    "{version}版本的新功能"
+  ],
+  [
+    "Esta é uma versão de testes (beta ou RC). Bugs podem ser encontrados.",
+    "This is a test version (beta or RC). You may encounter bugs.",
+    "これはテスト版（ベータまたはRC）です。不具合が発生する場合があります。",
+    "这是测试版本（beta或RC），可能存在错误。",
+    "Dies ist eine Testversion (Beta oder RC). Fehler können auftreten.",
+    "Esta é uma versão de testes (beta ou RC). Podem ser encontrados erros.",
+    "Esta es una versión de prueba (beta o RC). Puedes encontrar errores.",
+    "Esta es una versión de prueba (beta o RC). Puedes encontrar errores.",
+    "這是測試版本（beta或RC），可能存在錯誤。"
+  ],
+  [
+    "Ignorar novidades",
+    "Skip the news",
+    "新機能紹介をスキップ",
+    "跳过新功能介绍",
+    "Neuigkeiten überspringen",
+    "Ignorar novidades",
+    "Omitir novedades",
+    "Omitir novedades",
+    "略過新功能介紹"
+  ],
+  [
+    "Páginas de novidades",
+    "What's new pages",
+    "新機能紹介のページ",
+    "新功能介绍页面",
+    "Seiten der Neuigkeiten",
+    "Páginas de novidades",
+    "Páginas de novedades",
+    "Páginas de novedades",
+    "新功能介紹頁面"
+  ],
+  [
+    "Ver novidades desta versão",
+    "See what's new in this version",
+    "このバージョンの新機能",
+    "查看此版本的新功能",
+    "Neuigkeiten dieser Version ansehen",
+    "Ver novidades desta versão",
+    "Ver novedades de esta versión",
+    "Ver novedades de esta versión",
+    "查看此版本的新功能"
   ]
 ]

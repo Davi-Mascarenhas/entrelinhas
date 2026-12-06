@@ -3069,3 +3069,135 @@ body,
 :root[data-window-shape='square'] {
   background: var(--bg);
 }
+
+.whats-new {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+}
+.whats-new .modal-header {
+  flex-shrink: 0;
+}
+.news-content {
+  overflow: auto;
+  min-height: 0;
+}
+.news-preview {
+  margin: 0 24px 16px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: 9px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, var(--bg));
+  font-size: 12px;
+}
+.news-media {
+  height: clamp(140px, 28vh, 230px);
+  margin: 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.news-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 32% 36%;
+  display: block;
+}
+.news-intro {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--accent);
+  background: radial-gradient(ellipse at top, var(--accent-soft), transparent 75%);
+}
+.news-intro > span {
+  font-size: 22px;
+  color: var(--text);
+}
+.news-intro strong {
+  font-weight: 400;
+  color: var(--accent);
+}
+.news-intro > div {
+  display: flex;
+  gap: 28px;
+  opacity: 0.65;
+}
+.news-copy {
+  padding: 22px 28px 24px;
+}
+.news-eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin-bottom: 9px;
+}
+.news-copy h3 {
+  font-size: clamp(19px, 3vw, 25px);
+  font-weight: 450;
+  margin: 0 0 10px;
+  outline: none;
+}
+.news-copy > .muted {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.news-try {
+  color: var(--accent);
+  background: var(--accent-soft);
+  gap: 20px;
+  padding: 10px 14px;
+}
+.news-actions {
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  flex-shrink: 0;
+}
+.news-actions > div {
+  display: flex;
+  gap: 6px;
+}
+.news-dots {
+  display: flex;
+  gap: 6px;
+}
+.news-dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--border);
+}
+.news-dots button[aria-current] {
+  background: var(--accent);
+}
+@media (max-width: 540px) {
+  .news-actions {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .news-dots {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .news-actions > button {
+    padding-inline: 6px;
+  }
+  .news-copy {
+    padding: 18px 20px;
+  }
+  .news-media {
+    margin-inline: 20px;
+  }
+}

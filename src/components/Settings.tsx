@@ -70,13 +70,17 @@ export function Settings({
   onChange,
   onClose,
   updates,
+  onWhatsNew,
+  initialSection = 'appearance',
 }: {
   preferences: Preferences
   onChange: (change: Partial<Preferences>) => void
   onClose: () => void
   updates: UpdatesController
+  onWhatsNew: () => void
+  initialSection?: string
 }) {
-  const [section, setSection] = useState('appearance'),
+  const [section, setSection] = useState(initialSection),
     [capturing, setCapturing] = useState<ShortcutAction | null>(null)
   const toggle = (
     key:
@@ -556,7 +560,7 @@ export function Settings({
                 {tr('Local, offline e com salvamento manual.')}
               </p>
               <p className="small muted">{tr('Por Davi Mascarenhas · Licença MIT')}</p>
-              <UpdateControl updates={updates} />
+              <UpdateControl updates={updates} onWhatsNew={onWhatsNew} />
             </div>
           )}
         </div>

@@ -1,0 +1,160 @@
+import { createNote } from './notes'
+import type { Preferences } from './types'
+import { tr } from '../i18n'
+
+export type NewsAction = 'about' | 'window' | 'table' | 'zen'
+export interface NewsPage {
+  release: string
+  title: string
+  description: string
+  action: NewsAction
+  label: string
+  image?: string
+}
+
+export const releaseCatalog = [
+  {
+    version: '2.4.4',
+    pages: [
+      {
+        title: 'Uma janela com contorno mais suave.',
+        description:
+          'Cantos contínuos ao restaurar e os quatro cantos preenchidos ao maximizar. Experimente alternar o tamanho da janela.',
+        action: 'window',
+        label: 'Testar a janela',
+        image: '/news/window.png',
+      },
+      {
+        title: 'Sua tabela pode crescer.',
+        description:
+          'Selecione uma célula e aproxime o mouse da esquerda da linha. Adicione linhas e colunas, alterne o cabeçalho ou remova o que não precisa.',
+        action: 'table',
+        label: 'Testar a tabela',
+        image: '/news/table.png',
+      },
+      {
+        title: 'Zen do seu jeito.',
+        description:
+          'A barra desligada continua desligada no Zen. Experimente em um rascunho separado; Esc traz os controles de volta.',
+        action: 'zen',
+        label: 'Testar o modo Zen',
+        image: '/news/zen.png',
+      },
+    ],
+  },
+  {
+    version: '2.4.5',
+    pages: [
+      {
+        title: 'As novidades agora vêm com você.',
+        description:
+          'Depois de atualizar, conheça o que mudou. Feche quando quiser e volte em Configurações → Sobre → Atualizações.',
+        action: 'about',
+        label: 'Ver nas configurações',
+      },
+    ],
+  },
+] as const
+
+export function compareReleaseVersions(left: string, right: string) {
+  const parse = (value: string) =>
+    /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(value)
+  const a = parse(left),
+    b = parse(right)
+  if (!a || !b) return a ? 1 : b ? -1 : 0
+  for (let i = 1; i <= 3; i++) {
+    const difference = Number(a[i]) - Number(b[i])
+    if (difference) return Math.sign(difference)
+  }
+  if (a[4] === b[4]) return 0
+  if (!a[4] || !b[4]) return a[4] ? -1 : 1
+  const x = a[4].split('.'),
+    y = b[4].split('.')
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if (x[i] === undefined || y[i] === undefined) return x[i] === undefined ? -1 : 1
+    if (x[i] === y[i]) continue
+    const xn = /^\d+$/.test(x[i]),
+      yn = /^\d+$/.test(y[i])
+    return xn && yn
+      ? Math.sign(Number(x[i]) - Number(y[i]))
+      : xn !== yn
+        ? xn
+          ? -1
+          : 1
+        : x[i] < y[i]
+          ? -1
+          : 1
+  }
+  return 0
+}
+
+export function releaseNewsFor(version: string, since = '', latestOnly = false): NewsPage[] {
+  const base = version.split('-')[0].split('+')[0]
+  return releaseCatalog
+    .filter(
+      (release) =>
+        compareReleaseVersions(release.version, base) <= 0 &&
+        (latestOnly
+          ? release.version === base
+          : compareReleaseVersions(release.version, since) > 0),
+    )
+    .sort((a, b) => compareReleaseVersions(a.version, b.version))
+    .flatMap((release) =>
+      release.pages.map((page) => ({
+        ...page,
+        release: release.version === base ? version : release.version,
+      })),
+    )
+}
+
+export function shouldShowReleaseNews(preferences: Preferences, version: string) {
+  return (
+    preferences.onboardingCompleted &&
+    compareReleaseVersions(version, preferences.lastSeenRelease) > 0 &&
+    releaseNewsFor(version, preferences.lastSeenRelease).length > 0
+  )
+}
+
+// As demonstrações abrem rascunhos próprios; nenhum documento aberto é editado.
+export function createNewsDemo(action: 'table' | 'zen') {
+  const note = createNote('md')
+  note.title = tr(action === 'table' ? 'Tabela' : 'Modo Zen')
+  note.titleIsDefault = false
+  note.dirty = true
+  note.content = {
+    type: 'doc',
+    content:
+      action === 'table'
+        ? [
+            {
+              type: 'table',
+              content: Array.from({ length: 3 }, (_, row) => ({
+                type: 'tableRow',
+                content: Array.from({ length: 3 }, (_, column) => ({
+                  type: row === 0 ? 'tableHeader' : 'tableCell',
+                  content: [
+                    {
+                      type: 'paragraph',
+                      content: [
+                        {
+                          type: 'text',
+                          text:
+                            row === 0 ? String.fromCharCode(65 + column) : String(row * 3 + column),
+                        },
+                      ],
+                    },
+                  ],
+                })),
+              })),
+            },
+            { type: 'paragraph' },
+          ]
+        : [
+            {
+              type: 'paragraph',
+              content: [{ type: 'text', text: tr('Um espaço tranquilo para escrever.') }],
+            },
+          ],
+  }
+  return note
+}

@@ -2,7 +2,13 @@ import { tr } from '../i18n'
 import { Download, RefreshCw, TriangleAlert } from 'lucide-react'
 import type { UpdatesController } from '../native/useUpdates'
 import { useEffect, useRef } from 'react'
-export function UpdateControl({ updates: u }: { updates: UpdatesController }) {
+export function UpdateControl({
+  updates: u,
+  onWhatsNew,
+}: {
+  updates: UpdatesController
+  onWhatsNew?: () => void
+}) {
   const section = useRef<HTMLElement>(null)
   useEffect(() => {
     if (u.phase !== 'available' || !u.info) return
@@ -87,6 +93,11 @@ export function UpdateControl({ updates: u }: { updates: UpdatesController }) {
         </p>
       )}
       <div className="update-actions">
+        {onWhatsNew && (
+          <button type="button" data-news-reopen disabled={busy} onClick={onWhatsNew}>
+            {tr('Ver novidades desta versão')}
+          </button>
+        )}
         <button type="button" disabled={busy} onClick={() => void u.check()}>
           <RefreshCw size={15} aria-hidden="true" />{' '}
           {u.phase === 'error' && !u.info ? tr('Tentar novamente') : tr('Procurar atualização')}

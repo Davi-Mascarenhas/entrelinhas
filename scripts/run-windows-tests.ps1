@@ -1,5 +1,6 @@
 param(
   [Parameter(Mandatory=$true)][string]$Installer,
+  [ValidateSet('all','news')][string]$Batch = 'all',
   [string]$OutputDirectory = (Join-Path $PWD 'artifacts/windows')
 )
 $ErrorActionPreference = 'Stop'
@@ -66,6 +67,7 @@ try {
   $consoleLog = Join-Path $OutputDirectory 'test-console.log'
   $errorLog = Join-Path $OutputDirectory 'test-error.log'
   $arguments = '-u "{0}" --installer "{1}" --output "{2}"' -f $script,$Installer,$OutputDirectory
+  $arguments += ' --batch ' + $Batch
   $testProcess = Start-Process -FilePath $python -ArgumentList $arguments -Credential $credential -LoadUserProfile -Environment $testEnvironment -WorkingDirectory $PWD.ProviderPath -PassThru -RedirectStandardOutput $consoleLog -RedirectStandardError $errorLog
   if (-not $testProcess.WaitForExit(1200000)) { Stop-Process -Id $testProcess.Id -Force; throw 'Tempo excedido nos testes Windows.' }
   Get-Content $consoleLog -Encoding utf8

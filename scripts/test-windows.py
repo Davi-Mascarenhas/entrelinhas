@@ -132,6 +132,7 @@ def webview_driver(output):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--batch', choices=['all','news'], default='all')
     parser.add_argument('--installer', required=True, type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/windows')
     args = parser.parse_args()
@@ -184,6 +185,21 @@ def main():
         txt.write_text('**Texto literal** 日本語', encoding='utf-8')
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'Edge WebDriver')
+            if args.batch == 'news':
+                app.start()
+                assert app.ipc('plugin:app|version') == version
+                assert defaults_snapshot() == baseline
+                passed('pacote final instalado, versão nativa e padrões do usuário preservados')
+                from news_checks import exercise as check_news
+                check_news(app, output, wait, passed)
+                app.close()
+                (output / 'results.json').write_text(json.dumps({
+                    'version':version, 'platform':platform.platform(), 'webview2':runtime_version,
+                    'passed':len(results), 'checks':results, 'batch':'news',
+                    'installerSha256':hashlib.sha256(installer.read_bytes()).hexdigest(),
+                },ensure_ascii=False,indent=2),encoding='utf-8')
+                print(f'{len(results)} verificações Windows de novidades passaram.',flush=True)
+                return
             database = Path(os.environ['APPDATA']) / 'io.github.bitdevy.entrelinhas/library.sqlite3'
             assert not database.exists()
             for lcid, language in [(1033, 'en'), (1041, 'ja'), (2052, 'zh-CN'), (1031, 'de'), (2070, 'pt-PT'), (3082, 'es-419'), (1034, 'es-ES'), (1028, 'zh-TW')]:
@@ -268,6 +284,21 @@ def main():
             assert app.js('return document.documentElement.dataset.theme') == 'sepia'
             passed('preferências persistem; rascunhos não são recuperados ao reabrir')
             app.close()
+            if args.batch == 'news':
+                app.start()
+                assert app.ipc('plugin:app|version') == version
+                assert defaults_snapshot() == baseline
+                passed('pacote final instalado, versão nativa e padrões do usuário preservados')
+                from news_checks import exercise as check_news
+                check_news(app, output, wait, passed)
+                app.close()
+                (output / 'results.json').write_text(json.dumps({
+                    'version':version, 'platform':platform.platform(), 'webview2':runtime_version,
+                    'passed':len(results), 'checks':results, 'batch':'news',
+                    'installerSha256':hashlib.sha256(installer.read_bytes()).hexdigest(),
+                },ensure_ascii=False,indent=2),encoding='utf-8')
+                print(f'{len(results)} verificações Windows de novidades passaram.',flush=True)
+                return
             database = Path(os.environ['APPDATA']) / 'io.github.bitdevy.entrelinhas/library.sqlite3'
             assert database.exists(), database
             library_hash = hashlib.sha256(database.read_bytes()).hexdigest()

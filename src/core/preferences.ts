@@ -8,6 +8,7 @@ export const defaultPreferences: Preferences = {
   theme: 'light',
   themeChosen: false,
   onboardingCompleted: false,
+  lastSeenRelease: '',
   cursor: 'block',
   autoImmersive: true,
   askBeforeDiscard: false,
@@ -88,6 +89,12 @@ export function readPreferences(value: unknown): Preferences {
   // Uma escolha de tema durante o novo fluxo ainda não conclui as três etapas.
   result.onboardingCompleted =
     typeof input.onboardingCompleted === 'boolean' ? input.onboardingCompleted : result.themeChosen
+  if (
+    typeof input.lastSeenRelease === 'string' &&
+    input.lastSeenRelease.length <= 80 &&
+    /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(input.lastSeenRelease)
+  )
+    result.lastSeenRelease = input.lastSeenRelease
   if (isLanguage(input.language)) result.language = input.language
   result.languageChosen =
     typeof input.languageChosen === 'boolean'

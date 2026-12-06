@@ -52,6 +52,15 @@ import { useUpdates } from './native/useUpdates'
 import { Sidebar } from './components/Sidebar'
 import { LibrarySearch } from './components/LibrarySearch'
 import { FindBar } from './components/FindBar'
+import { version } from '../package.json'
+import { WhatsNew } from './components/WhatsNew'
+import {
+  createNewsDemo,
+  releaseNewsFor,
+  shouldShowReleaseNews,
+  type NewsAction,
+  type NewsPage,
+} from './core/releaseNews'
 import { WelcomeTheme } from './components/WelcomeTheme'
 import { Settings } from './components/Settings'
 import { TooltipLayer } from './components/TooltipLayer'
@@ -92,6 +101,8 @@ export default function App() {
   const [activeId, setActiveIdState] = useState(() => notes[0].id)
   const [immersive, setImmersive] = useState(false),
     [settings, setSettings] = useState(false)
+  const [newsPages, setNewsPages] = useState<NewsPage[]>([])
+  const [settingsStart, setSettingsStart] = useState('appearance')
   const [librarySearch, setLibrarySearch] = useState(false)
   const [renameId, setRenameId] = useState<string | null>(null)
   const setActiveId = useCallback((value: SetStateAction<string>) => {
@@ -147,7 +158,34 @@ export default function App() {
       window.removeEventListener('mousedown', outside)
     }
   }, [menu])
-  const closeSettings = useCallback(() => setSettings(false), [])
+  const closeSettings = useCallback(() => {
+    setSettings(false)
+    setSettingsStart('appearance')
+  }, [])
+  const finishNews = () => {
+    setNewsPages([])
+    setPreferences((current) => ({ ...current, lastSeenRelease: version }))
+  }
+  const tryNews = (action: NewsAction) => {
+    finishNews()
+    setImmersive(false)
+    if (action === 'about') {
+      setSettingsStart('about')
+      setSettings(true)
+      return
+    }
+    if (action === 'window') {
+      if (isTauri())
+        void getCurrentWindow()
+          .toggleMaximize()
+          .catch((error) => notify(errorMessage(error)))
+      return
+    }
+    const demo = createNewsDemo(action)
+    setNotes((current) => [...current, demo])
+    setActiveId(demo.id)
+    setImmersive(action === 'zen')
+  }
   const newNote = useCallback(
     (projectId: string | null = null) => {
       const note = createNote(preferences.defaultFormat, projectId)
@@ -203,7 +241,7 @@ export default function App() {
     [fileOps.openPath],
   )
   useIncomingFiles(
-    preferencesLoaded && preferences.onboardingCompleted && !updateInstalling,
+    preferencesLoaded && preferences.onboardingCompleted && !newsPages.length && !updateInstalling,
     openIncoming,
     notify,
   )
@@ -262,6 +300,8 @@ export default function App() {
         setPlatform(bootstrap.platform)
         setLanguage(loaded.language)
         setPreferences(loaded)
+        if (shouldShowReleaseNews(loaded, version))
+          setNewsPages(releaseNewsFor(version, loaded.lastSeenRelease))
         setProjects(library.projects)
         setDocuments(library.documents)
         setNotes((current) =>
@@ -1083,9 +1123,21 @@ export default function App() {
             setPreferences((current) => ({
               ...current,
               onboardingCompleted: true,
+              lastSeenRelease: version,
               themeChosen: true,
               languageChosen: true,
             }))
+            requestAnimationFrame(() => editors.current.get(activeId)?.commands.focus())
+          }}
+        />
+      )}
+      {newsPages.length > 0 && (
+        <WhatsNew
+          version={version}
+          pages={newsPages}
+          onTry={tryNews}
+          onClose={() => {
+            finishNews()
             requestAnimationFrame(() => editors.current.get(activeId)?.commands.focus())
           }}
         />
@@ -1096,6 +1148,12 @@ export default function App() {
       {settings && (
         <Settings
           updates={updates}
+          initialSection={settingsStart}
+          onWhatsNew={() => {
+            closeSettings()
+            setImmersive(false)
+            setNewsPages(releaseNewsFor(version, '', true))
+          }}
           preferences={preferences}
           onChange={(change) => {
             if (change.language) setLanguage(change.language)

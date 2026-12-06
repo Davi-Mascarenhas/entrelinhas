@@ -1,6 +1,12 @@
 name: Windows installer
 on:
   workflow_dispatch:
+    inputs:
+      validation_scope:
+        description: 'Testes: suíte completa ou novidades da versão'
+        type: choice
+        options: [all, news]
+        default: all
   push:
     branches: [main]
     paths:
@@ -20,6 +26,7 @@ on:
       - 'scripts/zen_layout_checks.py'
       - 'scripts/image_list_zen_checks.py'
       - 'scripts/window_table_checks.py'
+      - 'scripts/news_checks.py'
       - 'scripts/update_checks.py'
       - 'scripts/windows_update_checks.py'
       - 'scripts/check-windows-subsystem.py'
@@ -37,6 +44,7 @@ jobs:
     env:
       CARGO_BUILD_JOBS: 2
       PYTHONIOENCODING: utf-8
+      ENTRELINHAS_TEST_BATCH: ${{ inputs.validation_scope || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,10 +71,17 @@ jobs:
       - run: npm ci
       - name: Frontend checks
         run: |
-          npm run check
+          if ($env:ENTRELINHAS_TEST_BATCH -eq 'news') {
+            npx tsc -b
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts
+          } else {
+            npm run check
+          }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run format:check
       - name: Rust checks on Windows
+        if: env.ENTRELINHAS_TEST_BATCH != 'news'
         run: |
           cargo test --manifest-path src-tauri/Cargo.toml --lib --locked
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -93,6 +108,7 @@ jobs:
           key: windows-cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
       - name: Restore isolated updater fixtures for identical app sources
         id: updater-fixtures
+        if: env.ENTRELINHAS_TEST_BATCH != 'news'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -102,10 +118,10 @@ jobs:
             artifacts/update-fixtures/test.key.pub
           key: windows-updater-fixtures-v1-${{ hashFiles('src/**', 'public/**', 'assets/**', 'src-tauri/src/**', 'src-tauri/Cargo.*', 'src-tauri/build.rs', 'src-tauri/*.json', 'src-tauri/capabilities/**', 'src-tauri/windows/**', 'src-tauri/icons/**', 'src-tauri/resources/**', 'package*.json', 'vite.config.ts', 'tsconfig.json', 'scripts/build-update-fixtures.py') }}
       - name: Build isolated updater test installers
-        if: steps.updater-fixtures.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.updater-fixtures.outputs.cache-hit != 'true'
         run: python scripts/build-update-fixtures.py
       - name: Cache disposable fixtures without private keys
-        if: steps.updater-fixtures.outputs.cache-hit != 'true'
+        if: env.ENTRELINHAS_TEST_BATCH != 'news' && steps.updater-fixtures.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -119,7 +135,7 @@ jobs:
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $installer = Get-Item "src-tauri/target/release/bundle/nsis/Entrelinhas_${version}_x64-setup.exe"
           if (-not $installer) { throw 'Instalador não encontrado.' }
-          ./scripts/run-windows-tests.ps1 -Installer $installer.FullName
+          ./scripts/run-windows-tests.ps1 -Installer $installer.FullName -Batch $env:ENTRELINHAS_TEST_BATCH
       - name: Prepare downloadable installer and checksum
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
