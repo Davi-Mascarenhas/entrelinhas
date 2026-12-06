@@ -174,9 +174,11 @@ export default function App() {
   }
   const tryNews = (action: NewsAction) => {
     setImmersive(false)
-    if (action === 'about' || action === 'themes') {
+    if (action === 'about' || action === 'themes' || action === 'toolbar') {
       setNewsSuspended(true)
-      setSettingsStart(action === 'themes' ? 'appearance' : 'about')
+      setSettingsStart(
+        action === 'themes' ? 'appearance' : action === 'toolbar' ? 'toolbar' : 'about',
+      )
       setSettings(true)
       return
     }

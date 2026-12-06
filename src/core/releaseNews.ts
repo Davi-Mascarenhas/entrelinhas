@@ -2,7 +2,7 @@ import { createNote } from './notes'
 import type { Preferences } from './types'
 import { tr } from '../i18n'
 
-export type NewsAction = 'about' | 'window' | 'table' | 'zen' | 'themes'
+export type NewsAction = 'about' | 'window' | 'table' | 'zen' | 'themes' | 'toolbar'
 export interface NewsPage {
   release: string
   title: string
@@ -103,7 +103,7 @@ export const releaseCatalog = [
         title: 'Mais fluidez para suas ideias.',
         description:
           'Comandos com navegação suave, citações de documentos com @ e uma barra mais enxuta. Escolha os controles de tamanho, alterne o alinhamento e crie links com texto próprio.',
-        action: 'themes',
+        action: 'toolbar',
         label: 'Ver nas configurações',
         image: '/news/writing-2.4.8.png',
       },

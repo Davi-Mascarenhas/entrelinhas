@@ -97,6 +97,10 @@ def exercise(app, output, wait, passed):
     image=app.js('const i=document.querySelector(".news-media img");return i&&i.complete&&i.naturalWidth>0')
     if (Path(__file__).resolve().parents[1]/'public/news/writing-2.4.8.png').exists(): assert image
     if image: app.screenshot(output/'writing-news.png')
+    app.click('[data-news-action=toolbar]')
+    assert app.js('return !!document.querySelector("[data-section=toolbar][aria-current]")||!!document.querySelector("[data-formatting-position=side]")')
+    app.click('[aria-label="Voltar às novidades"]')
+    wait(lambda:app.js('return !!document.querySelector(".whats-new")'),'retorno da barra às novidades')
     app.click('.whats-new .modal-header button')
     app.key(',',ctrl=True);app.click('[data-section=about]');app.click('[data-news-reopen]')
     assert app.js('return document.querySelector(".whats-new .modal-header h2").textContent.includes("2.4.8")')
