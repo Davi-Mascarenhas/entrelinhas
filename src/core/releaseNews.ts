@@ -109,6 +109,19 @@ export const releaseCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.9',
+    pages: [
+      {
+        title: 'Ferramentas no ponto certo.',
+        description:
+          'A barra lateral fica centralizada na vertical. Em janelas mais baixas, ganha mais espaço acima e abaixo para continuar confortável.',
+        action: 'toolbar',
+        label: 'Ver nas configurações',
+        image: '/news/toolbar-2.4.9.png',
+      },
+    ],
+  },
 ] as const
 
 // Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.

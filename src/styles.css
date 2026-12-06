@@ -3505,7 +3505,8 @@ body,
   border-radius: 0 8px 8px 0;
 }
 .formatting-side .formatting-dock:not(:empty) {
-  top: var(--toolbar-top, 144px);
+  top: calc(var(--toolbar-top, 144px) + 12px);
+  bottom: 46px;
   width: 48px;
   padding: 0;
 }
@@ -3560,5 +3561,11 @@ body,
 }
 
 .formatting-side .formatting-dock:not(:empty) {
-  align-items: flex-start;
+  align-items: center;
+}
+@media (max-height: 600px) {
+  .formatting-side .formatting-dock:not(:empty) {
+    top: calc(var(--toolbar-top, 144px) + 24px);
+    bottom: 58px;
+  }
 }
