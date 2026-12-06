@@ -170,8 +170,8 @@ export default function App() {
   const tryNews = (action: NewsAction) => {
     finishNews()
     setImmersive(false)
-    if (action === 'about') {
-      setSettingsStart('about')
+    if (action === 'about' || action === 'themes') {
+      setSettingsStart(action === 'themes' ? 'appearance' : 'about')
       setSettings(true)
       return
     }

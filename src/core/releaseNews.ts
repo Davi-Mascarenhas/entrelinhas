@@ -2,7 +2,7 @@ import { createNote } from './notes'
 import type { Preferences } from './types'
 import { tr } from '../i18n'
 
-export type NewsAction = 'about' | 'window' | 'table' | 'zen'
+export type NewsAction = 'about' | 'window' | 'table' | 'zen' | 'themes'
 export interface NewsPage {
   release: string
   title: string
@@ -51,6 +51,18 @@ export const releaseCatalog = [
           'Depois de atualizar, conheça o que mudou. Feche quando quiser e volte em Configurações → Sobre → Atualizações.',
         action: 'about',
         label: 'Ver nas configurações',
+      },
+    ],
+  },
+  {
+    version: '2.4.6',
+    pages: [
+      {
+        title: 'Seis atmosferas para suas palavras.',
+        description:
+          'Carmim traz um vermelho profundo; Pride combina ameixa, lavanda e detalhes de arco-íris; Maré ilumina a escrita em azul e verde-mar. Seus temas anteriores continuam aqui.',
+        action: 'themes',
+        label: 'Escolher meu tema',
       },
     ],
   },
