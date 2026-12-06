@@ -54,3 +54,18 @@ Instalação local atualizada com `scripts/install-local.sh`. Uma abertura com p
 ![Pride em 720 × 480](screenshots/themes-2.4.6-pride-small.png)
 
 ![Pride no Zen em 720 × 480](screenshots/themes-2.4.6-pride-small-zen.png)
+
+## Windows e pacotes finais
+
+[Execução Windows 47601778862](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47601778862), em Windows Server 2025 com WebView2 158.0.4370.45, a partir de `dca05fe`, com o mesmo código de produção validado no Linux.
+
+- 56 testes frontend focados; TypeScript, Prettier, Rustfmt e Clippy aprovados.
+- 1 teste Rust focado de persistência aprovado.
+- 12 verificações nativas no wizard e no aplicativo instalado: os seis temas, seus menus e o Zen, faixas de seleção Pride, traduções na janela mínima, reaberturas reais e novidades. Os padrões de arquivos do usuário do runner foram preservados.
+- As assinaturas Ed25519 dos dois pacotes foram verificadas criptograficamente, incluindo a versão assinada. Não são certificados Authenticode.
+
+SHA-256 do instalador Windows: `b87ef7f2c25458bcbd7aba5ff32751b0ac923aeed940ec6a0444670f09587d5b`. Os relatórios estruturados, capturas e hashes estão em `artifacts/release-2.4.6-rc.1/` e acompanham a prévia. As alterações posteriores a `dca05fe` registram documentação e evidências; a comparação do código de produção não apresentou diferenças.
+
+![Faixas de seleção Pride no Windows](screenshots/themes-2.4.6-windows-pride-settings.png)
+
+![Arco pixelado no Zen do Windows](screenshots/themes-2.4.6-windows-pride-zen.png)
