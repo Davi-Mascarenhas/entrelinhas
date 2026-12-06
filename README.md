@@ -6,7 +6,7 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ![Uma pausa para escrever no Entrelinhas, em Sépia Noturno](docs/screenshots/theme-sepia.png)
 
-[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.5](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5)
+[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.6](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6)
 
 ## Encontre seu ritmo
 
@@ -18,17 +18,17 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ## Uma atmosfera para cada escrita
 
-Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste suave e espaço para o texto. A [prévia 2.4.6-rc.3](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.3) acrescenta Carmim, Pride e Maré aos três temas da versão estável.
+Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste suave e espaço para o texto. Claro, Escuro e Sépia Noturno se juntam a Carmim, Pride e Maré: seis atmosferas para acompanhar sua escrita.
 
 | Claro | Escuro | Sépia Noturno |
 | --- | --- | --- |
 | ![Tema Claro](docs/screenshots/theme-light.png) | ![Tema Escuro](docs/screenshots/theme-dark.png) | ![Tema Sépia Noturno](docs/screenshots/theme-sepia.png) |
 
-| Carmim · prévia | Pride · prévia | Maré · prévia |
+| Carmim | Pride | Maré |
 | --- | --- | --- |
 | ![Carmim: vermelho profundo](docs/screenshots/theme-carmine.png) | ![Pride: ameixa e lavanda com detalhes de arco-íris](docs/screenshots/theme-pride.png) | ![Maré: azul e verde-mar](docs/screenshots/theme-tide.png) |
 
-Capturas reais da prévia, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/zen.png) · [Detalhes do Pride](docs/screenshots/theme-pride-settings.png) · [Validação da prévia](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.3).
+Capturas reais do aplicativo, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/zen.png) · [Detalhes do Pride](docs/screenshots/theme-pride-settings.png).
 
 ## Seus arquivos, suas decisões
 
@@ -60,6 +60,6 @@ npm ci
 npm run desktop
 ```
 
-[Requisitos, compilação e testes](docs/guide.md#desenvolvimento) · [Validação da versão estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5)
+[Requisitos, compilação e testes](docs/guide.md#desenvolvimento)
 
 Licença [MIT](LICENSE).
