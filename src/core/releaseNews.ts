@@ -83,6 +83,19 @@ export const releaseCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.7',
+    pages: [
+      {
+        title: 'Um começo mais tranquilo.',
+        description:
+          'Ao abrir o aplicativo, a lateral dos projetos começa recolhida. Abra seu espaço quando quiser; o modo Zen continua respeitando sua escolha durante a escrita.',
+        action: 'themes',
+        label: 'Ver nas configurações',
+        image: '/news/stable-2.4.6-themes.png',
+      },
+    ],
+  },
 ] as const
 
 // Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.

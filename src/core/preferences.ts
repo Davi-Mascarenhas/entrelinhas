@@ -21,7 +21,7 @@ export const defaultPreferences: Preferences = {
   editorWidth: 740,
   sidebarSide: 'left',
   sidebarWidth: 244,
-  sidebarVisible: true,
+  sidebarVisible: false,
   tabsPosition: 'top',
   spellcheck: false,
   selectionTools: true,

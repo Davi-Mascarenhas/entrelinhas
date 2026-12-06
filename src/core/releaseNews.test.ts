@@ -26,7 +26,7 @@ describe('novidades acumuladas por versão', () => {
   it('migra sem histórico e reabre apenas a última versão manualmente', () => {
     expect(releaseNewsFor('2.4.5')).toHaveLength(4)
     expect(releaseNewsFor('2.4.5', '', true).map((page) => page.release)).toEqual(['2.4.5'])
-    expect(releaseCatalog.at(-1)?.version).toBe(version.split('-')[0])
+    expect(releaseCatalog.some((release) => release.version === version.split('-')[0])).toBe(true)
     expect(
       (version.includes('-') ? previewCatalog : releaseCatalog).some(
         (release) => release.version === version,

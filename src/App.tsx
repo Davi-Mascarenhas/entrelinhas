@@ -303,7 +303,7 @@ export default function App() {
         }
         setPlatform(bootstrap.platform)
         setLanguage(loaded.language)
-        setPreferences(loaded)
+        setPreferences({ ...loaded, sidebarVisible: false })
         if (shouldShowReleaseNews(loaded, version))
           setNewsPages(releaseNewsFor(version, loaded.lastSeenRelease))
         setProjects(library.projects)
