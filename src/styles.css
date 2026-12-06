@@ -3065,3 +3065,7 @@ body,
 .table-controls .select-choice-icon {
   display: inline-flex;
 }
+
+:root[data-window-shape='square'] {
+  background: var(--bg);
+}

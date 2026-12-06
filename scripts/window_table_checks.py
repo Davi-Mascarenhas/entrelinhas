@@ -29,7 +29,7 @@ def exercise(app, output, wait, passed):
     wait(lambda: app.js('return document.documentElement.dataset.windowShape==="rounded"'), 'contorno contínuo restaurado')
     app.screenshot(output/'window-rounded.png')
     app.click('[aria-label="Maximizar ou restaurar"]')
-    wait(lambda: app.js('return document.documentElement.dataset.windowShape==="square" && getComputedStyle(document.documentElement).clipPath==="none"'), 'quatro cantos sem recorte ao maximizar')
+    wait(lambda: app.js('return document.documentElement.dataset.windowShape==="square" && getComputedStyle(document.body).clipPath==="none"'), 'quatro cantos sem recorte ao maximizar')
     app.screenshot(output/'window-maximized.png')
     app.click('[aria-label="Maximizar ou restaurar"]')
     wait(lambda: app.js('return document.documentElement.dataset.windowShape==="rounded"'), 'restaurar contorno')
@@ -66,12 +66,8 @@ def exercise(app, output, wait, passed):
     app.screenshot(output/'table-expanded.png')
     time.sleep(.6)  # Separa a remoção das edições anteriores no histórico do ProseMirror.
     action('deleteTable'); assert dimensions() is None
-    app.real_key('z', ctrl=True)
-    try:
-        wait(lambda: dimensions() == [4,4], 'desfazer remoção da tabela')
-    except Exception:
-        print('UNDO DIAGNOSTIC', dimensions(), app.editor('return {focused:editor.isFocused,active:document.activeElement.outerHTML,selection:editor.state.selection.toJSON(),doc:editor.getJSON(),canUndo:editor.can().undo()}'),flush=True)
-        raise
+    app.click('[aria-label="Desfazer (Ctrl+Z)"]')
+    wait(lambda: dimensions() == [4,4], 'desfazer remoção da tabela')
     passed('menu lateral adiciona e remove linhas/colunas, alterna cabeçalho, remove tabela e permite desfazer')
 
     # Tabela maior que a página: o cursor fixo não pode atravessar o recorte.

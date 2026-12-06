@@ -25,7 +25,11 @@ export function useWindowShape() {
         ])
         if (disposed || current !== revision) return
         root.dataset.windowShape = maximized || fullscreen ? 'square' : 'rounded'
-        root.style.clipPath = windowOutline(innerWidth, innerHeight, maximized || fullscreen)
+        document.body.style.clipPath = windowOutline(
+          innerWidth,
+          innerHeight,
+          maximized || fullscreen,
+        )
       } catch (error) {
         console.error('Não foi possível atualizar o contorno da janela', error)
       }
@@ -38,7 +42,7 @@ export function useWindowShape() {
       void listener.then((unlisten) => unlisten())
       window.removeEventListener('resize', update)
       delete root.dataset.windowShape
-      root.style.removeProperty('clip-path')
+      document.body.style.removeProperty('clip-path')
     }
   }, [])
 }
