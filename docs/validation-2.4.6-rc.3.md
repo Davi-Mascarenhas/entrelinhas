@@ -50,3 +50,7 @@ Instalação Linux: **2.4.6-rc.3**, SHA-256 `4bdab5300c5ee37cf1dccd715382cf28e08
 ![Mensagem no editor Windows](screenshots/rc3-2.4.6-windows-writing.png)
 
 ![Seta de retorno no Windows](screenshots/rc3-2.4.6-windows-return.png)
+
+## Publicação
+
+[2.4.6-rc.3 publicada como pré-release](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.3). Os quatro downloads públicos dos instaladores e assinaturas foram comparados aos arquivos validados; as assinaturas e versões assinadas foram conferidas novamente. Somente `preview.json` passou a oferecer RC3. O canal estável e a versão mais recente estável continuam na 2.4.5; a 2.4.6 estável aguarda aprovação do usuário.

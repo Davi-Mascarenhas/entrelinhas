@@ -1,15 +1,15 @@
 {
-  "version": "2.4.6-rc.2",
-  "notes": "RC2: Pride mais vívido até a borda da janela, Maré mais azul, dica restaurada em documentos vazios e novidades com imagem atual.",
-  "pub_date": "2026-12-06T14:36:53Z",
+  "version": "2.4.6-rc.3",
+  "notes": "RC3: voltar das configurações às novidades; mensagem dentro do editor restaurada ao apagar; apresentações de RC e estável independentes.",
+  "pub_date": "2026-12-06T15:12:44Z",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6-rc.2/Entrelinhas_2.4.6-rc.2_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGtNTklKRW5SNjUzU3JOZkNXdU9aUlVFc1J0RGxEc2NaRHZxMzJESlgyVjdObS9Rci9PRlZIZVZCWi9JUFFVUkwzeVJESlNaVjJRem1SVy9iNnlkN3c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY3NjM0CWZpbGU6RW50cmVsaW5oYXNfMi40LjYtcmMuMl9hbWQ2NC5kZWIJdmVyc2lvbjoyLjQuNi1yYy4yCmx1VFJaTmE1WFFJZ2xBcHN2bllKVlUzVFA2NEhUSEFJelBSTE5KMDJucllUN3RIUTEwd3ZHS2J5VE5TbDBDdjZqalN3T0ZWTFY1bEJQYW5GTEFxd0FRPT0K"
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6-rc.3/Entrelinhas_2.4.6-rc.3_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RG5OSHR0SW9ZNzBUbitXQUNVbWNIQnl1cDRkTzJyK1ZNQThSVVpvR21McW8veXhQa1hXbVJvMDNXUDY1Tk4wRkVDTTh1dmJCb0I2ZXplLzRSdmRwdUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY5NjAzCWZpbGU6RW50cmVsaW5oYXNfMi40LjYtcmMuM19hbWQ2NC5kZWIJdmVyc2lvbjoyLjQuNi1yYy4zClJuUUowc0xoQU9iVFVzN0VvcENRaVhUbllZTG0veDRiMGlpRnJBbVEwclU2dlpwSHowcVJzelZsSnRkN3hrSlBtY24vaDY4YVA4WGJpL2doUEVBY0NRPT0K"
     },
     "windows-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6-rc.2/Entrelinhas_2.4.6-rc.2_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RG9UWU5ZRXFIVEZXUGxGdThKc1cyWGs2VlVuOHhSOEZsV080YTdjbGVFdkhJQU9WRk1XdDdBNC9BUUI3T29DdnBqN2NScjJrQmhDTVdZajNoN2tXK3dvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY3NjU3CWZpbGU6RW50cmVsaW5oYXNfMi40LjYtcmMuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi40LjYtcmMuMgpmaW5UMURndHpPT3B4ZCtpRWEzbWUvaE0rb2ZMTEwxM0gzLzFmV3ZnaGE2V1ZYQ1lFd1BicHozdHNrdzZac3dUb2w5WW05b3dLTmRHZDhBRkRxekZBUT09Cg=="
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.6-rc.3/Entrelinhas_2.4.6-rc.3_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGdETUpVV2ZZQTRWVFQwaE9aUjJROFZBVmpSbUtnVkV6SEltUWV1RENQOXhYV25ianZTRHU0dFFIUzFPVGNMMVF4NGlha0JPejR0aFl1YmE1Y2NGc2cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY5NzIzCWZpbGU6RW50cmVsaW5oYXNfMi40LjYtcmMuM194NjQtc2V0dXAuZXhlCXZlcnNpb246Mi40LjYtcmMuMwptWHJDWUo3MlVHMlUwSVRzOEorUGpXSVFMVzBjdlhjNDJURTkxOUVmT3hVU0hsQUZjZWlacGVLYitySllwSUkwYUZNd1g5bWZ3V3hodVhmVTcxM1ZBZz09Cg=="
     }
   }
 }
