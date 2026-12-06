@@ -30,7 +30,7 @@ def exercise(app, output, wait, passed):
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"center"})')
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"right"})')
     app.click('[aria-label^="Alinhamento:"]');assert app.editor('return editor.isActive({textAlign:"left"})')
-    app.fill('.font-size-tools input','20');app.real_key('Enter');assert app.editor('return editor.getAttributes("textStyle").fontSize')=='20px'
+    app.click('.font-size-tools input');app.real_key('a',ctrl=True);app.keys('.font-size-tools input','20');app.real_key('Enter');assert app.editor('return editor.getAttributes("textStyle").fontSize')=='20px',app.js('return {value:document.querySelector(".font-size-tools input").value,html:document.querySelector(".tiptap").innerHTML}')
     app.real_wheel('.font-size-tools input',-100)
     assert app.editor('return editor.getAttributes("textStyle").fontSize')=='21px'
     app.click('[aria-label="Inserir link"]')
