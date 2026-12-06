@@ -27,3 +27,10 @@ def exercise(app, output, wait, passed):
     assert app.js('return document.querySelector(".app").classList.contains("sidebar-hidden")')
     assert app.editor('return editor.getText()')==''
     passed('nova abertura recolhe novamente sem recuperar rascunhos')
+    p=app.ipc('load_library')['preferences'];p['lastSeenRelease']='2.4.6';app.ipc('save_preferences',preferences=p);restart()
+    wait(lambda:app.js('return !!document.querySelector(".whats-new")'),'novidades 2.4.7')
+    wait(lambda:app.js('const i=document.querySelector(".news-media img");return i&&i.complete&&i.naturalWidth>0&&i.src.includes("startup-2.4.7.png")'),'imagem atual da abertura')
+    time.sleep(.6);app.screenshot(output/'startup-news.png')
+    app.click('.whats-new .modal-header button')
+    assert app.js('return document.querySelector(".app").classList.contains("sidebar-hidden")')
+    passed('apresentação 2.4.7 contém a mudança e sua captura atual')
