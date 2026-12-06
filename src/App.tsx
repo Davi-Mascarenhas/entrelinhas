@@ -1043,7 +1043,7 @@ export default function App() {
             />
           )}
           {activeEditor?.isEmpty && (
-            <div className="writing-hint chrome">
+            <div className="writing-hint">
               <Keyboard size={13} />
               <span>{tr('Comece a escrever. O resto desaparece.')}</span>
             </div>
