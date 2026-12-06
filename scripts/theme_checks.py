@@ -76,7 +76,7 @@ def exercise(app, output, wait, passed):
         app.paint()
         corner = app.js('const s=getComputedStyle(document.querySelector(".app"),"::after");return {content:s.content,position:s.position,pointer:s.pointerEvents,bg:s.backgroundImage}')
         if theme == 'pride':
-            assert corner['position'] == 'fixed' and corner['pointer'] == 'none' and 'gradient' in corner['bg']
+            assert corner['position'] == 'fixed' and corner['pointer'] == 'none' and 'pride-corner.svg' in corner['bg']
         else:
             assert corner['content'] in ('none','normal')
         app.screenshot(output/f'themes-{theme}-zen.png')

@@ -157,19 +157,10 @@
   position: fixed;
   right: 12px;
   bottom: 8px;
-  width: 30px;
-  height: 30px;
-  background: radial-gradient(
-    circle at bottom right,
-    transparent 0 14px,
-    #c5a5e8 14px 16px,
-    #8bb9e4 16px 18px,
-    #91c7a3 18px 20px,
-    #e6d68e 20px 22px,
-    #eeb583 22px 24px,
-    #ed919f 24px 26px,
-    transparent 26px
-  );
+  width: 32px;
+  height: 32px;
+  background: url('/pride-corner.svg') center / 32px 32px no-repeat;
+  image-rendering: pixelated;
   pointer-events: none;
   z-index: 30;
 }
