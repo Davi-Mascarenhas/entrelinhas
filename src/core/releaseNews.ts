@@ -96,7 +96,8 @@ export function releaseNewsFor(version: string, since = '', latestOnly = false):
         compareReleaseVersions(release.version, base) <= 0 &&
         (latestOnly
           ? release.version === base
-          : compareReleaseVersions(release.version, since) > 0),
+          : compareReleaseVersions(release.version === base ? version : release.version, since) >
+            0),
     )
     .sort((a, b) => compareReleaseVersions(a.version, b.version))
     .flatMap((release) =>

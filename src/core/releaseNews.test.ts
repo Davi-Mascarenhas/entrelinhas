@@ -41,6 +41,7 @@ describe('novidades acumuladas por versão', () => {
     expect(compareReleaseVersions('2.4.5+build.1', '2.4.5')).toBe(0)
     expect(releaseNewsFor('2.4.5-rc.1', '2.4.4').at(-1)?.release).toBe('2.4.5-rc.1')
     expect(releaseNewsFor('2.4.5', '2.4.5-rc.1')).toHaveLength(1)
+    expect(releaseNewsFor('2.4.5-rc.1', '2.4.5-rc.1')).toHaveLength(0)
   })
   it('persiste o marco sem perder preferências anteriores e rejeita valores inválidos', () => {
     expect(

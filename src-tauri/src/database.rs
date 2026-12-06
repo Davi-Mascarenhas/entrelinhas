@@ -74,6 +74,7 @@ pub fn preferences(path: &Path, value: serde_json::Value) -> AppResult<()> {
         "theme",
         "themeChosen",
         "onboardingCompleted",
+        "lastSeenRelease",
         "cursor",
         "autoImmersive",
         "askBeforeDiscard",
@@ -284,7 +285,7 @@ mod tests {
         register(&db, &note, Some("escola"), true).unwrap();
         preferences(
             &db,
-            serde_json::json!({"theme":"sepia","themeChosen":true,"onboardingCompleted":false,"formattingPosition":"side","zenHideFormatting":true,"zenTopMargin":100,"zenSideMargin":84,"draft":"NUNCA SALVAR ESTE TEXTO"}),
+            serde_json::json!({"theme":"sepia","themeChosen":true,"onboardingCompleted":false,"formattingPosition":"side","zenHideFormatting":true,"zenTopMargin":100,"zenSideMargin":84,"lastSeenRelease":"2.4.5-rc.1","draft":"NUNCA SALVAR ESTE TEXTO"}),
         )
         .unwrap();
         let reopened = library(&db).unwrap();
@@ -301,6 +302,7 @@ mod tests {
         assert_eq!(reopened.preferences["zenHideFormatting"], true);
         assert_eq!(reopened.preferences["zenTopMargin"], 100);
         assert_eq!(reopened.preferences["zenSideMargin"], 84);
+        assert_eq!(reopened.preferences["lastSeenRelease"], "2.4.5-rc.1");
         assert!(reopened.preferences.get("draft").is_none());
         delete_project(&db, "escola").unwrap();
         assert!(note.exists());
