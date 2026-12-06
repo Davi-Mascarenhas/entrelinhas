@@ -11,18 +11,18 @@ Correções solicitadas em 05/12/2026. A versão estável e os manifestos públi
 
 ## Verificações
 
-Código de produção compilado: `d22b0b9`. O commit `48dd521` apenas aguarda o fim da animação do Zen antes de capturar as telas.
+Código de produção compilado: `d7f3594`. O commit `48dd521` aguarda o fim da animação do Zen antes de capturar as telas. `6b54f55` restringiu a liberação do espaço da barra desligada ao Zen, preservando a coluna normal. A automação Linux tinha uma asserção herdada que media a janela e o Zen durante as transições; ela passou a aguardar a coluna estável e verificar a ampliação centralizada aprovada. O teste da barra também passou a identificar explicitamente seu menu de tabela, pois agora existe outro junto à célula. Os lotes isolam perfis e mantêm todas as verificações. `d7f3594` identifica a lista aberta para que Esc feche primeiro o menu, sem acionar o Zen. O teste automatizado correspondente está em `8b14c2a`.
 
 | Verificação | Resultado |
 | --- | --- |
-| TypeScript e Vitest | 235 testes em 27 arquivos |
-| Rust Linux | 20 testes |
+| TypeScript e Vitest | 236 testes em 27 arquivos |
+| Rust Linux / Windows | 20 / 19 testes |
 | Clippy com avisos como erros, Rustfmt e Prettier | Aprovados |
-| Sintaxe JavaScript dos roteiros desktop | 564 trechos válidos |
+| Sintaxe JavaScript dos roteiros desktop | 566 trechos válidos |
 | Pacote Linux | Compilado; versão Debian normalizada para `2.4.4~rc.1` |
 | Quatro regressões focadas no aplicativo Linux de produção | Aprovadas, com mouse e teclado em perfil descartável |
 | Suíte Linux completa | Em andamento |
-| Instalador e suíte Windows | [Execução em andamento](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47586406819) |
+| Instalador e suíte Windows | [62 verificações nativas aprovadas](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47587139274), incluindo as quatro regressões novas |
 
 As regressões cobrem maximizar/restaurar, os dois estados anteriores da barra no Zen, inserção e remoção de linhas/colunas, cabeçalho, remoção da tabela com desfazer pela interface e rolagem horizontal de uma tabela com 12 colunas de 180 px. Perfis e documentos são descartáveis. As capturas Linux foram obtidas do aplicativo Tauri de produção com WebKitWebDriver correspondente ao WebKit instalado.
 
@@ -37,3 +37,11 @@ As regressões cobrem maximizar/restaurar, os dois estados anteriores da barra n
 ![Zen preserva a barra desligada](screenshots/preview-2.4.4-zen-toolbar-off.png)
 
 ![Tabela larga sem cursor invadindo a interface](screenshots/preview-2.4.4-table-scrolled-caret-clipped.png)
+
+## Windows
+
+Instalador compilado e validado a partir de `8b14c2a`, com o mesmo código de produção de `d7f3594`. O hash SHA-256 do instalador baixado foi comparado ao `SHA256SUMS` da execução: `de94a6afdff4a2c1800f0d0d886b6b09ab8390c5a2f292d9c5087198815e2bc8`. As capturas dos quatro cantos maximizados têm a cor de fundo nos quatro extremos.
+
+![Menu da tabela no Windows](screenshots/preview-2.4.4-windows-table-menu.png)
+
+![Janela Windows maximizada](screenshots/preview-2.4.4-windows-window-maximized.png)

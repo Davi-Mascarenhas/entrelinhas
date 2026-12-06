@@ -613,6 +613,7 @@ def main():
             wait(lambda: app.js('return innerWidth') == 720, 'testar formatação em janela estreita')
             app.call('/execute/async', {'script': 'const done=arguments[arguments.length-1];requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)));', 'args': []})
             assert app.js('const r=document.querySelector(".formatting").getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight-30')
+            app.stable_element('.editor-scroll:not(.inactive) .writing-paper')
             before_tools = app.js('return document.querySelector(".editor-scroll:not(.inactive) .tiptap").getBoundingClientRect().toJSON()')
             app.key('f', ctrl=True, shift=True)
             wait(lambda: app.js('return document.querySelector(".app").classList.contains("immersive")'), 'ocultar ferramentas inferiores')
