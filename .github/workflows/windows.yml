@@ -5,7 +5,7 @@ on:
       validation_scope:
         description: 'Testes: suíte completa ou novidades da versão'
         type: choice
-        options: [all, news, themes]
+        options: [all, news, themes, rc3]
         default: all
   push:
     branches: [main]
@@ -28,6 +28,7 @@ on:
       - 'scripts/window_table_checks.py'
       - 'scripts/news_checks.py'
       - 'scripts/theme_checks.py'
+      - 'scripts/rc3_checks.py'
       - 'scripts/update_checks.py'
       - 'scripts/windows_update_checks.py'
       - 'scripts/check-windows-subsystem.py'
@@ -72,10 +73,10 @@ jobs:
       - run: npm ci
       - name: Frontend checks
         run: |
-          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes')) {
+          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes','rc3')) {
             npx tsc -b
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx
+            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx src/components/NewsReturn.test.tsx src/editor/writingPlaceholder.test.ts
           } else {
             npm run check
           }
@@ -83,7 +84,7 @@ jobs:
           npm run format:check
       - name: Rust checks on Windows
         run: |
-          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes')) {
+          if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes','rc3')) {
             cargo test --manifest-path src-tauri/Cargo.toml --lib database::tests::projects_keep_external_files_and_no_drafts --locked
           } else {
             cargo test --manifest-path src-tauri/Cargo.toml --lib --locked

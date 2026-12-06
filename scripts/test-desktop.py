@@ -291,7 +291,7 @@ def native_chooser(data_home, filename=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression','themes'], default='all')
+    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression','themes','rc3'], default='all')
     parser.add_argument('--binary', default='src-tauri/target/debug/entrelinhas')
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
@@ -329,12 +329,13 @@ def main():
             print('OK · ' + name, flush=True)
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'WebDriver')
-            if args.batch == 'themes':
-                app.start(choose_theme=False)
-                from theme_checks import exercise
+            if args.batch in ('themes','rc3'):
+                app.start(choose_theme=args.batch == 'rc3')
+                from importlib import import_module
+                exercise = import_module('rc3_checks' if args.batch == 'rc3' else 'theme_checks').exercise
                 exercise(app, output, wait, passed)
                 (output.parent / 'desktop-results.json').write_text(json.dumps({
-                    'passed':len(results), 'checks':results, 'batch':'themes',
+                    'passed':len(results), 'checks':results, 'batch':args.batch,
                     'version':app.ipc('plugin:app|version'), 'sha256':hashlib.sha256((root/args.binary).read_bytes()).hexdigest(),
                     'engine':'Tauri 2 / WebKitGTK', 'developmentServer':app.js('return location.origin.includes("1420")'),
                 },ensure_ascii=False,indent=2))
