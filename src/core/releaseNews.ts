@@ -58,10 +58,11 @@ export const releaseCatalog = [
     version: '2.4.6',
     pages: [
       {
-        title: 'Seis atmosferas para suas palavras.',
+        title: 'Seis atmosferas, com mais cor.',
         description:
-          'Carmim traz um vermelho profundo; Pride combina ameixa, lavanda e detalhes de arco-íris; Maré ilumina a escrita em azul e verde-mar. Seus temas anteriores continuam aqui.',
+          'Conheça Carmim, Pride e Maré. Nesta prévia, o arco-íris e os detalhes do Pride estão mais vivos, Maré está mais azul e a dica de escrita reaparece ao apagar todo o conteúdo.',
         action: 'themes',
+        image: '/news/themes-2.4.6.png',
         label: 'Escolher meu tema',
       },
     ],
