@@ -120,7 +120,12 @@ def check_blocks(app, output, wait, passed, settings, close_settings, editor_key
         app.editor('editor.commands.setContent("<p></p>");editor.commands.focus("end");return true');app.paint()
     def choose(query, command):
         app.keys('.editor-scroll:not(.inactive) .tiptap','/'+query)
-        wait(lambda: app.js('return !!document.querySelector(arguments[0])', f'.slash-menu [data-command="{command}"]'), 'comando /'+query)
+        try:
+            wait(lambda: app.js('return !!document.querySelector(arguments[0])', f'.slash-menu [data-command="{command}"]'), 'comando /'+query)
+        except Exception:
+            app.screenshot(output/'slash-block-failure.png')
+            print('SLASH DIAGNOSTIC',query,app.editor('return {doc:editor.getJSON(),selection:editor.state.selection.toJSON(),focused:editor.isFocused,lang:document.documentElement.lang,active:document.activeElement.outerHTML}'),flush=True)
+            raise
         app.click(f'.slash-menu [data-command="{command}"]')
         app.paint()
     blank()

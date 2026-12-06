@@ -18,10 +18,10 @@ Código de produção compilado: `d7f3594`. O commit `48dd521` aguarda o fim da 
 | TypeScript e Vitest | 236 testes em 27 arquivos |
 | Rust Linux / Windows | 20 / 19 testes |
 | Clippy com avisos como erros, Rustfmt e Prettier | Aprovados |
-| Sintaxe JavaScript dos roteiros desktop | 566 trechos válidos |
+| Sintaxe JavaScript dos roteiros desktop | 567 trechos válidos |
 | Pacote Linux | Compilado; versão Debian normalizada para `2.4.4~rc.1` |
 | Quatro regressões focadas no aplicativo Linux de produção | Aprovadas, com mouse e teclado em perfil descartável |
-| Suíte Linux completa | Em andamento |
+| Suíte Linux em seis lotes isolados | 78 verificações distintas aprovadas |
 | Instalador e suíte Windows | [62 verificações nativas aprovadas](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47587139274), incluindo as quatro regressões novas |
 
 As regressões cobrem maximizar/restaurar, os dois estados anteriores da barra no Zen, inserção e remoção de linhas/colunas, cabeçalho, remoção da tabela com desfazer pela interface e rolagem horizontal de uma tabela com 12 colunas de 180 px. Perfis e documentos são descartáveis. As capturas Linux foram obtidas do aplicativo Tauri de produção com WebKitWebDriver correspondente ao WebKit instalado.
@@ -45,3 +45,15 @@ Instalador compilado e validado a partir de `8b14c2a`, com o mesmo código de pr
 ![Menu da tabela no Windows](screenshots/preview-2.4.4-windows-table-menu.png)
 
 ![Janela Windows maximizada](screenshots/preview-2.4.4-windows-window-maximized.png)
+
+## Consolidação Linux e instalação local
+
+Os seis lotes passaram com o mesmo executável SHA-256 `954454a1860ff97dfaaf989f81d21527e5aabf21bfe8fc13b6c71274ed024864`: principal (38), idiomas (6), funcionalidades (10), imagens/listas/Zen (6), janela/tabela (7) e regressões (26). Cada lote repete três verificações de apresentação inicial; removendo as repetições, são **78 verificações distintas**. Os resultados individuais e a consolidação estão em `artifacts/linux-batches-2.4.4-rc.1/`.
+
+As tentativas monolíticas foram interrompidas por medições durante transições e por intermitências de entrada de comandos/fechamento de painel. As medições e a identificação do menu da barra foram corrigidas; os lotes posteriores concluíram todas as verificações. Não foram repetidos automaticamente cliques ou digitação dentro de um teste. O diagnóstico de falha de comandos foi preservado no roteiro. O código do aplicativo não foi modificado para contornar essas falhas de automação.
+
+O `.deb` normalizado tem SHA-256 `806b9d9bca80ae30d8880fdb2518e4397ea25cefa605101c7691e399dcb2a9d4`. O instalador Windows, a assinatura e seu relatório estão em `artifacts/windows-2.4.4-rc.1-release/`.
+
+Em 05/12/2026, após as validações, `scripts/install-local.sh` atualizou a instalação Linux para **2.4.4-rc.1**. Uma abertura com perfil descartável confirmou a versão nativa e o hash acima, idêntico ao executável validado. Projetos, preferências e documentos pessoais não foram usados nos testes nem alterados. Nenhuma janela existente foi reiniciada; após o teste isolado, não havia processo Entrelinhas em execução.
+
+Não foi criada release pública nem alterado o canal de atualização: a estável publicada continua em **2.4.3**. Os pacotes da prévia ficam disponíveis localmente para revisão.
