@@ -7,3 +7,5 @@
 - Em 29/11/2026, o usuário confirmou que testou e aprovou todas as alterações da 2.4.3-rc.1 e autorizou publicar a 2.4.3 estável. Compilar e validar os pacotes finais antes da publicação. Para versões futuras durante o uso remoto, retomar as pré-releases até nova autorização.
 - Enviar capturas reais das mudanças visuais ao longo do trabalho, usando perfis e documentos de teste para preservar a privacidade. Incluir capturas e resultados na entrega da prévia.
 - Continuar com commits incrementais `uN - descrição curta` e pushes sem force. Publicar a estável autorizada somente com as validações e evidências concluídas.
+
+- Em 05/12/2026, o usuário confirmou que verificou e aprovou a 2.4.4-rc.1 e autorizou publicar a 2.4.4 estável. Também autorizou desenvolver a apresentação de novidades na 2.4.5-rc.1 e publicar a 2.4.5 estável ao concluir este pedido, sem nova confirmação. Validar os fluxos afetados e os pacotes finais; evitar repetir suítes completas a cada alteração.
