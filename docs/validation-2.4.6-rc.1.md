@@ -5,7 +5,7 @@ Prévia dos seis temas, com README reescrito e uma galeria de capturas reais. O 
 ## Aparência
 
 - **Carmim:** vinho quase preto, painéis bordô, texto marfim rosado e acento rosa queimado. Os avisos usam pêssego para se distinguirem do tema.
-- **Pride:** base ameixa, texto claro e acento lavanda. Um quarto de arco-íris pixelado marca o canto inferior direito, também no Zen, sem interceptar cliques. É um desenho vetorial próprio, com células de 7 px em uma área de 112 × 112 px, seis cores sólidas e fundo transparente. As configurações e a miniatura têm pequenos detalhes coloridos; a seleção permanece lavanda sólida.
+- **Pride:** base ameixa, texto claro e acento lavanda. Um quarto de arco-íris pixelado marca o canto inferior direito, também no Zen, sem interceptar cliques. É um desenho vetorial próprio, com células de 7 px em uma área de 112 × 112 px, seis cores sólidas e fundo transparente. As categorias selecionadas nas configurações e os cartões selecionados de tema, cursor e posição das ferramentas recebem uma faixa vertical de arco-íris de 3 px na borda esquerda, arredondada por fora e reta por dentro. A faixa acompanha a seleção sem interceptar cliques. O título e a miniatura mantêm os detalhes coloridos; a seleção permanece lavanda sólida.
 - **Maré:** fundo claro levemente azulado, painéis azulados e acento entre azul e verde-mar. A cor foi ajustada a pedido do usuário para ficar só um pouco mais azul.
 
 Claro, Escuro e Sépia Noturno preservam suas paletas. Os seis temas estão nas configurações e nas boas-vindas, com nomes e descrições nas nove variantes de idioma. Maré e Claro usam o esquema claro dos diálogos nativos; os demais usam o escuro. A escolha persiste sem repetir as boas-vindas de instalações existentes.
@@ -23,19 +23,19 @@ Os testes usam perfis e documentos descartáveis. Não foi repetida toda a suít
 | Verificação | Resultado |
 | --- | --- |
 | TypeScript e suíte frontend | 257 testes em 30 arquivos |
-| Prettier e sintaxe dos roteiros desktop | Aprovados; 630 trechos JavaScript verificados |
+| Prettier e sintaxe dos roteiros desktop | Aprovados; 633 trechos JavaScript verificados |
 | Persistência Rust e Rustfmt | 1 teste focado e formatação aprovados |
 | Pacote Linux final, extraído do `.deb` | 11 verificações nativas aprovadas |
-| Contraste das novas paletas | Mínimos medidos: Carmim 5,99:1; Pride 6,08:1; Maré 4,54:1 |
+| Contraste das novas paletas | Mínimos medidos: Carmim 5,99:1; Pride 6,08:1; Maré 4,51:1 |
 | Instalação local | Versão nativa e hash idênticos ao pacote validado |
 
 Os contrastes medidos incluem texto, texto secundário, avisos e acento sobre os três fundos sólidos de cada novo tema, além do texto dos botões sobre o acento. Isso não equivale a uma auditoria completa de acessibilidade.
 
 ## Pacote e instalação Linux
 
-Fonte do código final: `6b4bfda`. O `.deb` usa `2.4.6~rc.1`, mantendo a futura estável acima da prévia no gerenciador de pacotes. O pacote tem assinatura Ed25519 vinculada à versão, verificada com a chave pública existente.
+Fonte do código final: `dca05fe`. O `.deb` usa `2.4.6~rc.1`, mantendo a futura estável acima da prévia no gerenciador de pacotes. O pacote tem assinatura Ed25519 vinculada à versão, verificada com a chave pública existente.
 
-Instalação local atualizada com `scripts/install-local.sh`. Uma abertura com perfil descartável confirmou **2.4.6-rc.1** e SHA-256 `71f6f4ec84193463334af9375bcd7a2802a02e5a2ad11d22ea25186381636bbe`, idêntico ao executável extraído e testado. SHA-256 do `.deb`: `a3423a4a931d84d760fe07a1157a20e2857bb9ba63c1489ff6602b7fb36df42a`. Nenhuma janela pessoal foi fechada ou reiniciada.
+Instalação local atualizada com `scripts/install-local.sh`. Uma abertura com perfil descartável confirmou **2.4.6-rc.1** e SHA-256 `5cc10718376c8618b88aba935e757f46de75a49f0b4e953a7d46aaa660b94beb`, idêntico ao executável extraído e testado. SHA-256 do `.deb`: `fbd90720f1b78af8a15ad230c53f8e4e2775957da48fc9c88776761e5d7a1589`. Nenhuma janela pessoal foi fechada ou reiniciada.
 
 ## Capturas reais
 
