@@ -3,7 +3,11 @@ import time
 
 
 def exercise(app, output, wait, passed):
-    version=app.ipc('plugin:app|version');assert version=='2.4.6'
+    version=app.ipc('plugin:app|version')
+    if version=='2.4.7':
+        from startup_checks import exercise as check_startup
+        return check_startup(app,output,wait,passed)
+    assert version=='2.4.6'
     assert not app.js('return !!document.querySelector(".whats-new")')
     preferences=app.ipc('load_library')['preferences'];preferences.update(theme='pride',autoImmersive=False,cursor='hidden',lastSeenRelease=version)
     app.ipc('save_preferences',preferences=preferences)
