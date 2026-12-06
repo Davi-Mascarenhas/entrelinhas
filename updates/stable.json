@@ -1,15 +1,15 @@
 {
-  "version": "2.4.4",
-  "notes": "Cantos contínuos e preenchidos ao maximizar; menu junto às células para editar tabelas; Zen respeita a barra desligada; cursor de tabelas largas permanece dentro da área visível. Versão estável aprovada após a prévia.",
-  "pub_date": "2026-12-06T02:02:33Z",
+  "version": "2.4.5",
+  "notes": "Novidades após atualizar: páginas com imagens e ações para experimentar, histórico que acumula versões puladas em ordem cronológica e reabertura em Configurações → Sobre → Atualizações. Sem consultas automáticas à internet; rascunhos e documentos preservados.",
+  "pub_date": "2026-12-06T02:12:24Z",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.4/Entrelinhas_2.4.4_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGlnYWVvMFNUWEQzUHZXWjRxWWtFdmFmN04reTF0RzV5OUg1bzVUaDJ2YTBrOE9rZG04M2k3Mk5BUmNjV05KUlUxTG0xZGhFUmVmbjBQNHN2Y0JYN2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIxNTAzCWZpbGU6RW50cmVsaW5oYXNfMi40LjRfYW1kNjQuZGViCXZlcnNpb246Mi40LjQKTW9CaEd0L1pkb1RuNmpackJqK25oVkVDYmx5SjNCNU5XV2lMU3pDbEdMNXRsTmRhQzFjd09rOWxLNHJXU2RqRVZqYnVoZ2ozRmdjUDdYTnpkOU56QWc9PQo="
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.5/Entrelinhas_2.4.5_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RHBHVzJ3bDZaanRNaXN0MFN0M2Z3bndHYkI0amF0R2RnVnF2K1ZjWUVGU1JJSUFwcFJ5dXdQeDk3RXNvRktXZHRJdXgvcHZLT2pQbHJRYVA5dU9sQUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIyMjc0CWZpbGU6RW50cmVsaW5oYXNfMi40LjVfYW1kNjQuZGViCXZlcnNpb246Mi40LjUKbkxxNGdWMGsxUFNubnVJYzRWMVR5SDNRbXJ4b0Y0Tk01UGsybnBNWkljd2txTTNreTNCa0t1N0lNcHg1WTVZT2s3emJVM0w2UzRvYlMyMTQ3alVlREE9PQo="
     },
     "windows-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.4/Entrelinhas_2.4.4_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGhJdzNJWmtZVjVrVVpMNm9tTDE5Z0FyYi9VcTNLNnJtUFpYdS90MDVUcGUxV2ZBbjVWS3BKR1B5YlFic1crdVdtNkpxcmtoZWU0QTRWc2FodERNR1FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIxNjAwCWZpbGU6RW50cmVsaW5oYXNfMi40LjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjIuNC40CmcrV1ZveDVUNkp6citvODlhYVFHdUxXNC9FbE83dEE1R0h4V2VtejZQamRyeWdlWmhpcUQxdkFVSU1vYVk4L1NZYjlqUDVkZEtSK0ZMQVVYQ1lrZUN3PT0K"
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.5/Entrelinhas_2.4.5_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RG5idjBhTlpQRmU3MHFScjErRFlXYitYQjBmcCtvVkxOaFpXQ3JhSVR2VEhGNkIzUzJVN3VDWU8xRTRpYS9yTGNBdjByUUZYbU9QK3Yrbmt1czNsSXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIyOTA5CWZpbGU6RW50cmVsaW5oYXNfMi40LjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjIuNC41CnFpSTlqZVhJVzJIWHh5aFZ1RkV1a1BWV0pUeXZwWkxTbWdjcHJadmIyNFpGbloxR1lJbVZ1dUdUelR3UEZHNFV3UHp5eHR5djFablJuNGxlQytISkJ3PT0K"
     }
   }
 }

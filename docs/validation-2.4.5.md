@@ -56,3 +56,9 @@ No Linux, o empacotador acrescenta três bytes de identificação `deb` à cópi
 ![Novidades acumuladas no Windows](screenshots/stable-2.4.5-windows-news-page-2.png)
 
 ![Versão atual no Windows](screenshots/stable-2.4.5-windows-news-page-4.png)
+
+## Publicação
+
+A [2.4.5 estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5) foi publicada depois da [2.4.4 estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.4). Os downloads públicos dos dois pacotes e de suas assinaturas foram comparados aos arquivos validados; as assinaturas Ed25519 e a versão assinada foram verificadas. O instalador Windows tem SHA-256 `f913001350501b17442e0d40881e08e0d29c3bfad141db06490759ab1c5dde70`.
+
+Os manifestos `stable` e `preview` passaram a oferecer 2.4.5 após os arquivos estarem disponíveis. Os relatórios de verificação pública estão em `artifacts/release-2.4.5-verification.json`. A release contém pacotes, assinaturas, SHA256SUMS, resultados estruturados e capturas reais.

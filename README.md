@@ -6,11 +6,13 @@ Entrelinhas é um editor **desktop de verdade**, feito com Tauri 2, React e Type
 
 ![Entrelinhas — Sépia Noturno](docs/screenshots/stable-2.4.2-toolbar-bottom.png)
 
-## Versão 2.4.4 estável
+## Versão 2.4.5 estável
 
-A [2.4.4 estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.4) está disponível para Windows e Linux após aprovação da prévia. A janela usa cantos contínuos e preenche os quatro cantos ao maximizar; tabelas têm um menu junto à célula para adicionar ou remover linhas e colunas. O Zen mantém a barra de ferramentas desligada e o cursor de tabelas largas permanece dentro da escrita.
+A [2.4.5 estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5) está disponível para Windows e Linux. Depois de atualizar, uma apresentação local mostra páginas curtas com imagens e ações para experimentar. As versões puladas são acumuladas em ordem cronológica: quem passa da 2.4.3 para a 2.4.5 vê a 2.4.4 antes da 2.4.5.
 
-[Capturas e validação dos pacotes finais](docs/validation-2.4.4.md).
+É possível fechar ou ignorar a apresentação; ela não se repete a cada abertura. **Configurações → Sobre → Atualizações → Ver novidades desta versão** reabre as páginas da versão atual. Os exemplos usam rascunhos separados e a busca de atualizações continua manual, com autorização. [Capturas e validação focada dos pacotes finais](docs/validation-2.4.5.md).
+
+A [2.4.4 estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.4), também publicada após aprovação, trouxe cantos contínuos, menu junto às células das tabelas, respeito à barra desligada no Zen e recorte do cursor em tabelas largas. [Validação da 2.4.4](docs/validation-2.4.4.md).
 
 ## Versão 2.4.2 (histórico): idiomas agrupados e ajustes de escrita
 

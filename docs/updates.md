@@ -1,6 +1,6 @@
 # Atualizações manuais
 
-A 2.4.4 estável está disponível nos canais `stable` e `preview`, incluindo a atualização de quem instalou a 2.4.4-rc.1. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas para futuras prévias. [Relatório da versão estável](validation-2.4.4.md).
+A 2.4.5 estável está disponível nos canais `stable` e `preview`, incluindo a atualização de quem instalou a 2.4.5-rc.1. A confirmação de pré-release e a ação principal **Esperar versão estável** foram revalidadas para futuras prévias. [Relatório da versão estável](validation-2.4.5.md).
 
 Em **Configurações → Sobre**, **Procurar atualização** pede autorização para consultar versões estáveis e pré-releases no GitHub. Recusar não faz requisições. Cada nova consulta exige outra autorização; abrir o app ou as configurações não procura versões automaticamente.
 
@@ -24,7 +24,7 @@ O Windows gera `.sig` no build. Para o `.deb`, usar `tauri signer sign --app-ver
 
 ## Publicação
 
-O usuário autorizou publicar a 2.4.2 estável após os testes dos pacotes finais, com a barra mais clara e centralizada e a correção do recuo ao entrar e sair do Zen. Para outras versões durante avaliações remotas, manter novas alterações em pré-release até nova autorização de promoção.
+Em 05/12/2026, o usuário autorizou publicar a 2.4.4 aprovada e a 2.4.5 estável após concluir as novidades e validar os fluxos afetados e os pacotes finais. Para outras versões durante avaliações remotas, manter novas alterações em pré-release até nova autorização de promoção.
 
 1. Compilar, testar e verificar os pacotes finais. Confirmar que builds publicados não habilitam a feature `updater-test` nem transporte inseguro.
    Para prévias Debian, executar `python3 scripts/prepare-deb-preview.py` depois de `npm run package` e antes de assinar. O campo Debian usa `~` (ex.: `2.3.0~rc.1`), mantendo o SemVer do aplicativo e o nome do arquivo. Isso garante que a futura `2.3.0` seja considerada mais nova pelo gerenciador de pacotes; o script verifica que o executável não foi alterado.
@@ -34,4 +34,12 @@ O usuário autorizou publicar a 2.4.2 estável após os testes dos pacotes finai
 
 O gerador está em `scripts/prepare-update-manifest.py` e requer as dependências de `scripts/requirements-release.txt`. Exemplo após publicar os artefatos: `python3 scripts/prepare-update-manifest.py --version 2.3.0 --assets artifacts/release-2.3.0 --channel stable --notes "Comandos de escrita, edição direta e modo Zen."`. Ele verifica as assinaturas Ed25519/Minisign, a versão assinada e os hashes publicados pelo GitHub antes de escrever o manifesto.
 
-Os canais estável e de prévias oferecem a 2.4.2 estável, com Windows e Linux. Isso permite atualizar da prévia para a versão final. Uma próxima prévia atualizará somente o seu canal e preservará a indicação de versão estável mais recente no GitHub. Nenhuma prévia é baixada automaticamente; ela exige a escolha explícita na ação secundária.
+Os canais estável e de prévias oferecem a 2.4.5 estável, com Windows e Linux. Isso permite atualizar da prévia para a versão final. Uma próxima prévia atualizará somente o seu canal e preservará a indicação de versão estável mais recente no GitHub. Nenhuma prévia é baixada automaticamente; ela exige a escolha explícita na ação secundária.
+
+## Novidades após atualizar
+
+A 2.4.5 apresenta novidades locais, com imagens e ações, sem consultar a rede. O catálogo preserva as versões anteriores e acumula as versões puladas em ordem cronológica. Fechar, ignorar, concluir ou experimentar grava a versão vista; instalações novas concluem apenas as boas-vindas. Migrações sem histórico mostram todas as novidades registradas disponíveis.
+
+Em **Sobre → Atualizações**, **Ver novidades desta versão** reabre apenas a versão atual. A busca por atualização segue separada e exige autorização. Beta/RC recebe aviso com a versão; estáveis não exibem esse aviso.
+
+Ao preparar cada nova versão, atualizar `src/core/releaseNews.ts`, preservando o histórico, os textos traduzidos e as ações de demonstração. As imagens devem ser locais e usar documentos de teste. O teste do catálogo exige uma entrada para a versão atual. Validar de forma focada o salto de versões, a persistência e a reabertura antes da publicação.
