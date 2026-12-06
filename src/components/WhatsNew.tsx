@@ -9,16 +9,19 @@ export function WhatsNew({
   pages,
   onClose,
   onTry,
+  suspended = false,
 }: {
   version: string
   pages: NewsPage[]
   onClose: () => void
   onTry: (action: NewsAction) => void
+  suspended?: boolean
 }) {
   const [page, setPage] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus({ preventScroll: true }), [page])
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [page, suspended])
   const current = pages[page]
+  if (suspended) return null
   return (
     <Modal
       title={tr('Novidades da versão {version}', { version: current.release })}

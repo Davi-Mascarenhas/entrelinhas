@@ -103,6 +103,7 @@ export default function App() {
   const [immersive, setImmersive] = useState(false),
     [settings, setSettings] = useState(false)
   const [newsPages, setNewsPages] = useState<NewsPage[]>([])
+  const [newsSuspended, setNewsSuspended] = useState(false)
   const [settingsStart, setSettingsStart] = useState('appearance')
   const [librarySearch, setLibrarySearch] = useState(false)
   const [renameId, setRenameId] = useState<string | null>(null)
@@ -162,19 +163,21 @@ export default function App() {
   const closeSettings = useCallback(() => {
     setSettings(false)
     setSettingsStart('appearance')
+    setNewsSuspended(false)
   }, [])
   const finishNews = () => {
     setNewsPages([])
     setPreferences((current) => ({ ...current, lastSeenRelease: version }))
   }
   const tryNews = (action: NewsAction) => {
-    finishNews()
     setImmersive(false)
     if (action === 'about' || action === 'themes') {
+      setNewsSuspended(true)
       setSettingsStart(action === 'themes' ? 'appearance' : 'about')
       setSettings(true)
       return
     }
+    finishNews()
     if (action === 'window') {
       if (isTauri())
         void getCurrentWindow()
@@ -1139,6 +1142,7 @@ export default function App() {
         <WhatsNew
           version={version}
           pages={newsPages}
+          suspended={newsSuspended}
           onTry={tryNews}
           onClose={() => {
             finishNews()
@@ -1153,8 +1157,10 @@ export default function App() {
         <Settings
           updates={updates}
           initialSection={settingsStart}
+          returnToNews={newsSuspended}
           onWhatsNew={() => {
             closeSettings()
+            if (newsSuspended) return
             setImmersive(false)
             setNewsPages(releaseNewsFor(version, '', true))
           }}

@@ -8,6 +8,7 @@ import { FontSize, TextStyleKit } from '@tiptap/extension-text-style'
 import TextAlign from '@tiptap/extension-text-align'
 import Highlight from '@tiptap/extension-highlight'
 import Placeholder from '@tiptap/extension-placeholder'
+import { WritingPlaceholder } from './writingPlaceholder'
 import { SearchExtension } from './search'
 import { Callout, Details, DetailsContent, DetailsSummary } from './blocks'
 
@@ -104,6 +105,7 @@ export function editorExtensions(placeholder = true) {
     DetailsContent,
     ...(placeholder
       ? [
+          WritingPlaceholder,
           Placeholder.configure({
             placeholder: ({ node }) =>
               tr(node.type.name === 'detailsSummary' ? 'Título recolhível' : 'Comece a escrever…'),

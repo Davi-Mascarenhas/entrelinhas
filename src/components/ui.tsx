@@ -1,6 +1,6 @@
 import { tr } from '../i18n'
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { X, ArrowLeft } from 'lucide-react'
 import { createPortal } from 'react-dom'
 export function IconButton({
   label,
@@ -29,6 +29,7 @@ export function Modal({
   wide = false,
   dismissible = true,
   className = '',
+  returnToNews = false,
 }: {
   title: string
   children: ReactNode
@@ -36,6 +37,7 @@ export function Modal({
   wide?: boolean
   dismissible?: boolean
   className?: string
+  returnToNews?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
@@ -97,8 +99,11 @@ export function Modal({
         <header className="modal-header">
           <h2>{tr(title)}</h2>
           {dismissible && (
-            <IconButton label={tr('Fechar painel')} onClick={onClose}>
-              <X size={18} />
+            <IconButton
+              label={tr(returnToNews ? 'Voltar às novidades' : 'Fechar painel')}
+              onClick={onClose}
+            >
+              {returnToNews ? <ArrowLeft size={18} /> : <X size={18} />}
             </IconButton>
           )}
         </header>

@@ -72,6 +72,7 @@ export function Settings({
   updates,
   onWhatsNew,
   initialSection = 'appearance',
+  returnToNews = false,
 }: {
   preferences: Preferences
   onChange: (change: Partial<Preferences>) => void
@@ -79,6 +80,7 @@ export function Settings({
   updates: UpdatesController
   onWhatsNew: () => void
   initialSection?: string
+  returnToNews?: boolean
 }) {
   const [section, setSection] = useState(initialSection),
     [capturing, setCapturing] = useState<ShortcutAction | null>(null)
@@ -107,7 +109,7 @@ export function Settings({
     </label>
   )
   return (
-    <Modal title={tr('Configurações')} onClose={onClose} wide>
+    <Modal title={tr('Configurações')} onClose={onClose} wide returnToNews={returnToNews}>
       <div className="settings-layout">
         <nav className="settings-nav" aria-label={tr('Categorias de configurações')}>
           {sections.map((item) => (
