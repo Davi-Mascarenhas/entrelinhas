@@ -49,6 +49,8 @@ def exercise(app, output, wait, passed):
     app.fill('[aria-label="Título do documento"]', 'Pequenas coisas')
     app.click('[data-inline-rename] button[type=submit]')
     wait(lambda: not app.js('return !!document.querySelector("[data-inline-rename]")'), 'título de demonstração')
+    app.editor('editor.commands.focus("start");return true')
+    app.js('document.querySelector(".editor-scroll:not(.inactive)").scrollTop=0')
     before = app.editor('return editor.getJSON()')
     app.js('window.themeUpdateCalls=0;const invoke=window.__TAURI_INTERNALS__.invoke;window.__TAURI_INTERNALS__.invoke=(command,...args)=>{if(command==="check_update")window.themeUpdateCalls++;return invoke(command,...args)}')
     for theme, label in THEMES:
