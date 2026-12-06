@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { Select } from './Select'
 import { Modal } from './ui'
+import { useZenEscape } from '../editor/useZenEscape'
 
 afterEach(cleanup)
 
@@ -72,4 +73,20 @@ it('busca digitando e fecha com Tab ou clique fora sem alterar a opção', () =>
   fireEvent.click(trigger)
   fireEvent.pointerDown(document.body)
   expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+})
+
+it('fecha a lista com Esc antes de alternar o Zen, inclusive fora de modais', () => {
+  const zen = vi.fn()
+  function Test() {
+    useZenEscape(true, zen)
+    return <Field />
+  }
+  render(<Test />)
+  const trigger = screen.getByRole('combobox')
+  fireEvent.click(trigger)
+  fireEvent.keyDown(trigger, { key: 'Escape' })
+  expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  expect(zen).not.toHaveBeenCalled()
+  fireEvent.keyDown(trigger, { key: 'Escape' })
+  expect(zen).toHaveBeenCalledOnce()
 })
