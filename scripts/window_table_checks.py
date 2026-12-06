@@ -41,6 +41,7 @@ def exercise(app, output, wait, passed):
         if current != enabled: app.click('[aria-label="Ferramentas de formatação"]')
         app.click('.editor-scroll:not(.inactive) .tiptap'); app.real_key('Escape')
         wait(lambda: app.js('return document.querySelector(".app").classList.contains("immersive")'), 'Zen')
+        wait(lambda: app.js('return getComputedStyle(document.querySelector(".titlebar")).visibility') == 'hidden', 'terminar transição do Zen')
         assert app.js('return !!document.querySelector(".formatting")') == enabled
         app.screenshot(output/('zen-toolbar-on.png' if enabled else 'zen-toolbar-off.png'))
         app.reveal()
