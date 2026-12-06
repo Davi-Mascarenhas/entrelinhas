@@ -132,7 +132,7 @@ def webview_driver(output):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['all','news','themes','rc3'], default='all')
+    parser.add_argument('--batch', choices=['all','news','themes','rc3','stable'], default='all')
     parser.add_argument('--installer', required=True, type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/windows')
     args = parser.parse_args()
@@ -185,11 +185,11 @@ def main():
         txt.write_text('**Texto literal** 日本語', encoding='utf-8')
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'Edge WebDriver')
-            if args.batch in ('themes','rc3'):
+            if args.batch in ('themes','rc3','stable'):
                 app.start()
                 assert app.ipc('plugin:app|version') == version
                 from importlib import import_module
-                exercise = import_module('rc3_checks' if args.batch == 'rc3' else 'theme_checks').exercise
+                exercise = import_module({'rc3':'rc3_checks','stable':'stable_checks'}.get(args.batch,'theme_checks')).exercise
                 exercise(app, output, wait, passed)
                 assert defaults_snapshot() == baseline
                 app.close()

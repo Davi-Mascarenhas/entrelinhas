@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory=$true)][string]$Installer,
-  [ValidateSet('all','news','themes','rc3')][string]$Batch = 'all',
+  [ValidateSet('all','news','themes','rc3','stable')][string]$Batch = 'all',
   [string]$OutputDirectory = (Join-Path $PWD 'artifacts/windows')
 )
 $ErrorActionPreference = 'Stop'
