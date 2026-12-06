@@ -6,7 +6,7 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ![Uma pausa para escrever no Entrelinhas, em Sépia Noturno](docs/screenshots/theme-sepia.png)
 
-[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.7](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.7)
+[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.8](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.8)
 
 ## Encontre seu ritmo
 
