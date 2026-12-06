@@ -185,4 +185,3 @@ python3 scripts/test-desktop.py --binary src-tauri/target/release/entrelinhas
 Abrir o primeiro arquivo reutiliza a nota vazia inicial. Texto ou projeto já escolhidos nessa nota são preservados em uma guia separada. Ao voltar a uma única nota, a faixa de guias se recolhe.
 
 Os atalhos principais podem ser personalizados em **Configurações → Atalhos**, com verificação de combinações já utilizadas.
-

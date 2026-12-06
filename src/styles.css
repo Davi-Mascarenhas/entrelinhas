@@ -125,19 +125,19 @@
 }
 :root[data-theme='tide'],
 .theme-preview.tide {
-  --bg: #eef5f4;
-  --surface: #f9fcfb;
-  --sidebar: #e2edec;
-  --text: #233e43;
-  --muted: #526f74;
-  --faint: #68878b;
-  --border: #c6d9d8;
-  --hover: #d5e5e3;
-  --accent: #286c70;
+  --bg: #eef4f6;
+  --surface: #f9fbfc;
+  --sidebar: #e2ebef;
+  --text: #233d47;
+  --muted: #526d79;
+  --faint: #68838e;
+  --border: #c6d6dd;
+  --hover: #d5e2e8;
+  --accent: #2b6979;
   --accent-text: #fff;
-  --accent-soft: #d4e8e5;
-  --selection: #79b7bd66;
-  --shadow: 0 20px 80px #254b4926;
+  --accent-soft: #d4e5eb;
+  --selection: #79aebd66;
+  --shadow: 0 20px 80px #25434b26;
   --danger: #a43e42;
 }
 :root {
@@ -158,12 +158,18 @@
   right: 12px;
   bottom: 8px;
   width: 30px;
-  height: 18px;
-  background:
-    var(--pride-spectrum) bottom right / 30px 2px no-repeat,
-    linear-gradient(0deg, #c5a5e8, #8bb9e4, #91c7a3, #e6d68e, #eeb583, #ed919f) bottom right / 2px
-      18px no-repeat;
-  border-bottom-right-radius: 3px;
+  height: 30px;
+  background: radial-gradient(
+    circle at bottom right,
+    transparent 0 14px,
+    #c5a5e8 14px 16px,
+    #8bb9e4 16px 18px,
+    #91c7a3 18px 20px,
+    #e6d68e 20px 22px,
+    #eeb583 22px 24px,
+    #ed919f 24px 26px,
+    transparent 26px
+  );
   pointer-events: none;
   z-index: 30;
 }
