@@ -57,7 +57,7 @@ converter.addRule('sized-image', {
 export function markdownToHtml(markdown: string): string {
   const html = marked.parse(markdown, { async: false, gfm: true, breaks: false }) as string
   const clean = DOMPurify.sanitize(html, {
-    ADD_ATTR: ['data-type', 'data-checked'],
+    ADD_ATTR: ['data-type', 'data-checked', 'data-document-path'],
     FORBID_TAGS: ['style', 'script', 'iframe', 'object', 'form', 'button'],
   })
   const container = document.createElement('div')

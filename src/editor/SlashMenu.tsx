@@ -73,6 +73,7 @@ export function SlashMenu({
   const menu = useRef<HTMLDivElement>(null)
   const dismissed = useRef<number | null>(null)
   const composing = useRef(false)
+  const pointer = useRef({ x: -1, y: -1 })
   const current = useRef({ range, selected, items: filterSlashCommands(range?.query ?? '') })
   const items = filterSlashCommands(range?.query ?? '')
   current.current = { range, selected, items }
@@ -217,9 +218,18 @@ export function SlashMenu({
       editor.view.dom.removeAttribute('aria-controls')
       editor.view.dom.removeAttribute('aria-activedescendant')
     }
-  }, [editor, range, selected, language, id])
+  }, [editor, range, language, id])
   useEffect(() => {
-    menu.current?.querySelector('[aria-selected=true]')?.scrollIntoView?.({ block: 'nearest' })
+    const list = menu.current
+    const item = list?.querySelector<HTMLElement>('[aria-selected=true]')
+    if (list && item) {
+      const top = item.offsetTop,
+        bottom = top + item.offsetHeight
+      if (top < list.scrollTop) list.scrollTop = top
+      else if (bottom > list.scrollTop + list.clientHeight)
+        list.scrollTop = bottom - list.clientHeight
+      editor.view.dom.setAttribute('aria-activedescendant', `${id}-${selected}`)
+    }
   }, [selected])
   return range
     ? createPortal(
@@ -246,7 +256,10 @@ export function SlashMenu({
                 id={`${id}-${index}`}
                 aria-selected={selected === index}
                 data-command={command.id}
-                onPointerMove={() => {
+                onPointerMove={(event) => {
+                  if (pointer.current.x === event.clientX && pointer.current.y === event.clientY)
+                    return
+                  pointer.current = { x: event.clientX, y: event.clientY }
                   current.current = { ...current.current, selected: index }
                   setSelected(index)
                 }}

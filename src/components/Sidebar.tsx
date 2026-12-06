@@ -396,7 +396,12 @@ export function Sidebar(p: Props) {
             p.changePreferences({
               sidebarWidth: Math.min(
                 380,
-                Math.max(200, p.preferences.sidebarWidth + (event.key === 'ArrowRight' ? 10 : -10)),
+                Math.max(
+                  200,
+                  p.preferences.sidebarWidth +
+                    (event.key === 'ArrowRight' ? 10 : -10) *
+                      (p.preferences.sidebarSide === 'left' ? 1 : -1),
+                ),
               ),
             })
         }}
@@ -405,18 +410,27 @@ export function Sidebar(p: Props) {
           target.setPointerCapture(event.pointerId)
           const start = event.clientX,
             width = p.preferences.sidebarWidth
-          const move = (moveEvent: PointerEvent) =>
+          let frame = 0
+          let latestX = start
+          const apply = () => {
+            frame = 0
             p.changePreferences({
               sidebarWidth: Math.max(
                 200,
                 Math.min(
                   380,
-                  width +
-                    (moveEvent.clientX - start) * (p.preferences.sidebarSide === 'left' ? 1 : -1),
+                  width + (latestX - start) * (p.preferences.sidebarSide === 'left' ? 1 : -1),
                 ),
               ),
             })
+          }
+          const move = (moveEvent: PointerEvent) => {
+            latestX = moveEvent.clientX
+            if (!frame) frame = requestAnimationFrame(apply)
+          }
           const end = () => {
+            cancelAnimationFrame(frame)
+            apply()
             target.removeEventListener('pointermove', move)
             target.removeEventListener('pointerup', end)
             target.removeEventListener('pointercancel', end)

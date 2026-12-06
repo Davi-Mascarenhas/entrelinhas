@@ -16,6 +16,7 @@ import {
   Plus,
   X,
   PanelLeftOpen,
+  PanelRightOpen,
   Settings2,
   Search,
   FileText,
@@ -120,6 +121,7 @@ export default function App() {
   })
   const [editorVersion, setEditorVersion] = useState(0)
   const [link, setLink] = useState<string | null>(null)
+  const [linkText, setLinkText] = useState('')
   const [linkSelection, setLinkSelection] = useState<LinkSelection | null>(null)
   const [slashLink, setSlashLink] = useState<{ editor: Editor; range: SlashRange } | null>(null)
   const closeLink = () => {
@@ -333,16 +335,19 @@ export default function App() {
   }, [notify])
   useEffect(() => {
     if (!preferencesLoaded || (!preferences.themeChosen && !preferences.languageChosen)) return
-    preferencesQueue.current = preferencesQueue.current
-      .catch(() => {})
-      .then(() => backend.preferences(preferences))
-      .catch((error) =>
-        notify(
-          tr('Não foi possível guardar as preferências: {0}', {
-            0: errorMessage(error),
-          }),
-        ),
-      )
+    const timer = setTimeout(() => {
+      preferencesQueue.current = preferencesQueue.current
+        .catch(() => {})
+        .then(() => backend.preferences(preferences))
+        .catch((error) =>
+          notify(
+            tr('Não foi possível guardar as preferências: {0}', {
+              0: errorMessage(error),
+            }),
+          ),
+        )
+    }, 180)
+    return () => clearTimeout(timer)
   }, [preferences, preferencesLoaded, notify])
   const lifecycle = useRef({
     notes,
@@ -836,6 +841,7 @@ export default function App() {
             <div className="document-navigation">
               {!preferences.sidebarVisible && (
                 <IconButton
+                  className="show-navigation"
                   label={tr('Mostrar navegação')}
                   onClick={() =>
                     setPreferences((current) => ({
@@ -844,7 +850,11 @@ export default function App() {
                     }))
                   }
                 >
-                  <PanelLeftOpen size={17} />
+                  {preferences.sidebarSide === 'right' ? (
+                    <PanelRightOpen size={17} />
+                  ) : (
+                    <PanelLeftOpen size={17} />
+                  )}
                 </IconButton>
               )}
               <div className="document-menu-wrapper">
@@ -1017,6 +1027,10 @@ export default function App() {
             <EditorPane
               key={note.id}
               note={note}
+              documents={documents}
+              onOpenDocument={(path) => {
+                void fileOps.openPath(path)
+              }}
               active={note.id === activeId}
               preferences={preferences}
               onReady={onReady}
@@ -1027,6 +1041,7 @@ export default function App() {
               onInsertLink={(editor, range) => {
                 setLinkSelection(null)
                 setSlashLink({ editor, range })
+                setLinkText('')
                 setLink('')
               }}
               onNotice={notify}
@@ -1059,9 +1074,18 @@ export default function App() {
             <Formatting
               editor={activeEditor}
               compact={!toolbar && !immersive}
+              fontSizeControl={preferences.fontSizeControl}
+              defaultFontSize={preferences.fontSize}
               insertImage={() => void chooseImage()}
               insertLink={() => {
                 setSlashLink(null)
+                setLinkText(
+                  activeEditor.state.doc.textBetween(
+                    activeEditor.state.selection.from,
+                    activeEditor.state.selection.to,
+                    ' ',
+                  ),
+                )
                 setLinkSelection(captureLinkSelection(activeEditor))
                 setLink(activeEditor.getAttributes('link').href || '')
               }}
@@ -1186,17 +1210,31 @@ export default function App() {
                 return
               }
               if (slashLink) {
-                if (!runSlashCommand(slashLink.editor, slashLink.range, 'link', { href: link })) {
+                if (
+                  !runSlashCommand(slashLink.editor, slashLink.range, 'link', {
+                    href: link,
+                    text: linkText,
+                  })
+                ) {
                   notify(tr('O texto mudou. Digite /link novamente para inserir o endereço.'))
                   closeLink()
                   return
                 }
-              } else if (linkSelection && !applyLinkSelection(linkSelection, link)) {
+              } else if (linkSelection && !applyLinkSelection(linkSelection, link, linkText)) {
                 notify(tr('O texto mudou. Selecione o texto novamente para editar o link.'))
               }
               closeLink()
             }}
           >
+            <label>
+              {tr('Texto visível')}
+              <input
+                type="text"
+                value={linkText}
+                readOnly={Boolean(linkSelection && linkSelection.from !== linkSelection.to)}
+                onChange={(event) => setLinkText(event.target.value)}
+              />
+            </label>
             <label>
               {tr('Endereço')}
               <input

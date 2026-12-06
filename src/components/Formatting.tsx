@@ -3,7 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import {
   Type,
-  CaseSensitive,
+  AArrowUp,
+  AArrowDown,
   Bold,
   Italic,
   Underline,
@@ -27,16 +28,21 @@ import {
 import { ColorPicker } from './ColorPicker'
 import { IconButton } from './ui'
 import { Select } from './Select'
+import type { Preferences } from '../core/types'
 export function Formatting({
   editor,
   insertImage,
   insertLink,
   compact = false,
+  fontSizeControl = 'number',
+  defaultFontSize = 19,
 }: {
   editor: Editor
   insertImage: () => void
   insertLink: () => void
   compact?: boolean
+  fontSizeControl?: Preferences['fontSizeControl']
+  defaultFontSize?: number
 }) {
   const [, update] = useState(0)
   const bar = useRef<HTMLDivElement>(null)
@@ -58,6 +64,41 @@ export function Formatting({
       editor.off('transaction', refresh)
     }
   }, [editor])
+  const size = parseFloat(editor.getAttributes('textStyle').fontSize) || defaultFontSize
+  const [sizeInput, setSizeInput] = useState(String(size))
+  useEffect(() => setSizeInput(String(size)), [size])
+  const sizeTools = useRef<HTMLDivElement>(null)
+  const sizeState = useRef({ size, editor })
+  sizeState.current = { size, editor }
+  const changeSize = (value: number) =>
+    editor
+      .chain()
+      .focus()
+      .setFontSize(`${Math.max(8, Math.min(96, Math.round(value)))}px`)
+      .run()
+  useEffect(() => {
+    const element = sizeTools.current
+    if (!element || fontSizeControl === 'buttons') return
+    const wheel = (event: WheelEvent) => {
+      if (!event.deltaY) return
+      event.preventDefault()
+      const { size, editor } = sizeState.current
+      editor
+        .chain()
+        .focus()
+        .setFontSize(`${Math.max(8, Math.min(96, size + (event.deltaY < 0 ? 1 : -1)))}px`)
+        .run()
+    }
+    element.addEventListener('wheel', wheel, { passive: false })
+    return () => element.removeEventListener('wheel', wheel)
+  }, [fontSizeControl, compact])
+  const alignment = editor.isActive({ textAlign: 'center' })
+    ? 'center'
+    : editor.isActive({ textAlign: 'right' })
+      ? 'right'
+      : 'left'
+  const AlignmentIcon =
+    alignment === 'left' ? AlignLeft : alignment === 'center' ? AlignCenter : AlignRight
   const tools = [
     {
       label: tr('Negrito (Ctrl+B)'),
@@ -187,26 +228,52 @@ export function Formatting({
               editor.commands.focus()
             }}
           />
-          <Select
-            label={tr('Tamanho do texto selecionado')}
-            icon={<CaseSensitive size={16} />}
-            value={editor.getAttributes('textStyle').fontSize || ''}
-            onChange={(value) =>
-              value
-                ? editor.chain().focus().setFontSize(value).run()
-                : editor.chain().focus().unsetFontSize().run()
-            }
-            options={[
-              {
-                value: '',
-                label: tr('Tamanho'),
-              },
-              ...[12, 14, 16, 18, 20, 24, 28, 32, 40, 48].map((size) => ({
-                value: `${size}px`,
-                label: String(size),
-              })),
-            ]}
-          />
+          <div className="font-size-tools" ref={sizeTools}>
+            {fontSizeControl !== 'number' && (
+              <IconButton
+                label={tr('Diminuir tamanho do texto')}
+                onClick={() => changeSize(size - 1)}
+              >
+                <AArrowDown size={16} />
+              </IconButton>
+            )}
+            {fontSizeControl !== 'buttons' && (
+              <input
+                aria-label={tr('Tamanho do texto selecionado')}
+                type="number"
+                min={8}
+                max={96}
+                value={sizeInput}
+                onChange={(event) => {
+                  const value = event.target.value
+                  setSizeInput(value)
+                  const n = Number(value)
+                  if (n >= 8 && n <= 96) editor.chain().setFontSize(`${n}px`).run()
+                }}
+                onBlur={() => setSizeInput(String(size))}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    editor.commands.focus()
+                  }
+                }}
+              />
+            )}
+            {fontSizeControl !== 'number' && (
+              <IconButton
+                label={tr('Aumentar tamanho do texto')}
+                onClick={() => changeSize(size + 1)}
+              >
+                <AArrowUp size={16} />
+              </IconButton>
+            )}
+            <IconButton
+              label={tr('Restaurar tamanho do texto')}
+              onClick={() => editor.chain().focus().unsetFontSize().run()}
+            >
+              <Type size={13} />
+            </IconButton>
+          </div>
           <span className="tool-divider" />
           <IconButton
             label={tr('Lista com marcadores')}
@@ -244,22 +311,18 @@ export function Formatting({
             <Code2 size={16} />
           </IconButton>
           <IconButton
-            label={tr('Alinhar à esquerda')}
-            onClick={() => editor.chain().focus().setTextAlign('left').run()}
+            label={`${tr('Alinhamento')}: ${tr(alignment === 'left' ? 'Alinhar à esquerda' : alignment === 'center' ? 'Centralizar' : 'Alinhar à direita')}`}
+            onClick={() =>
+              editor
+                .chain()
+                .focus()
+                .setTextAlign(
+                  alignment === 'left' ? 'center' : alignment === 'center' ? 'right' : 'left',
+                )
+                .run()
+            }
           >
-            <AlignLeft size={16} />
-          </IconButton>
-          <IconButton
-            label={tr('Centralizar')}
-            onClick={() => editor.chain().focus().setTextAlign('center').run()}
-          >
-            <AlignCenter size={16} />
-          </IconButton>
-          <IconButton
-            label={tr('Alinhar à direita')}
-            onClick={() => editor.chain().focus().setTextAlign('right').run()}
-          >
-            <AlignRight size={16} />
+            <AlignmentIcon size={16} />
           </IconButton>
           <IconButton
             label={tr('Inserir separador')}

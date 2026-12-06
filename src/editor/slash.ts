@@ -190,6 +190,7 @@ export function filterSlashCommands(query: string) {
 export interface SlashOptions {
   images?: { src: string; alt?: string }[]
   href?: string
+  text?: string
   now?: Date
 }
 export function runSlashCommand(
@@ -263,7 +264,7 @@ export function runSlashCommand(
       case 'link':
         return chain.insertContent({
           type: 'text',
-          text: href!,
+          text: options.text?.trim() || href!,
           marks: [{ type: 'link', attrs: { href } }],
         })
       case 'date':

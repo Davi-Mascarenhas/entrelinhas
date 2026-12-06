@@ -4,6 +4,8 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import type { Editor } from '@tiptap/core'
 import type { Note, Preferences } from '../core/types'
 import { editorExtensions } from './extensions'
+import { MentionMenu } from './MentionMenu'
+import type { RegisteredDocument } from '../core/types'
 import { SlashMenu } from './SlashMenu'
 import { TableControls } from './TableControls'
 import { Caret } from './Caret'
@@ -12,6 +14,8 @@ import { useEditorZoom } from './useEditorZoom'
 import type { SlashRange } from './slash'
 
 interface Props {
+  documents: RegisteredDocument[]
+  onOpenDocument: (path: string) => void
   note: Note
   active: boolean
   preferences: Preferences
@@ -45,6 +49,23 @@ export function EditorPane(props: Props) {
         lang: props.preferences.language,
       },
       handleDOMEvents: {
+        click: (_view, event) => {
+          const node = (event.target as Element).closest?.('[data-document-path]')
+          if (!node) return false
+          event.preventDefault()
+          current.current.onOpenDocument(node.getAttribute('data-document-path')!)
+          return true
+        },
+        keydown: (_view, event) => {
+          if (event.key !== 'Enter') return false
+          const path = (event.target as Element)
+            .closest?.('[data-document-path]')
+            ?.getAttribute('data-document-path')
+          if (!path) return false
+          event.preventDefault()
+          current.current.onOpenDocument(path)
+          return true
+        },
         beforeinput: () => {
           current.current.onTyping()
           return false
@@ -136,6 +157,14 @@ export function EditorPane(props: Props) {
           editor={editor}
           onImage={(range) => props.onChooseImage(editor, range)}
           onLink={(range) => props.onInsertLink(editor, range)}
+        />
+      )}
+      {editor && props.active && (
+        <MentionMenu
+          editor={editor}
+          documents={props.documents}
+          projectId={props.note.projectId}
+          currentPath={props.note.path}
         />
       )}
       {editor && props.active && (

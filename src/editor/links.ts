@@ -28,12 +28,21 @@ export function captureLinkSelection(editor: Editor) {
 }
 export type LinkSelection = ReturnType<typeof captureLinkSelection>
 
-export function applyLinkSelection(target: LinkSelection, href: string) {
+export function applyLinkSelection(target: LinkSelection, href: string, text = '') {
   const { editor, from, to, doc } = target
   const normalized = href.trim() ? normalizeLink(href) : ''
   if (normalized === null || editor.isDestroyed || !editor.state.doc.eq(doc)) return false
   const chain = editor.chain().setTextSelection({ from, to })
   if (from === to) chain.extendMarkRange('link')
+  if (normalized && from === to && !editor.isActive('link') && text.trim())
+    return chain
+      .insertContent({
+        type: 'text',
+        text: text.trim(),
+        marks: [{ type: 'link', attrs: { href: normalized } }],
+      })
+      .focus()
+      .run()
   if (normalized) chain.setLink({ href: normalized })
   else chain.unsetLink()
   return chain.focus().run()

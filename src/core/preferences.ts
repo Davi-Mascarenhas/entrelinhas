@@ -26,6 +26,7 @@ export const defaultPreferences: Preferences = {
   spellcheck: false,
   selectionTools: true,
   formattingPosition: 'bottom',
+  fontSizeControl: 'number',
   zenHideFormatting: false,
   zenTopMargin: 56,
   zenSideMargin: 56,
@@ -57,6 +58,7 @@ export function readPreferences(value: unknown): Preferences {
     sidebarSide: ['left', 'right'],
     tabsPosition: ['top', 'left', 'right'],
     formattingPosition: ['bottom', 'side'],
+    fontSizeControl: ['number', 'buttons', 'both'],
   }
   for (const [key, options] of Object.entries(choices)) {
     if (options.includes(input[key] as string)) Object.assign(result, { [key]: input[key] })

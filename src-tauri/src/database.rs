@@ -91,6 +91,7 @@ pub fn preferences(path: &Path, value: serde_json::Value) -> AppResult<()> {
         "spellcheck",
         "selectionTools",
         "formattingPosition",
+        "fontSizeControl",
         "zenHideFormatting",
         "zenTopMargin",
         "zenSideMargin",

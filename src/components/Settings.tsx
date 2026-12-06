@@ -497,6 +497,21 @@ export function Settings({
               <p className="muted small">
                 {tr('Na lateral, a formatação fica do lado oposto aos projetos.')}
               </p>
+              <label>
+                {tr('Controle de tamanho do texto')}
+                <Select
+                  label={tr('Controle de tamanho do texto')}
+                  value={p.fontSizeControl}
+                  onChange={(value) =>
+                    onChange({ fontSizeControl: value as Preferences['fontSizeControl'] })
+                  }
+                  options={[
+                    { value: 'number', label: tr('Número') },
+                    { value: 'buttons', label: tr('A− e A+') },
+                    { value: 'both', label: tr('Ambos') },
+                  ]}
+                />
+              </label>
               {toggle(
                 'zenHideFormatting',
                 'Ocultar formatação no modo Zen',

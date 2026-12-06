@@ -3369,3 +3369,71 @@ body,
 .news-copy h3:focus-visible {
   outline: none;
 }
+
+/* A barra mantém sua superfície nas duas posições. */
+.formatting-side .formatting {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+.font-size-tools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.font-size-tools input {
+  width: 43px;
+  min-width: 0;
+  padding: 3px 1px;
+  font-size: 11px;
+  text-align: center;
+  background: transparent;
+  border: 0;
+}
+.formatting-side .font-size-tools {
+  flex-direction: column;
+}
+.document-reference {
+  color: var(--accent);
+  background: var(--hover);
+  border-radius: 4px;
+  padding: 1px 4px;
+  cursor: pointer;
+}
+.document-reference:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.sidebar-right .document-navigation {
+  flex: 1;
+}
+.sidebar-right .show-navigation {
+  order: 2;
+  margin-left: auto;
+}
+.statusbar > *,
+.status-right {
+  min-width: 0;
+}
+.save-status,
+.word-count {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.status-right {
+  flex-shrink: 0;
+  gap: clamp(4px, 1vw, 16px);
+}
+.statusbar {
+  padding-inline: clamp(8px, 2vw, 26px);
+}
+.modal-body input[readonly] {
+  color: var(--faint);
+  background: var(--hover);
+}
+.slash-menu {
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  position: fixed;
+}

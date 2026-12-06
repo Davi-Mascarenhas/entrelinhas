@@ -1,4 +1,5 @@
 import { tr } from '../i18n'
+import { DocumentReference } from './documentReference'
 import StarterKit from '@tiptap/starter-kit'
 import { EdgeImage } from './image'
 import { TableKit } from '@tiptap/extension-table'
@@ -99,6 +100,7 @@ export function editorExtensions(placeholder = true) {
       },
     }),
     SearchExtension,
+    DocumentReference,
     Callout,
     Details,
     DetailsSummary,

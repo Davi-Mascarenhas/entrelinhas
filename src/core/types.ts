@@ -29,6 +29,7 @@ export interface Preferences {
   spellcheck: boolean
   selectionTools: boolean
   formattingPosition: 'bottom' | 'side'
+  fontSizeControl: 'number' | 'buttons' | 'both'
   zenHideFormatting: boolean
   zenTopMargin: number
   zenSideMargin: number
