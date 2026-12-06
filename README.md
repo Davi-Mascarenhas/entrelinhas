@@ -6,7 +6,7 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ![Uma pausa para escrever no Entrelinhas, em Sépia Noturno](docs/screenshots/themes-2.4.6-sepia.png)
 
-[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.5](docs/validation-2.4.5.md)
+[**Baixar para Windows ou Linux**](https://github.com/Davi-Mascarenhas/entrelinhas/releases/latest) · [Guia de uso](docs/guide.md) · [Novidades da 2.4.5](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5)
 
 ## Encontre seu ritmo
 
@@ -28,7 +28,7 @@ Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste su
 | --- | --- | --- |
 | ![Carmim: vermelho profundo](docs/screenshots/themes-2.4.6-carmine.png) | ![Pride: ameixa e lavanda com detalhes de arco-íris](docs/screenshots/rc2-2.4.6-pride.png) | ![Maré: azul e verde-mar](docs/screenshots/rc2-2.4.6-tide.png) |
 
-Capturas reais da prévia, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/themes-2.4.6-sepia-zen.png) · [Detalhes do Pride](docs/screenshots/rc2-2.4.6-pride-settings.png) · [Validação da prévia](docs/validation-2.4.6-rc.3.md).
+Capturas reais da prévia, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/themes-2.4.6-sepia-zen.png) · [Detalhes do Pride](docs/screenshots/rc2-2.4.6-pride-settings.png) · [Validação da prévia](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.3).
 
 ## Seus arquivos, suas decisões
 
@@ -60,6 +60,6 @@ npm ci
 npm run desktop
 ```
 
-[Requisitos, compilação e testes](docs/guide.md#desenvolvimento) · [Validação da versão estável](docs/validation-2.4.5.md)
+[Requisitos, compilação e testes](docs/guide.md#desenvolvimento) · [Validação da versão estável](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.5)
 
-Desenvolvimento incremental na `main`, com commits `uN - descrição curta`. Licença [MIT](LICENSE).
+Licença [MIT](LICENSE).
