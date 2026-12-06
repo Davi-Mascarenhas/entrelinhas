@@ -5136,5 +5136,82 @@
     "Conoce Carmín, Pride y Marea. En esta versión preliminar, el arcoíris y los detalles de Pride son más vivos, Marea es más azul y la sugerencia de escritura vuelve al borrar todo el contenido.",
     "Conoce Carmín, Pride y Marea. En esta versión preliminar, el arcoíris y los detalles de Pride son más vivos, Marea es más azul y la sugerencia de escritura vuelve al borrar todo el contenido.",
     "體驗胭紅、驕傲和潮汐。本預覽版中，驕傲的彩虹和細節更加鮮豔，潮汐更加湛藍，刪除全部內容後會重新顯示書寫提示。"
+  ],
+  [
+    "Voltar às novidades",
+    "Back to what’s new",
+    "更新内容に戻る",
+    "返回更新内容",
+    "Zurück zu den Neuigkeiten",
+    "Voltar às novidades",
+    "Volver a las novedades",
+    "Volver a las novedades",
+    "返回更新內容"
+  ],
+  [
+    "Experimente e volte às novidades.",
+    "Try it and return to what’s new.",
+    "試してから更新内容に戻れます。",
+    "试用后返回更新内容。",
+    "Ausprobieren und zu den Neuigkeiten zurückkehren.",
+    "Experimente e volte às novidades.",
+    "Prueba y vuelve a las novedades.",
+    "Prueba y vuelve a las novedades.",
+    "試用後返回更新內容。"
+  ],
+  [
+    "Abra Aparência e volte à mesma página pela seta, por Esc ou clicando fora. As novidades de cada RC agora são independentes das da versão estável.",
+    "Open Appearance and return to the same page with the arrow, Esc or a click outside. Each RC now has its own release notes, separate from the stable version.",
+    "外観を開いた後は、矢印、Esc、または外側のクリックで同じページに戻れます。各RCの更新内容は安定版と個別に管理されます。",
+    "打开外观后，可用箭头、Esc或点击外部返回原页面。每个RC的更新说明现与稳定版独立。",
+    "Öffne Darstellung und kehre per Pfeil, Esc oder Klick außerhalb zur gleichen Seite zurück. Jede RC hat jetzt eigene Neuigkeiten, getrennt von der stabilen Version.",
+    "Abra Aparência e volte à mesma página pela seta, por Esc ou clicando fora. As novidades de cada RC agora são independentes das da versão estável.",
+    "Abre Apariencia y vuelve a la misma página con la flecha, Esc o un clic fuera. Cada RC tiene ahora novedades independientes de la versión estable.",
+    "Abre Apariencia y vuelve a la misma página con la flecha, Esc o un clic fuera. Cada RC tiene ahora novedades independientes de la versión estable.",
+    "開啟外觀後，可用箭頭、Esc或點擊外部返回原頁面。每個RC的更新說明現與穩定版獨立。"
+  ],
+  [
+    "Testar o retorno",
+    "Try returning",
+    "戻る操作を試す",
+    "试试返回",
+    "Rückkehr ausprobieren",
+    "Testar o regresso",
+    "Probar el regreso",
+    "Probar el regreso",
+    "試試返回"
+  ],
+  [
+    "Suas palavras começam de novo.",
+    "Your words begin again.",
+    "また新しい言葉を。",
+    "让文字重新开始。",
+    "Deine Worte beginnen neu.",
+    "As suas palavras começam de novo.",
+    "Tus palabras empiezan de nuevo.",
+    "Tus palabras empiezan de nuevo.",
+    "讓文字重新開始。"
+  ],
+  [
+    "Apague todo o texto: a mensagem para começar a escrever reaparece, inclusive em títulos. Digitar, apagar, desfazer e refazer preservam seu documento.",
+    "Delete all text: the writing prompt returns, including in headings. Typing, deleting, undoing and redoing preserve your document.",
+    "すべての文字を消すと、見出しでも入力のヒントが再び表示されます。入力、削除、元に戻す、やり直す操作で文書は保たれます。",
+    "删除全部文字后，书写提示会重新出现，标题中也一样。输入、删除、撤销和重做不会破坏文档。",
+    "Lösche den gesamten Text: Der Schreibhinweis erscheint wieder, auch in Überschriften. Tippen, Löschen, Rückgängig und Wiederholen bewahren dein Dokument.",
+    "Apague todo o texto: a mensagem para começar a escrever reaparece, inclusive em títulos. Escrever, apagar, desfazer e refazer preservam o seu documento.",
+    "Borra todo el texto: vuelve el mensaje para empezar a escribir, incluso en títulos. Escribir, borrar, deshacer y rehacer preservan tu documento.",
+    "Borra todo el texto: vuelve el mensaje para empezar a escribir, incluso en títulos. Escribir, borrar, deshacer y rehacer preservan tu documento.",
+    "刪除全部文字後，書寫提示會重新出現，標題中也一樣。輸入、刪除、復原和重做不會破壞文件。"
+  ],
+  [
+    "Testar a escrita",
+    "Try writing",
+    "書いて試す",
+    "试试书写",
+    "Schreiben ausprobieren",
+    "Testar a escrita",
+    "Probar la escritura",
+    "Probar la escritura",
+    "試試書寫"
   ]
 ]

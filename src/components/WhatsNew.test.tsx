@@ -30,8 +30,8 @@ it('avisa sobre RC, permite voltar, ignorar e fechar com Esc', () => {
   const close = vi.fn()
   render(
     <WhatsNew
-      version="2.4.5-rc.1"
-      pages={releaseNewsFor('2.4.5-rc.1', '2.4.3')}
+      version="2.4.6-rc.3"
+      pages={releaseNewsFor('2.4.6-rc.3', '2.4.5')}
       onTry={vi.fn()}
       onClose={close}
     />,

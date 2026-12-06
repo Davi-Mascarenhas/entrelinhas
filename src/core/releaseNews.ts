@@ -58,12 +58,63 @@ export const releaseCatalog = [
     version: '2.4.6',
     pages: [
       {
+        title: 'Seis atmosferas para suas palavras.',
+        description:
+          'Carmim traz um vermelho profundo; Pride combina ameixa, lavanda e detalhes de arco-íris; Maré ilumina a escrita em azul e verde-mar. Seus temas anteriores continuam aqui.',
+        action: 'themes',
+        image: '/news/themes-2.4.6.png',
+        label: 'Escolher meu tema',
+      },
+    ],
+  },
+] as const
+
+// Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.
+export const previewCatalog = [
+  {
+    version: '2.4.6-rc.1',
+    pages: [
+      {
+        title: 'Seis atmosferas para suas palavras.',
+        description:
+          'Carmim traz um vermelho profundo; Pride combina ameixa, lavanda e detalhes de arco-íris; Maré ilumina a escrita em azul e verde-mar. Seus temas anteriores continuam aqui.',
+        action: 'themes',
+        label: 'Escolher meu tema',
+        image: '/news/rc1-themes.png',
+      },
+    ],
+  },
+  {
+    version: '2.4.6-rc.2',
+    pages: [
+      {
         title: 'Seis atmosferas, com mais cor.',
         description:
           'Conheça Carmim, Pride e Maré. Nesta prévia, o arco-íris e os detalhes do Pride estão mais vivos, Maré está mais azul e a dica de escrita reaparece ao apagar todo o conteúdo.',
         action: 'themes',
-        image: '/news/themes-2.4.6.png',
         label: 'Escolher meu tema',
+        image: '/news/themes-2.4.6.png',
+      },
+    ],
+  },
+  {
+    version: '2.4.6-rc.3',
+    pages: [
+      {
+        title: 'Experimente e volte às novidades.',
+        description:
+          'Abra Aparência e volte à mesma página pela seta, por Esc ou clicando fora. As novidades de cada RC agora são independentes das da versão estável.',
+        action: 'themes',
+        label: 'Testar o retorno',
+        image: '/news/rc3-return.png',
+      },
+      {
+        title: 'Suas palavras começam de novo.',
+        description:
+          'Apague todo o texto: a mensagem para começar a escrever reaparece, inclusive em títulos. Digitar, apagar, desfazer e refazer preservam seu documento.',
+        action: 'zen',
+        label: 'Testar a escrita',
+        image: '/news/rc3-writing.png',
       },
     ],
   },
@@ -103,22 +154,20 @@ export function compareReleaseVersions(left: string, right: string) {
 
 export function releaseNewsFor(version: string, since = '', latestOnly = false): NewsPage[] {
   const base = version.split('-')[0].split('+')[0]
-  return releaseCatalog
-    .filter(
-      (release) =>
-        compareReleaseVersions(release.version, base) <= 0 &&
+  const preview = version.includes('-')
+  const catalog = preview ? previewCatalog : releaseCatalog
+  return catalog
+    .filter((release) => {
+      if (preview && release.version.split('-')[0] !== base) return false
+      return (
+        compareReleaseVersions(release.version, version) <= 0 &&
         (latestOnly
-          ? release.version === base
-          : compareReleaseVersions(release.version === base ? version : release.version, since) >
-            0),
-    )
+          ? compareReleaseVersions(release.version, version) === 0
+          : compareReleaseVersions(release.version, since) > 0)
+      )
+    })
     .sort((a, b) => compareReleaseVersions(a.version, b.version))
-    .flatMap((release) =>
-      release.pages.map((page) => ({
-        ...page,
-        release: release.version === base ? version : release.version,
-      })),
-    )
+    .flatMap((release) => release.pages.map((page) => ({ ...page, release: release.version })))
 }
 
 export function shouldShowReleaseNews(preferences: Preferences, version: string) {

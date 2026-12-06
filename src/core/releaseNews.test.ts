@@ -5,6 +5,7 @@ import {
   compareReleaseVersions,
   createNewsDemo,
   releaseCatalog,
+  previewCatalog,
   releaseNewsFor,
   shouldShowReleaseNews,
 } from './releaseNews'
@@ -26,6 +27,7 @@ describe('novidades acumuladas por versão', () => {
     expect(releaseNewsFor('2.4.5')).toHaveLength(4)
     expect(releaseNewsFor('2.4.5', '', true).map((page) => page.release)).toEqual(['2.4.5'])
     expect(releaseCatalog.at(-1)?.version).toBe(version.split('-')[0])
+    expect(previewCatalog.some((release) => release.version === version)).toBe(true)
   })
   it('não repete na mesma versão, nem após instalar do zero ou fazer downgrade', () => {
     const existing = { ...defaultPreferences, onboardingCompleted: true }
@@ -39,8 +41,8 @@ describe('novidades acumuladas por versão', () => {
     expect(compareReleaseVersions('2.4.5-rc.10', '2.4.5-rc.2')).toBe(1)
     expect(compareReleaseVersions('2.4.5-beta.1', '2.4.5-rc.1')).toBe(-1)
     expect(compareReleaseVersions('2.4.5+build.1', '2.4.5')).toBe(0)
-    expect(releaseNewsFor('2.4.5-rc.1', '2.4.4').at(-1)?.release).toBe('2.4.5-rc.1')
-    expect(releaseNewsFor('2.4.5', '2.4.5-rc.1')).toHaveLength(1)
+    expect(releaseNewsFor('2.4.6-rc.3', '2.4.6-rc.2').at(-1)?.release).toBe('2.4.6-rc.3')
+    expect(releaseNewsFor('2.4.6', '2.4.6-rc.3')).toHaveLength(1)
     expect(releaseNewsFor('2.4.5-rc.1', '2.4.5-rc.1')).toHaveLength(0)
   })
   it('persiste o marco sem perder preferências anteriores e rejeita valores inválidos', () => {
@@ -62,4 +64,21 @@ describe('novidades acumuladas por versão', () => {
     table.content.content!.push({ type: 'paragraph' })
     expect(createNewsDemo('table').content.content).toHaveLength(2)
   })
+})
+
+it('separa cada RC da estável e preserva notas exatas das prévias', () => {
+  expect(releaseNewsFor('2.4.6-rc.3', '2.4.6-rc.2').map((p) => p.release)).toEqual([
+    '2.4.6-rc.3',
+    '2.4.6-rc.3',
+  ])
+  expect(releaseNewsFor('2.4.6-rc.3', '', true)).toHaveLength(2)
+  expect(releaseNewsFor('2.4.6-rc.1', '', true)[0].title).toBe(
+    'Seis atmosferas para suas palavras.',
+  )
+  expect(releaseNewsFor('2.4.6-rc.2', '', true)[0].title).toBe('Seis atmosferas, com mais cor.')
+  const stable = releaseNewsFor('2.4.6', '2.4.6-rc.3')
+  expect(stable).toHaveLength(1)
+  expect(stable[0].description).not.toContain('prévia')
+  expect(stable[0].release).toBe('2.4.6')
+  expect(releaseNewsFor('2.4.6-rc.3', '2.4.5').every((p) => p.release.includes('-rc.'))).toBe(true)
 })
