@@ -51,6 +51,10 @@ def exercise(app, output, wait, passed):
     app.editor('editor.commands.setContent("<p>Tabela de teste</p>");editor.commands.focus("end");editor.commands.insertTable({rows:3,cols:3,withHeaderRow:true});return true')
     app.click('.editor-scroll:not(.inactive) th p')
     wait(lambda: app.js('return !!document.querySelector(".table-controls")'), 'controle junto à célula')
+    app.click('.table-controls [role=combobox]')
+    app.real_key('Escape')
+    wait(lambda: not app.js('return !!document.querySelector(".select-options")'), 'Esc fecha o menu da tabela')
+    assert not app.js('return document.querySelector(".app").classList.contains("immersive")')
     def action(name):
         app.click('.table-controls [role=combobox]')
         app.screenshot(output/'table-menu.png')

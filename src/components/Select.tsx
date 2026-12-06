@@ -178,6 +178,7 @@ export function Select({
             id={id}
             className="select-options"
             role="listbox"
+            data-live-overlay
             aria-label={label}
             style={position}
           >
