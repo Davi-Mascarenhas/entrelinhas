@@ -9,3 +9,7 @@
 - Continuar com commits incrementais `uN - descrição curta` e pushes sem force. Publicar a estável autorizada somente com as validações e evidências concluídas.
 
 - Em 05/12/2026, o usuário confirmou que verificou e aprovou a 2.4.4-rc.1 e autorizou publicar a 2.4.4 estável. Também autorizou desenvolver a apresentação de novidades na 2.4.5-rc.1 e publicar a 2.4.5 estável ao concluir este pedido, sem nova confirmação. Validar os fluxos afetados e os pacotes finais; evitar repetir suítes completas a cada alteração.
+
+- Em 06/12/2026, o usuário determinou que toda publicação inclua a apresentação de novidades dentro do aplicativo, com textos e capturas atuais, traduções e validação da abertura após atualizar e da reabertura em Sobre. Não publicar uma versão com apresentação herdada ou desatualizada.
+- Manter novidades de beta/RC por versão exata, independentes do catálogo estável. Cada prévia relata o que mudou naquela prévia; a estável recebe uma apresentação própria, revisada e mais polida, com síntese dos recursos finais, sem enumerar os ajustes de cada RC. Ao promover, revisar textos e imagens e validar que notas de prévias não aparecem na apresentação estável.
+- A 2.4.6-rc.3 está autorizada; a publicação da 2.4.6 estável continua dependendo de aprovação posterior do usuário.
