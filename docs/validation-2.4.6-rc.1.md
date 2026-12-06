@@ -69,3 +69,9 @@ SHA-256 do instalador Windows: `b87ef7f2c25458bcbd7aba5ff32751b0ac923aeed940ec6a
 ![Faixas de seleção Pride no Windows](screenshots/themes-2.4.6-windows-pride-settings.png)
 
 ![Arco pixelado no Zen do Windows](screenshots/themes-2.4.6-windows-pride-zen.png)
+
+## Publicação da prévia
+
+Em 06/12/2026, a [2.4.6-rc.1](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.1) foi publicada como pré-release, com os dois pacotes, assinaturas, SHA256SUMS, resultados e capturas reais. Os quatro downloads públicos dos instaladores e assinaturas foram comparados aos arquivos validados; as assinaturas e as versões assinadas foram verificadas novamente.
+
+Somente `updates/preview.json` passa a oferecer 2.4.6-rc.1. O canal estável e a indicação de versão estável mais recente continuam na 2.4.5. A consulta no aplicativo permanece manual e depende da autorização apresentada na interface. Relatório da verificação pública: `artifacts/release-2.4.6-rc.1-verification.json`.
