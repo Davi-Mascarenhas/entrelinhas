@@ -18,7 +18,7 @@ Um editor para Windows e Linux, com arquivos locais, Markdown e um modo Zen que 
 
 ## Uma atmosfera para cada escrita
 
-Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste suave e espaço para o texto. A [prévia 2.4.6-rc.2](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.2) acrescenta Carmim, Pride e Maré aos três temas da versão estável.
+Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste suave e espaço para o texto. A [prévia 2.4.6-rc.3](https://github.com/Davi-Mascarenhas/entrelinhas/releases/tag/v2.4.6-rc.3) acrescenta Carmim, Pride e Maré aos três temas da versão estável.
 
 | Claro | Escuro | Sépia Noturno |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Sépia Noturno é a assinatura visual do Entrelinhas: tons quentes, contraste su
 | --- | --- | --- |
 | ![Carmim: vermelho profundo](docs/screenshots/themes-2.4.6-carmine.png) | ![Pride: ameixa e lavanda com detalhes de arco-íris](docs/screenshots/rc2-2.4.6-pride.png) | ![Maré: azul e verde-mar](docs/screenshots/rc2-2.4.6-tide.png) |
 
-Capturas reais da prévia, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/themes-2.4.6-sepia-zen.png) · [Detalhes do Pride](docs/screenshots/rc2-2.4.6-pride-settings.png) · [Validação da prévia](docs/validation-2.4.6-rc.2.md).
+Capturas reais da prévia, com um documento de demonstração. [Sépia no modo Zen](docs/screenshots/themes-2.4.6-sepia-zen.png) · [Detalhes do Pride](docs/screenshots/rc2-2.4.6-pride-settings.png) · [Validação da prévia](docs/validation-2.4.6-rc.3.md).
 
 ## Seus arquivos, suas decisões
 

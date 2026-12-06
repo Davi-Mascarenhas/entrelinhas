@@ -43,3 +43,11 @@ A 2.4.5 apresenta novidades locais, com imagens e ações, sem consultar a rede.
 Em **Sobre → Atualizações**, **Ver novidades desta versão** reabre apenas a versão atual. A busca por atualização segue separada e exige autorização. Beta/RC recebe aviso com a versão; estáveis não exibem esse aviso.
 
 Ao preparar cada nova versão, atualizar `src/core/releaseNews.ts`, preservando o histórico, os textos traduzidos e as ações de demonstração. As imagens devem ser locais e usar documentos de teste. O teste do catálogo exige uma entrada para a versão atual. Validar de forma focada o salto de versões, a persistência e a reabertura antes da publicação.
+
+## Regra permanente de publicação e catálogos independentes
+
+Toda versão publicada deve incluir novidades próprias, textos e capturas atuais, traduções e verificação da abertura após atualizar e da reabertura em Sobre. A regra também está no AGENTS.md.
+
+`previewCatalog` registra cada beta/RC pela versão exata. Ao pular prévias da mesma série, as páginas pendentes são acumuladas em ordem. `releaseCatalog` contém somente apresentações estáveis: sínteses revisadas dos recursos finais, sem reproduzir a sequência de correções de cada RC. Promover uma prévia exige revisar a apresentação estável e suas imagens; não basta retirar o aviso de RC.
+
+Uma ação que abre configurações suspende as novidades e preserva sua página. A seta no lugar do X, Esc ou clique fora devolvem a apresentação. A visita não marca a versão como vista; fechar ou concluir a apresentação registra a leitura.
