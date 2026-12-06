@@ -38,6 +38,7 @@ def exercise(app, output, wait, passed):
     app.call('/window/rect', {'width':1180, 'height':780})
     app.editor('editor.commands.setContent("<p>Teste da dica</p>");return true')
     wait(lambda: not app.js('return !!document.querySelector(".writing-hint")'), 'dica oculta com texto')
+    time.sleep(.6)  # Separa digitação e remoção no histórico real do ProseMirror.
     app.editor('editor.commands.clearContent();return true')
     wait(lambda: app.js('return !!document.querySelector(".writing-hint")'), 'dica reaparece ao apagar')
     app.editor('editor.commands.undo();return true')
