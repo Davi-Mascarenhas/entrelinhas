@@ -33,3 +33,13 @@ A abertura após atualizar e a reabertura por Sobre usam a imagem local atual e 
 ![Novidades RC2](screenshots/rc2-2.4.6-news.png)
 
 ![Dica no Zen vazio](screenshots/rc2-2.4.6-empty-hint.png)
+
+A migração RC1 → RC2 e a reabertura em Sobre foram verificadas em outra instância isolada, confirmando a imagem atual.
+
+![Novidades reabertas em Sobre](screenshots/rc2-2.4.6-news-reopened.png)
+
+## Windows e assinaturas
+
+[Execução 47661035251](https://github.com/Davi-Mascarenhas/entrelinhas/actions/runs/47661035251): 13 verificações nativas aprovadas no instalador e no aplicativo WebView2 em Windows Server 2025, incluindo digitar, apagar, desfazer e refazer. TypeScript, 56 testes frontend focados, Rustfmt, Clippy e um teste Rust de persistência aprovados. Fonte: `9c0e42c`; as alterações posteriores registram testes, documentação e capturas, sem diferenças no código de produção.
+
+Os dois pacotes têm assinaturas Ed25519 verificadas, vinculadas à versão 2.4.6-rc.2. Os hashes e resultados acompanham a prévia em `artifacts/release-2.4.6-rc.2/`.
