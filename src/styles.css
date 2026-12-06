@@ -125,17 +125,17 @@
 }
 :root[data-theme='tide'],
 .theme-preview.tide {
-  --bg: #edf3f8;
-  --surface: #f8fbfd;
-  --sidebar: #e0e9f1;
+  --bg: #e6f0f9;
+  --surface: #f3f8fd;
+  --sidebar: #d7e5f2;
   --text: #233c49;
   --muted: #526c7b;
   --faint: #68828f;
-  --border: #c5d4df;
-  --hover: #d3e0eb;
+  --border: #b9cfdf;
+  --hover: #c9ddec;
   --accent: #2c677d;
   --accent-text: #fff;
-  --accent-soft: #d2e3ed;
+  --accent-soft: #c8dfef;
   --selection: #79aabd66;
   --shadow: 0 20px 80px #25434b26;
   --danger: #a43e42;
@@ -143,20 +143,20 @@
 :root {
   --pride-spectrum: linear-gradient(
     90deg,
-    #ed919f 0% 16.66%,
-    #eeb583 16.66% 33.33%,
-    #e6d68e 33.33% 50%,
-    #91c7a3 50% 66.66%,
-    #8bb9e4 66.66% 83.33%,
-    #c5a5e8 83.33% 100%
+    #f0647b 0% 16.66%,
+    #f5a052 16.66% 33.33%,
+    #efd052 33.33% 50%,
+    #63c58c 50% 66.66%,
+    #60a9e9 66.66% 83.33%,
+    #b18aed 83.33% 100%
   );
 }
 /* Decoração da janela: permanece no Zen, sem interceptar escrita ou cliques. */
 :root[data-theme='pride'] .app::after {
   content: '';
   position: fixed;
-  right: 12px;
-  bottom: 8px;
+  right: 0;
+  bottom: 0;
   width: 112px;
   height: 112px;
   background: url('/pride-corner.svg') center / 112px 112px no-repeat;
@@ -200,12 +200,12 @@
   clip-path: inset(0 calc(100% - 3px) 0 0);
   background: linear-gradient(
     180deg,
-    #ed919f 0% 16.66%,
-    #eeb583 16.66% 33.33%,
-    #e6d68e 33.33% 50%,
-    #91c7a3 50% 66.66%,
-    #8bb9e4 66.66% 83.33%,
-    #c5a5e8 83.33% 100%
+    #f0647b 0% 16.66%,
+    #f5a052 16.66% 33.33%,
+    #efd052 33.33% 50%,
+    #63c58c 50% 66.66%,
+    #60a9e9 66.66% 83.33%,
+    #b18aed 83.33% 100%
   );
   pointer-events: none;
 }

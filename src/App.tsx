@@ -456,15 +456,18 @@ export default function App() {
   )
   const onStats = useCallback((text: string) => setStats(countText(text)), [])
   const onChange = useCallback(
-    (id: string) =>
+    (id: string) => {
+      setEditorVersion((value) => value + 1)
+      if (editors.current.get(id)?.isEmpty && id === activeId) setImmersive(false)
       setNotes((current) =>
         current.find((note) => note.id === id)?.dirty
           ? current
           : updateNote(current, id, {
               dirty: true,
             }),
-      ),
-    [],
+      )
+    },
+    [activeId],
   )
   const onTyping = useCallback(() => {
     if (
@@ -1039,7 +1042,7 @@ export default function App() {
               }}
             />
           )}
-          {!activeNote.dirty && !activeNote.path && !formattingVisible && (
+          {activeEditor?.isEmpty && (
             <div className="writing-hint chrome">
               <Keyboard size={13} />
               <span>{tr('Comece a escrever. O resto desaparece.')}</span>

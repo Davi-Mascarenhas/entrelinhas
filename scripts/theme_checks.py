@@ -36,6 +36,16 @@ def exercise(app, output, wait, passed):
         app.stop(); app.start()
     restart()
     app.call('/window/rect', {'width':1180, 'height':780})
+    app.editor('editor.commands.setContent("<p>Teste da dica</p>");return true')
+    wait(lambda: not app.js('return !!document.querySelector(".writing-hint")'), 'dica oculta com texto')
+    app.editor('editor.commands.clearContent();return true')
+    wait(lambda: app.js('return !!document.querySelector(".writing-hint")'), 'dica reaparece ao apagar')
+    app.editor('editor.commands.undo();return true')
+    wait(lambda: not app.js('return !!document.querySelector(".writing-hint")'), 'desfazer esconde dica')
+    app.editor('editor.commands.redo();return true')
+    wait(lambda: app.js('return !!document.querySelector(".writing-hint")'), 'refazer restaura dica')
+    passed('dica acompanha conteúdo vazio, apagar, desfazer e refazer sem limpar o estado de alterações')
+
     app.editor('editor.commands.setContent(arguments[0]);return true', '''
         <h1>O tempo das pequenas coisas</h1>
         <p>Há manhãs que pedem apenas uma janela aberta, uma xícara quente e algumas palavras no papel.</p>
@@ -84,6 +94,7 @@ def exercise(app, output, wait, passed):
         app.paint()
         corner = app.js('const s=getComputedStyle(document.querySelector(".app"),"::after");return {content:s.content,position:s.position,pointer:s.pointerEvents,bg:s.backgroundImage}')
         if theme == 'pride':
+            assert app.js('const s=getComputedStyle(document.querySelector(".app"),"::after");return s.right==="0px"&&s.bottom==="0px"')
             assert corner['position'] == 'fixed' and corner['pointer'] == 'none' and 'pride-corner.svg' in corner['bg']
         else:
             assert corner['content'] in ('none','normal')
