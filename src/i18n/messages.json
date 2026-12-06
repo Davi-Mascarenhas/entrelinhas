@@ -4803,5 +4803,60 @@
     "El margen lateral se aplica a ambos lados, respetando el ancho del texto y las herramientas.",
     "El margen lateral se aplica a ambos lados, respetando el ancho del texto y las herramientas.",
     "側邊距同時套用至兩側，並保留文字寬度和工具所需的空間。"
+  ],
+  [
+    "Adicionar linha acima",
+    "Add row above",
+    "上に行を追加",
+    "在上方添加行",
+    "Zeile oberhalb hinzufügen",
+    "Adicionar linha acima",
+    "Añadir fila arriba",
+    "Añadir fila arriba",
+    "在上方新增列"
+  ],
+  [
+    "Adicionar linha abaixo",
+    "Add row below",
+    "下に行を追加",
+    "在下方添加行",
+    "Zeile unterhalb hinzufügen",
+    "Adicionar linha abaixo",
+    "Añadir fila abajo",
+    "Añadir fila abajo",
+    "在下方新增列"
+  ],
+  [
+    "Adicionar coluna à esquerda",
+    "Add column to the left",
+    "左に列を追加",
+    "在左侧添加列",
+    "Spalte links hinzufügen",
+    "Adicionar coluna à esquerda",
+    "Añadir columna a la izquierda",
+    "Añadir columna a la izquierda",
+    "在左側新增欄"
+  ],
+  [
+    "Adicionar coluna à direita",
+    "Add column to the right",
+    "右に列を追加",
+    "在右侧添加列",
+    "Spalte rechts hinzufügen",
+    "Adicionar coluna à direita",
+    "Añadir columna a la derecha",
+    "Añadir columna a la derecha",
+    "在右側新增欄"
+  ],
+  [
+    "Alternar cabeçalho da tabela",
+    "Toggle table header",
+    "表の見出しを切り替え",
+    "切换表头",
+    "Tabellenkopf umschalten",
+    "Alternar cabeçalho da tabela",
+    "Alternar encabezado de tabla",
+    "Alternar encabezado de tabla",
+    "切換表格標題列"
   ]
 ]

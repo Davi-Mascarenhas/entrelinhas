@@ -1057,7 +1057,7 @@ p {
   background: var(--accent);
   pointer-events: none;
 }
-.resize-cursor {
+.tiptap.resize-cursor {
   cursor: col-resize;
 }
 [data-resize-handle] {
@@ -3029,4 +3029,35 @@ body,
 .formatting-side .formatting .select-choice-icon {
   display: inline-flex;
   align-items: center;
+}
+
+/* O fundo transparente permite recortar o contorno inteiro, inclusive o rodapé. */
+:root[data-window-shape] {
+  background: transparent;
+}
+:root[data-window-shape='square'] .window-resize-handles {
+  display: none;
+}
+
+.table-controls {
+  position: fixed;
+  z-index: 9;
+}
+.table-controls .select-trigger {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  opacity: 0.35;
+  background: var(--bg);
+  border-color: transparent;
+}
+.table-controls:hover .select-trigger,
+.table-controls:focus-within .select-trigger {
+  opacity: 1;
+  border-color: var(--border);
+}
+.table-controls .select-label,
+.table-controls .select-trigger > svg {
+  display: none;
 }

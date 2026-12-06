@@ -45,6 +45,7 @@ import {
 import { runSlashCommand, type SlashRange } from './editor/slash'
 import { ProjectAssignment } from './components/ProjectAssignment'
 import { Formatting } from './components/Formatting'
+import { useWindowShape } from './native/useWindowShape'
 import { WindowResize } from './native/WindowResize'
 import { useIncomingFiles } from './native/useIncomingFiles'
 import { useUpdates } from './native/useUpdates'
@@ -59,6 +60,7 @@ import { RenameDocument } from './components/RenameDocument'
 import { IconButton, Modal } from './components/ui'
 import { tr, setLanguage, useLanguage, isLanguage, formatShortcut, formatCount } from './i18n'
 export default function App() {
+  useWindowShape()
   const language = useLanguage()
   const [platform, setPlatform] = useState('linux')
   const [preferences, setPreferences] = useState<Preferences>(() =>

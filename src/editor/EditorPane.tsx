@@ -5,6 +5,7 @@ import type { Editor } from '@tiptap/core'
 import type { Note, Preferences } from '../core/types'
 import { editorExtensions } from './extensions'
 import { SlashMenu } from './SlashMenu'
+import { TableControls } from './TableControls'
 import { Caret } from './Caret'
 import { LinkPreview } from './LinkPreview'
 import { useEditorZoom } from './useEditorZoom'
@@ -140,6 +141,7 @@ export function EditorPane(props: Props) {
       {editor && props.active && (
         <Caret editor={editor} enabled={props.preferences.cursor === 'block'} />
       )}
+      {editor && props.active && <TableControls editor={editor} />}
       {editor && props.active && <LinkPreview editor={editor} onNotice={props.onNotice} />}
     </div>
   )
