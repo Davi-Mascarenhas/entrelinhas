@@ -32,6 +32,7 @@ on:
       - 'scripts/stable_checks.py'
       - 'scripts/writing_checks.py'
       - 'scripts/toolbar_center_checks.py'
+      - 'scripts/context_checks.py'
       - 'scripts/update_checks.py'
       - 'scripts/windows_update_checks.py'
       - 'scripts/check-windows-subsystem.py'
@@ -79,7 +80,7 @@ jobs:
           if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes','rc3','stable')) {
             npx tsc -b
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx src/components/NewsReturn.test.tsx src/editor/writingPlaceholder.test.ts src/editor/documentReference.test.ts src/editor/links.test.ts src/editor/slash.test.ts src/core/layout.test.ts
+            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx src/components/NewsReturn.test.tsx src/editor/writingPlaceholder.test.ts src/native/desktopSurface.test.ts src/editor/documentReference.test.ts src/editor/links.test.ts src/editor/slash.test.ts src/core/layout.test.ts
           } else {
             npm run check
           }

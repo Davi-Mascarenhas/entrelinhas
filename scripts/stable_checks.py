@@ -4,6 +4,9 @@ import time
 
 def exercise(app, output, wait, passed):
     version=app.ipc('plugin:app|version')
+    if version=='2.4.10':
+        from context_checks import exercise as check_context
+        return check_context(app,output,wait,passed)
     if version=='2.4.9':
         from toolbar_center_checks import exercise as check_toolbar
         return check_toolbar(app,output,wait,passed)
