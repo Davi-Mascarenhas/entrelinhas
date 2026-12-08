@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
 import { editorExtensions } from '../editor/extensions'
-import { protectDesktopSurface } from './desktopSurface'
+import { blockedBrowserReload, protectDesktopSurface } from './desktopSurface'
 it('bloqueia menu do navegador e recarga, inclusive a partir de campos editáveis', () => {
   const dispose = protectDesktopSurface(document)
   const input = document.createElement('input')
@@ -17,6 +17,7 @@ it('bloqueia menu do navegador e recarga, inclusive a partir de campos editávei
     const event = new KeyboardEvent('keydown', { ...options, bubbles: true, cancelable: true })
     input.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(true)
+    expect(blockedBrowserReload(event)).toBe(true)
   }
   const copy = new KeyboardEvent('keydown', {
     key: 'c',

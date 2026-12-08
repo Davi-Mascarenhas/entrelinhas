@@ -1,3 +1,4 @@
+import { blockedBrowserReload } from './native/desktopSurface'
 import { themeColorScheme } from './core/themes'
 import {
   useCallback,
@@ -536,7 +537,7 @@ export default function App() {
   })
   useEffect(() => {
     const handle = (event: KeyboardEvent) => {
-      if (event.isComposing || event.defaultPrevented) return
+      if (event.isComposing || (event.defaultPrevented && !blockedBrowserReload(event))) return
       if (updateLock.current) return
       if (event.key === 'Escape') return
       if (renameId) return

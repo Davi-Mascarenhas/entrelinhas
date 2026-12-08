@@ -44,6 +44,15 @@ def exercise(app,output,wait,passed):
     (output.parent/'geometry.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
     passed('seis temas: mensagem e contagem centralizadas; aviso local centralizado na lateral; alturas constantes ao alternar a barra')
     time.sleep(.25)
+    custom=app.ipc('load_library')['preferences'];custom['shortcuts']['new']='F5';app.ipc('save_preferences',preferences=custom)
+    try:app.click('.window-controls button:last-child')
+    except RuntimeError:pass
+    app.stop();app.start();app.js('window.customReloadMarker=true')
+    count=app.js('return document.querySelectorAll(".tiptap").length');app.real_key('\ue035')
+    wait(lambda:app.js('return document.querySelectorAll(".tiptap").length')==count+1,'atalho personalizado F5')
+    assert app.js('return window.customReloadMarker')
+    passed('F5 personalizado continua abrindo nova guia sem recarregar a janela')
+    time.sleep(.25)
     p=app.ipc('load_library')['preferences'];p['lastSeenRelease']='2.4.9';app.ipc('save_preferences',preferences=p)
     try:app.click('.window-controls button:last-child')
     except RuntimeError:pass
