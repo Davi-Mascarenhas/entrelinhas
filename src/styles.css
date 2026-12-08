@@ -3589,3 +3589,8 @@ body,
 .status-right {
   margin-left: auto;
 }
+
+/* A captura das correções destaca os avisos e o rodapé ajustados. */
+.news-media img[src='/news/fixes-2.4.10.png'] {
+  object-position: center bottom;
+}
