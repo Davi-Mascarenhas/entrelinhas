@@ -5447,5 +5447,27 @@
     "La barra lateral queda centrada, con más espacio en ventanas bajas. El interlineado predeterminado pasa a 1,5 y los controles de tamaño quedan mejor separados en la configuración.",
     "La barra lateral queda centrada, con más espacio en ventanas bajas. El interlineado predeterminado pasa a 1,5 y los controles de tamaño quedan mejor separados en los ajustes.",
     "側邊工具列置中，較矮的視窗留有更多空間。預設行距改為1.5，設定中的字型大小控制間距也更舒適。"
+  ],
+  [
+    "Correções de bugs.",
+    "Bug fixes.",
+    "不具合の修正。",
+    "错误修复。",
+    "Fehlerbehebungen.",
+    "Correções de erros.",
+    "Correcciones de errores.",
+    "Correcciones de errores.",
+    "錯誤修正。"
+  ],
+  [
+    "Correções no menu de contexto, na recarga acidental e no alinhamento dos avisos e da contagem de palavras.",
+    "Fixes for the context menu, accidental reloads, and alignment of hints and word counts.",
+    "コンテキストメニュー、誤った再読み込み、ヒントと文字数表示の配置を修正しました。",
+    "修复右键菜单、意外重新加载以及提示和字数统计的对齐问题。",
+    "Korrekturen am Kontextmenü, bei versehentlichem Neuladen und bei der Ausrichtung von Hinweisen und Wortzählung.",
+    "Correções no menu de contexto, no recarregamento acidental e no alinhamento dos avisos e da contagem de palavras.",
+    "Correcciones en el menú contextual, las recargas accidentales y la alineación de avisos y del contador de palabras.",
+    "Correcciones en el menú contextual, las recargas accidentales y la alineación de avisos y del contador de palabras.",
+    "修正右鍵選單、意外重新載入以及提示和字數統計的對齊問題。"
   ]
 ]

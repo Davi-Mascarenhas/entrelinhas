@@ -122,6 +122,19 @@ export const releaseCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.10',
+    pages: [
+      {
+        title: 'Correções de bugs.',
+        description:
+          'Correções no menu de contexto, na recarga acidental e no alinhamento dos avisos e da contagem de palavras.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/fixes-2.4.10.png',
+      },
+    ],
+  },
 ] as const
 
 // Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.
