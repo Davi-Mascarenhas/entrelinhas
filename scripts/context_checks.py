@@ -16,10 +16,12 @@ def exercise(app,output,wait,passed):
         element=app.stable_element(selector)
         app.call('/actions',{'actions':[{'type':'pointer','id':'mouse','parameters':{'pointerType':'mouse'},'actions':[{'type':'pointerMove','origin':{'element-6066-11e4-a52e-4f735466cecf':element},'x':0,'y':0},{'type':'pointerDown','button':2},{'type':'pointerUp','button':2}]}]})
     assert app.js('return window.contextResults.length>=3&&window.contextResults.every(Boolean)')
+    app.editor('editor.commands.focus("end");return true');app.paint()
     app.real_key('\ue035');app.real_key('r',ctrl=True);app.real_key('r',ctrl=True,shift=True)
     time.sleep(.2)
     assert app.js('return window.reloadMarker')=='preservado'
     assert app.editor('return editor.getText()')=='Rascunho preservado'
+    assert app.editor('return editor.isActive({textAlign:"right"})')
     app.screenshot(output/'context-preserved.png')
     passed('clique direito real na escrita, lateral e cabeçalho é cancelado; F5/Ctrl+R/Ctrl+Shift+R preservam documento e janela')
     app.editor('editor.commands.clearContent();editor.commands.focus();return true');app.paint()

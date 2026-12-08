@@ -1,3 +1,5 @@
+import { Editor } from '@tiptap/core'
+import { editorExtensions } from '../editor/extensions'
 import { protectDesktopSurface } from './desktopSurface'
 it('bloqueia menu do navegador e recarga, inclusive a partir de campos editáveis', () => {
   const dispose = protectDesktopSurface(document)
@@ -38,4 +40,25 @@ it('bloqueia menu do navegador e recarga, inclusive a partir de campos editávei
   const restored = new MouseEvent('contextmenu', { cancelable: true })
   document.dispatchEvent(restored)
   expect(restored.defaultPrevented).toBe(false)
+})
+
+it('preserva o atalho do editor para alinhar à direita antes de impedir a recarga do navegador', () => {
+  const dispose = protectDesktopSurface(document)
+  const editor = new Editor({ extensions: editorExtensions(false), content: '<p>Texto</p>' })
+  document.body.append(editor.view.dom)
+  editor.commands.setTextSelection({ from: 1, to: 6 })
+  const event = new KeyboardEvent('keydown', {
+    key: 'R',
+    code: 'KeyR',
+    keyCode: 82,
+    ctrlKey: true,
+    shiftKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  editor.view.dom.dispatchEvent(event)
+  expect(editor.isActive({ textAlign: 'right' })).toBe(true)
+  expect(event.defaultPrevented).toBe(true)
+  editor.destroy()
+  dispose()
 })

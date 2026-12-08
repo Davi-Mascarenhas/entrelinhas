@@ -9,9 +9,9 @@ export function protectDesktopSurface(target: Document) {
       event.preventDefault()
   }
   target.addEventListener('contextmenu', context)
-  target.addEventListener('keydown', keyboard, true)
+  target.addEventListener('keydown', keyboard)
   return () => {
     target.removeEventListener('contextmenu', context)
-    target.removeEventListener('keydown', keyboard, true)
+    target.removeEventListener('keydown', keyboard)
   }
 }
