@@ -24,6 +24,15 @@ it('bloqueia menu do navegador e recarga, inclusive a partir de campos editávei
   })
   input.dispatchEvent(copy)
   expect(copy.defaultPrevented).toBe(false)
+  const altGr = new KeyboardEvent('keydown', {
+    key: 'r',
+    ctrlKey: true,
+    altKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  input.dispatchEvent(altGr)
+  expect(altGr.defaultPrevented).toBe(false)
   dispose()
   input.remove()
   const restored = new MouseEvent('contextmenu', { cancelable: true })

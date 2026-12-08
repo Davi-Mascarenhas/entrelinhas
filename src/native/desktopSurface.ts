@@ -2,7 +2,10 @@
 export function protectDesktopSurface(target: Document) {
   const context = (event: MouseEvent) => event.preventDefault()
   const keyboard = (event: KeyboardEvent) => {
-    if (event.key === 'F5' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r'))
+    if (
+      event.key === 'F5' ||
+      (!event.altKey && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r')
+    )
       event.preventDefault()
   }
   target.addEventListener('contextmenu', context)
