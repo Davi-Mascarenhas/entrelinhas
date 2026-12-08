@@ -521,6 +521,8 @@ p {
 }
 .local-indicator {
   display: flex;
+  justify-content: center;
+  text-align: center;
   align-items: center;
   gap: 7px;
   color: var(--faint);
@@ -539,9 +541,6 @@ p {
   border-top: 1px solid var(--border);
   border-radius: 0;
   padding-top: 17px;
-}
-.formatting-bottom:has(.formatting) .sidebar-bottom > .nav-button {
-  margin-top: 56px;
 }
 .sidebar-resizer {
   position: absolute;
@@ -907,6 +906,13 @@ p {
 .editor-footer > .formatting-dock {
   grid-column: 1 / -1;
 }
+/* A barra inferior ocupa a área reservada sem deslocar avisos e rodapé. */
+.formatting-bottom .editor-footer > .formatting-dock {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  right: 0;
+}
 .editor-footer > .statusbar {
   grid-column: 2;
   background: var(--bg);
@@ -1268,8 +1274,8 @@ p {
   margin: 0 9px;
 }
 .writing-hint {
-  position: absolute;
-  bottom: 76px;
+  position: fixed;
+  bottom: 110px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -3568,4 +3574,18 @@ body,
     top: calc(var(--toolbar-top, 144px) + 24px);
     bottom: 58px;
   }
+}
+
+/* A contagem acompanha o centro da escrita, independentemente dos textos nas pontas. */
+.word-count {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+.status-right {
+  margin-left: auto;
 }
