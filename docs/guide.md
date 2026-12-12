@@ -189,3 +189,9 @@ python3 scripts/test-desktop.py --binary src-tauri/target/release/entrelinhas
 Abrir o primeiro arquivo reutiliza a nota vazia inicial. Texto ou projeto já escolhidos nessa nota são preservados em uma guia separada. Ao voltar a uma única nota, a faixa de guias se recolhe.
 
 Os atalhos principais podem ser personalizados em **Configurações → Atalhos**, com verificação de combinações já utilizadas.
+
+## Teste com perfil limpo no Linux
+
+Execute `./scripts/run-clean-test.sh` para abrir a instalação local validada com um perfil novo. Também é possível informar o executável de outra compilação: `./scripts/run-clean-test.sh /caminho/entrelinhas`. Preferências, histórico e estado da janela ficam em uma pasta temporária descartada ao fechar; o perfil normal fica separado, inclusive se sua janela já estiver aberta.
+
+Arquivos que você abrir ou salvar continuam sendo arquivos reais. Para testar edição e salvamento, use documentos de teste.
