@@ -204,7 +204,7 @@ export const previewCatalog = [
           'Em Sobre, você encontrará uma sugestão opcional do À Margem, aplicativo independente de notas e lembretes para Linux/GNOME. Nenhuma instalação ou consulta automática.',
         action: 'about',
         label: 'Ver nas configurações',
-        image: '/news/companion-2.4.11-rc.1.svg',
+        image: '/news/companion-2.4.11-rc.1.png',
       },
     ],
   },

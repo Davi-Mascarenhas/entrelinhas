@@ -3641,11 +3641,11 @@ body,
   object-position: center bottom;
 }
 
-/* The actual new icons are shown uncropped in the RC identity pages. */
+/* Current captures of the actual identity and Linux companion settings. */
 .news-media img[src='/news/icon-2.4.11-rc.1.png'],
-.news-media img[src='/news/companion-2.4.11-rc.1.svg'] {
+.news-media img[src='/news/companion-2.4.11-rc.1.png'] {
   box-sizing: border-box;
-  padding: 16px;
+  padding: 0;
   object-fit: contain;
   object-position: center;
 }
