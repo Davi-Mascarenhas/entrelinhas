@@ -1,15 +1,15 @@
 {
-  "version": "2.4.10",
-  "notes": "Correções de bugs: menu de contexto, recarga acidental e alinhamento da interface.",
-  "pub_date": "2026-12-08T13:12:46Z",
+  "version": "2.4.11-rc.1",
+  "notes": "Novo ícone do Entrelinhas e sugestão opcional do À Margem exclusivamente no Linux.",
+  "pub_date": "2026-12-23T18:12:09Z",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.10/Entrelinhas_2.4.10_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RGxaMkdLbG0yaUNMalpsY2Z6VDVqUXJDSjUxeHRCYTRZQUVrcVZENjJtQnJodFNEK3A4VTFzYnJ1U0IyaUN6M25ZbjVBQ2tYaG9qeWNYVGUwNHVPWkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzM1NTQzCWZpbGU6RW50cmVsaW5oYXNfMi40LjEwX2FtZDY0LmRlYgl2ZXJzaW9uOjIuNC4xMApSS05WYi8vYWxBaS9KbUd0WmFXa0RGQjVFYmhJNmFvRXI3bFVNNGtESTBuNVZLWnFwVkNTVFcvdmFJQW0xMHUrellOd08zaGl4d2ZxU2k5bUpKb0hBZz09Cg=="
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.11-rc.1/Entrelinhas_2.4.11-rc.1_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RHNndm43NVVqdzJ3R3FlRjFmR0ZJVlkrRmdtYlhmYS85SkNTWE5TdW1jdm1lQ2hKcUVId2JnM1VtRkFLbThVdVZRa2NFVmE3eWVRWHBXZkdRNmpjMkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ4NTQwCWZpbGU6RW50cmVsaW5oYXNfMi40LjExLXJjLjFfYW1kNjQuZGViCXZlcnNpb246Mi40LjExLXJjLjEKQlAxN0szNFQ0QTFwUG5ZMkJNRkx1N1FCVjVVZ2tRdHN5NGMyRFd6SUJVRW5NejcvaFBSdjJjbG4rdTI0dU84ZlR0c25ia2pYY2U5S00wNk1ORUxaQ3c9PQo="
     },
     "windows-x86_64": {
-      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.10/Entrelinhas_2.4.10_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RHIvSldlQlpreEFHdmZHRWptK1FOUzZDZGMzY1RkbUlLa0JFRXJIMDVtaTVFVERTVk1oK211eHgzRFhXdXdZTHRoU1F5TFpqY2F6L0VoUFpNVVVyNUEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzM1NDA1CWZpbGU6RW50cmVsaW5oYXNfMi40LjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyLjQuMTAKVzZ0REdva2hPV05jdXpQcjc3MytLMTBHOGpXY0NDdTd3cmpuZWN0ZDdsaHRVeHlic3BBR0hHaTViSkhLL2ZzTEk0ZW5RREQ0M0ZDaElQaElPNGU2Q2c9PQo="
+      "url": "https://github.com/Davi-Mascarenhas/entrelinhas/releases/download/v2.4.11-rc.1/Entrelinhas_2.4.11-rc.1_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRalJIQzJZczR4RG9JVUZYc1NyekRLajNGZUxRZkxsTVQzeFN5dGhqV043dkE1R1Y5YmtTQlFVeFRUeGQzb1ptNDFTa0ptUGVDcEZNMU1hVDYvNFpBcU1JMFBiV083aHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ5MzQ3CWZpbGU6RW50cmVsaW5oYXNfMi40LjExLXJjLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjIuNC4xMS1yYy4xCjBMSEliaEducG1TVkxjL3d3TU9LNmhNaTVCY0tJM1pkOW5yd1BFdFlXNHYwN3RYenIzd2xGakVSUVlEVDdScHd5dkh0S1c0UGJsSGlWbktRNXl5TkNnPT0K"
     }
   }
 }
