@@ -26,7 +26,9 @@ describe('novidades acumuladas por versão', () => {
   it('migra sem histórico e reabre apenas a última versão manualmente', () => {
     expect(releaseNewsFor('2.4.5')).toHaveLength(4)
     expect(releaseNewsFor('2.4.5', '', true).map((page) => page.release)).toEqual(['2.4.5'])
-    expect(releaseCatalog.some((release) => release.version === version.split('-')[0])).toBe(true)
+    if (!version.includes('-')) {
+      expect(releaseCatalog.some((release) => release.version === version)).toBe(true)
+    }
     expect(
       (version.includes('-') ? previewCatalog : releaseCatalog).some(
         (release) => release.version === version,
@@ -96,4 +98,35 @@ it('apresenta a síntese estável desde 2.4.5 ou qualquer RC, sem textos de pré
     expect(pages.every((p) => p.image?.includes('/news/stable-2.4.6-'))).toBe(true)
   }
   expect(releaseNewsFor('2.4.6', '', true)).toHaveLength(3)
+})
+
+it('mostra a nova identidade em todas as plataformas e o À Margem exclusivamente no Linux', () => {
+  const preview = '2.4.11-rc.1'
+  const pages = releaseNewsFor(preview, '2.4.10', false, 'linux')
+  expect(pages.map((p) => p.title)).toEqual([
+    'Uma nova identidade para suas palavras.',
+    'Ideias também na área de trabalho.',
+  ])
+  for (const platform of ['windows', '', 'macos']) {
+    expect(releaseNewsFor(preview, '2.4.10', false, platform)).toHaveLength(1)
+    expect(releaseNewsFor(preview, '', true, platform).map((p) => p.title)).toEqual([
+      'Uma nova identidade para suas palavras.',
+    ])
+  }
+  expect(releaseNewsFor(preview, '', true, 'linux')).toEqual(pages)
+  expect(
+    shouldShowReleaseNews(
+      { ...defaultPreferences, onboardingCompleted: true, lastSeenRelease: '2.4.10' },
+      preview,
+      'linux',
+    ),
+  ).toBe(true)
+  expect(
+    shouldShowReleaseNews(
+      { ...defaultPreferences, onboardingCompleted: true, lastSeenRelease: preview },
+      preview,
+      'linux',
+    ),
+  ).toBe(false)
+  expect(releaseNewsFor('2.4.11', '2.4.10', false, 'linux')).toEqual([])
 })

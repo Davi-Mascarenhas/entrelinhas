@@ -3640,3 +3640,12 @@ body,
 .news-media img[src='/news/fixes-2.4.10.png'] {
   object-position: center bottom;
 }
+
+/* The actual new icons are shown uncropped in the RC identity pages. */
+.news-media img[src='/news/icon-2.4.11-rc.1.png'],
+.news-media img[src='/news/companion-2.4.11-rc.1.svg'] {
+  box-sizing: border-box;
+  padding: 16px;
+  object-fit: contain;
+  object-position: center;
+}

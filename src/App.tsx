@@ -311,8 +311,8 @@ export default function App() {
         setPlatform(bootstrap.platform)
         setLanguage(loaded.language)
         setPreferences({ ...loaded, sidebarVisible: false })
-        if (shouldShowReleaseNews(loaded, version))
-          setNewsPages(releaseNewsFor(version, loaded.lastSeenRelease))
+        if (shouldShowReleaseNews(loaded, version, bootstrap.platform))
+          setNewsPages(releaseNewsFor(version, loaded.lastSeenRelease, false, bootstrap.platform))
         setProjects(library.projects)
         setDocuments(library.documents)
         setNotes((current) =>
@@ -1208,7 +1208,7 @@ export default function App() {
             closeSettings()
             if (newsSuspended) return
             setImmersive(false)
-            setNewsPages(releaseNewsFor(version, '', true))
+            setNewsPages(releaseNewsFor(version, '', true, platform))
           }}
           preferences={preferences}
           onChange={(change) => {

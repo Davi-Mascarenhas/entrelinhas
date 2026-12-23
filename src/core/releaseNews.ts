@@ -186,6 +186,28 @@ export const previewCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.11-rc.1',
+    pages: [
+      {
+        title: 'Uma nova identidade para suas palavras.',
+        description:
+          'O Entrelinhas ganhou um novo ícone: folhas de papel, tons de verde suave e um lápis dourado. Seu espaço de escrita continua o mesmo.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/icon-2.4.11-rc.1.png',
+      },
+      {
+        platform: 'linux',
+        title: 'Ideias também na área de trabalho.',
+        description:
+          'Em Sobre, você encontrará uma sugestão opcional do À Margem, aplicativo independente de notas e lembretes para Linux/GNOME. Nenhuma instalação ou consulta automática.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/companion-2.4.11-rc.1.svg',
+      },
+    ],
+  },
 ] as const
 
 export function compareReleaseVersions(left: string, right: string) {
@@ -220,7 +242,12 @@ export function compareReleaseVersions(left: string, right: string) {
   return 0
 }
 
-export function releaseNewsFor(version: string, since = '', latestOnly = false): NewsPage[] {
+export function releaseNewsFor(
+  version: string,
+  since = '',
+  latestOnly = false,
+  platform = '',
+): NewsPage[] {
   const base = version.split('-')[0].split('+')[0]
   const preview = version.split('+')[0].includes('-')
   const catalog = preview ? previewCatalog : releaseCatalog
@@ -235,14 +262,18 @@ export function releaseNewsFor(version: string, since = '', latestOnly = false):
       )
     })
     .sort((a, b) => compareReleaseVersions(a.version, b.version))
-    .flatMap((release) => release.pages.map((page) => ({ ...page, release: release.version })))
+    .flatMap((release) =>
+      release.pages
+        .filter((page) => !('platform' in page) || page.platform === platform)
+        .map((page) => ({ ...page, release: release.version })),
+    )
 }
 
-export function shouldShowReleaseNews(preferences: Preferences, version: string) {
+export function shouldShowReleaseNews(preferences: Preferences, version: string, platform = '') {
   return (
     preferences.onboardingCompleted &&
     compareReleaseVersions(version, preferences.lastSeenRelease) > 0 &&
-    releaseNewsFor(version, preferences.lastSeenRelease).length > 0
+    releaseNewsFor(version, preferences.lastSeenRelease, false, platform).length > 0
   )
 }
 
