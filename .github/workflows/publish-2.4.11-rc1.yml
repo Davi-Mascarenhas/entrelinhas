@@ -1,0 +1,232 @@
+name: Publish 2.4.11-rc.1 (authorized)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-2.4.11-rc1.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: entrelinhas-release-2.4.11-rc.1
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release rc1]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      VERSION: 2.4.11-rc.1
+      WINDOWS_EVIDENCE_RUN: '51391759208'
+      CARGO_BUILD_JOBS: 2
+      GDK_BACKEND: x11
+      WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Confirm the authorized preview and unchanged main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(node -p 'require("./package.json").version')" = "$VERSION"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release já existente: interrompendo sem sobrescrever."
+            exit 1
+          fi
+          test "$(gh run view "$WINDOWS_EVIDENCE_RUN" --json headSha -q .headSha)" = "950683855f060b5065f54d6fc974c82ebc65324c"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Linux desktop test requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev webkit2gtk-driver build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev xdg-desktop-portal xdg-desktop-portal-gtk zenity desktop-file-utils xvfb xauth dbus-x11 openbox fonts-noto-core fonts-ubuntu
+          rustup update stable --no-self-update
+          rustup default stable
+          npm ci
+          python -m pip install -r scripts/requirements-release.txt
+          command -v WebKitWebDriver
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: linux-rc1-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: linux-rc1-
+      - name: Compile and capture the Linux interface in an isolated profile
+        run: |
+          set -euo pipefail
+          npm run check
+          npm run test:rust
+          npm run package
+          python scripts/prepare-deb-preview.py
+          mkdir -p artifacts/rc1-capture/extracted
+          dpkg-deb -x "src-tauri/target/release/bundle/deb/Entrelinhas_${VERSION}_amd64.deb" artifacts/rc1-capture/extracted
+          xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & python scripts/test-desktop-direct.py --batch news --binary artifacts/rc1-capture/extracted/usr/bin/entrelinhas --screenshots artifacts/rc1-capture/screenshots'
+          test -s artifacts/rc1-capture/screenshots/identity-about.png
+      - name: Use actual Linux and Windows captures in the preview catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run watch "$WINDOWS_EVIDENCE_RUN" --exit-status --interval 15
+          gh run download "$WINDOWS_EVIDENCE_RUN" -n windows-test-evidence -D artifacts/rc1-capture/windows
+          windows_capture="$(find artifacts/rc1-capture/windows -name identity-about.png -print -quit)"
+          test -s "$windows_capture"
+          cp "$windows_capture" public/news/icon-2.4.11-rc.1.png
+          cp artifacts/rc1-capture/screenshots/identity-about.png public/news/companion-2.4.11-rc.1.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/core/releaseNews.ts')
+          p.write_text(p.read_text().replace('/news/companion-2.4.11-rc.1.svg','/news/companion-2.4.11-rc.1.png'))
+          p=Path('src/styles.css')
+          s=p.read_text().replace('/news/companion-2.4.11-rc.1.svg','/news/companion-2.4.11-rc.1.png')
+          s=s.replace('/* The actual new icons are shown uncropped in the RC identity pages. */','/* Current captures of the actual identity and Linux companion settings. */').replace('padding: 16px;\n  object-fit: contain;\n  object-position: center;','padding: 0;\n  object-fit: contain;\n  object-position: center;')
+          p.write_text(s)
+          PY
+          git rm public/news/companion-2.4.11-rc.1.svg
+          npm run check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add src/core/releaseNews.ts src/styles.css public/news/icon-2.4.11-rc.1.png public/news/companion-2.4.11-rc.1.png
+          git commit -m 'u215 - incluir capturas reais nas novidades [skip ci]'
+          git push origin HEAD:main
+          final_sha="$(git rev-parse HEAD)"
+          echo "FINAL_SHA=$final_sha" >> "$GITHUB_ENV"
+          gh workflow run windows.yml --ref main -f validation_scope=news
+      - name: Build and validate the final Debian package
+        run: |
+          set -euo pipefail
+          npm run package
+          python scripts/prepare-deb-preview.py
+          mkdir -p artifacts/rc1-final/extracted artifacts/rc1-release
+          deb="src-tauri/target/release/bundle/deb/Entrelinhas_${VERSION}_amd64.deb"
+          dpkg-deb -x "$deb" artifacts/rc1-final/extracted
+          test "$(dpkg-deb -f "$deb" Version)" = "2.4.11~rc.1"
+          dpkg --compare-versions "$(dpkg-deb -f "$deb" Version)" lt 2.4.11
+          xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & python scripts/test-desktop-direct.py --batch news --binary artifacts/rc1-final/extracted/usr/bin/entrelinhas --screenshots artifacts/rc1-final/screenshots'
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('artifacts/rc1-final/desktop-results.json').read_text())
+          assert r['version']=='2.4.11-rc.1' and r['passed']>=4 and not r['developmentServer'], r
+          PY
+          cp "$deb" artifacts/rc1-release/
+          cp artifacts/rc1-final/desktop-results.json artifacts/rc1-release/linux-validation.json
+          (cd artifacts/rc1-final/screenshots && zip -q ../../rc1-release/linux-evidence.zip *.png)
+      - name: Sign the validated Linux package
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$TAURI_SIGNING_PRIVATE_KEY"
+          npm run tauri -- signer sign "artifacts/rc1-release/Entrelinhas_${VERSION}_amd64.deb" --app-version "$VERSION"
+      - name: Wait for the exact final Windows build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=""
+          for i in $(seq 1 40); do
+            run_id="$(gh run list --workflow windows.yml --branch main --event workflow_dispatch --commit "$FINAL_SHA" --limit 10 --json databaseId -q '.[0].databaseId // empty')"
+            if [ -n "$run_id" ]; then break; fi
+            sleep 15
+          done
+          test -n "$run_id"
+          echo "WINDOWS_FINAL_RUN=$run_id" >> "$GITHUB_ENV"
+          gh run watch "$run_id" --exit-status --interval 15
+          gh run download "$run_id" -n entrelinhas-windows-x64 -D artifacts/rc1-final/windows-package
+          gh run download "$run_id" -n windows-test-evidence -D artifacts/rc1-final/windows-evidence
+          pkg="artifacts/rc1-final/windows-package"
+          grep -F "$FINAL_SHA" "$pkg/build.txt"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('artifacts/rc1-final/windows-package/validation.json').read_text(encoding='utf-8-sig'))
+          assert r['version']=='2.4.11-rc.1' and r['passed']>=4 and r['batch']=='news', r
+          import hashlib
+          f=Path('artifacts/rc1-final/windows-package/Entrelinhas_2.4.11-rc.1_x64-setup.exe')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()==r['installerSha256'], r
+          PY
+          cp "$pkg/Entrelinhas_${VERSION}_x64-setup.exe" "$pkg/Entrelinhas_${VERSION}_x64-setup.exe.sig" artifacts/rc1-release/
+          cp "$pkg/validation.json" artifacts/rc1-release/windows-validation.json
+          find artifacts/rc1-final/windows-evidence -name identity-about.png -print -quit | grep -q .
+          (cd artifacts/rc1-final/windows-evidence && find . -name 'identity-*.png' -print0 | xargs -0 zip -q ../../rc1-release/windows-evidence.zip)
+      - name: Check signatures and publish only the authorized RC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FINAL_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$FINAL_SHA"
+          python - <<'PY'
+          import importlib.util,json
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location('manifest','scripts/prepare-update-manifest.py')
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          root=Path('artifacts/rc1-release')
+          version='2.4.11-rc.1';public=Path('updates/public.key').read_text().strip()
+          config=json.loads(Path('src-tauri/tauri.conf.json').read_text())
+          assert config['plugins']['updater']['pubkey']==public
+          for name in (f'Entrelinhas_{version}_amd64.deb',f'Entrelinhas_{version}_x64-setup.exe'):
+              package=root/name
+              m.verify(package,(root/(name+'.sig')).read_text(),public,version)
+          PY
+          (cd artifacts/rc1-release && sha256sum ./*.deb ./*.exe ./*.sig > SHA256SUMS)
+          cat > artifacts/rc1-release-notes.md <<'NOTES'
+          ## Entrelinhas 2.4.11-rc.1
+
+          - Nova identidade visual: duas folhas e um lápis dourado.
+          - Recomendação discreta do À Margem em Sobre, exclusivamente no Linux.
+          - Apresentação própria de novidades com capturas reais e nove idiomas.
+
+          Esta é uma versão de avaliação. A versão estável continua disponível.
+          NOTES
+          gh release create "v$VERSION" artifacts/rc1-release/* --repo "$GITHUB_REPOSITORY" --target "$FINAL_SHA" --title "Entrelinhas $VERSION" --prerelease --draft --notes-file artifacts/rc1-release-notes.md
+          # Conferir os bytes enviados enquanto a release ainda é rascunho.
+          draft_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v2.4.11-rc.1" and .draft == true) | .id')"
+          test -n "$draft_id"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$draft_id" > artifacts/rc1-draft.json
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path('artifacts/rc1-draft.json').read_text())
+          assert r['draft'] and r['prerelease']
+          assets={a['name']:a for a in r['assets']}
+          for f in Path('artifacts/rc1-release').iterdir():
+              assert assets[f.name]['digest']=='sha256:'+hashlib.sha256(f.read_bytes()).hexdigest(), f
+          PY
+          gh release edit "v$VERSION" --draft=false --prerelease
+      - name: Enable the manual in-app preview update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$FINAL_SHA"
+          python scripts/prepare-update-manifest.py --version "$VERSION" --assets artifacts/rc1-release --channel preview --notes "Novo ícone do Entrelinhas e sugestão opcional do À Margem exclusivamente no Linux."
+          git diff --exit-code -- updates/stable.json
+          git add updates/preview.json
+          git commit -m 'u216 - publicar a 2.4.11-rc.1 no canal de prévias [skip ci]'
+          git push origin HEAD:main
+      - name: Preserve release validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc1-validation-evidence
+          path: |
+            artifacts/rc1-capture/screenshots
+            artifacts/rc1-capture/desktop-results.json
+            artifacts/rc1-final/screenshots
+            artifacts/rc1-final/desktop-results.json
+            artifacts/rc1-release
+          if-no-files-found: warn
