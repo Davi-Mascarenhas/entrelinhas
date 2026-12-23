@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { ThemeChoices } from './ThemeChoices'
 import { AppIcon } from './AppIcon'
+import { CompanionApp } from './CompanionApp'
 import { DefaultAppControl } from './DefaultAppControl'
 import { UpdateControl } from './UpdateControl'
 import type { UpdatesController } from '../native/useUpdates'
@@ -67,6 +68,7 @@ const sections = [
 ]
 export function Settings({
   preferences: p,
+  platform,
   onChange,
   onClose,
   updates,
@@ -75,6 +77,7 @@ export function Settings({
   returnToNews = false,
 }: {
   preferences: Preferences
+  platform: string
   onChange: (change: Partial<Preferences>) => void
   onClose: () => void
   updates: UpdatesController
@@ -578,6 +581,7 @@ export function Settings({
               </p>
               <p className="small muted">{tr('Por Davi Mascarenhas · Licença MIT')}</p>
               <UpdateControl updates={updates} onWhatsNew={onWhatsNew} />
+              <CompanionApp platform={platform} />
             </div>
           )}
         </div>

@@ -74,7 +74,8 @@ import { tr, setLanguage, useLanguage, isLanguage, formatShortcut, formatCount }
 export default function App() {
   useWindowShape()
   const language = useLanguage()
-  const [platform, setPlatform] = useState('linux')
+  // The platform must be confirmed by the native bootstrap (never assume Linux).
+  const [platform, setPlatform] = useState('')
   const [preferences, setPreferences] = useState<Preferences>(() =>
     structuredClone(defaultPreferences),
   )
@@ -1199,6 +1200,7 @@ export default function App() {
       )}
       {settings && (
         <Settings
+          platform={platform}
           updates={updates}
           initialSection={settingsStart}
           returnToNews={newsSuspended}
