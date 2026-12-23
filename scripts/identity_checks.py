@@ -35,6 +35,7 @@ def exercise(app, output, wait, passed):
         app.js('window.identityLinks=[];window.identityInvoke=window.__TAURI_INTERNALS__.invoke;window.__TAURI_INTERNALS__.invoke=(cmd,args,...rest)=>cmd==="open_link"?(window.identityLinks.push(args.href),Promise.resolve()):window.identityInvoke(cmd,args,...rest)')
         assert app.js('return window.identityLinks.length') == 0
         app.click('.companion-app button')
+        wait(lambda: app.js('return window.identityLinks.length') == 1, 'abrir link após o clique')
         assert app.js('return window.identityLinks') == ['https://github.com/Davi-Mascarenhas/a-margem']
         app.js('window.__TAURI_INTERNALS__.invoke=window.identityInvoke')
     app.click('.modal-header button')

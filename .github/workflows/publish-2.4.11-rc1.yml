@@ -98,7 +98,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           git add src/core/releaseNews.ts src/styles.css public/news/icon-2.4.11-rc.1.png public/news/companion-2.4.11-rc.1.png
-          git commit -m 'u215 - incluir capturas reais nas novidades [skip ci]'
+          git commit -m 'u216 - incluir capturas reais nas novidades [skip ci]'
           git push origin HEAD:main
           final_sha="$(git rev-parse HEAD)"
           echo "FINAL_SHA=$final_sha" >> "$GITHUB_ENV"
@@ -216,7 +216,7 @@ jobs:
           python scripts/prepare-update-manifest.py --version "$VERSION" --assets artifacts/rc1-release --channel preview --notes "Novo ícone do Entrelinhas e sugestão opcional do À Margem exclusivamente no Linux."
           git diff --exit-code -- updates/stable.json
           git add updates/preview.json
-          git commit -m 'u216 - publicar a 2.4.11-rc.1 no canal de prévias [skip ci]'
+          git commit -m 'u217 - publicar a 2.4.11-rc.1 no canal de prévias [skip ci]'
           git push origin HEAD:main
       - name: Preserve release validation evidence
         if: always()
