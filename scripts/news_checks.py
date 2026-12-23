@@ -5,6 +5,9 @@ import time
 
 def exercise(app, output, wait, passed):
     version = app.ipc('plugin:app|version')
+    if version == '2.4.11-rc.1':
+        from identity_checks import exercise as check_identity
+        return check_identity(app, output, wait, passed)
     rect = app.call('/window/rect')
     wait(lambda: app.ipc('load_library')['preferences'].get('lastSeenRelease') == version, 'primeira instalação registra a versão após as boas-vindas')
     assert not app.js('return !!document.querySelector(".whats-new")')

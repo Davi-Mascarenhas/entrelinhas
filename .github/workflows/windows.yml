@@ -27,6 +27,7 @@ on:
       - 'scripts/image_list_zen_checks.py'
       - 'scripts/window_table_checks.py'
       - 'scripts/news_checks.py'
+      - 'scripts/identity_checks.py'
       - 'scripts/theme_checks.py'
       - 'scripts/rc3_checks.py'
       - 'scripts/stable_checks.py'
@@ -50,7 +51,7 @@ jobs:
     env:
       CARGO_BUILD_JOBS: 2
       PYTHONIOENCODING: utf-8
-      ENTRELINHAS_TEST_BATCH: ${{ inputs.validation_scope || 'all' }}
+      ENTRELINHAS_TEST_BATCH: ${{ inputs.validation_scope || (contains(github.event.head_commit.message, '[news ci]') && 'news' || 'all') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -80,7 +81,7 @@ jobs:
           if ($env:ENTRELINHAS_TEST_BATCH -in @('news','themes','rc3','stable')) {
             npx tsc -b
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx src/components/NewsReturn.test.tsx src/editor/writingPlaceholder.test.ts src/native/desktopSurface.test.ts src/editor/documentReference.test.ts src/editor/links.test.ts src/editor/slash.test.ts src/core/layout.test.ts
+            npx vitest run src/core/releaseNews.test.ts src/components/WhatsNew.test.tsx src/i18n/i18n.test.ts src/core/themes.test.ts src/core/core.test.ts src/components/WelcomeTheme.test.tsx src/components/NewsReturn.test.tsx src/components/CompanionApp.test.tsx src/components/Settings.test.tsx src/editor/writingPlaceholder.test.ts src/native/desktopSurface.test.ts src/editor/documentReference.test.ts src/editor/links.test.ts src/editor/slash.test.ts src/core/layout.test.ts
           } else {
             npm run check
           }
