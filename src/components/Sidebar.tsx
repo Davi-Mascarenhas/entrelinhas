@@ -223,11 +223,14 @@ export function Sidebar(p: Props) {
         <span>{tr('SEU ESPAÇO')}</span>
         <IconButton
           label={tr('Ocultar navegação')}
-          onClick={() =>
-            p.changePreferences({
-              sidebarVisible: false,
-            })
-          }
+          onClick={(event) => {
+            const focused = document.activeElement === event.currentTarget
+            p.changePreferences({ sidebarVisible: false })
+            if (focused)
+              requestAnimationFrame(() =>
+                document.querySelector<HTMLButtonElement>('.show-navigation')?.focus(),
+              )
+          }}
         >
           <PanelLeftClose size={16} />
         </IconButton>

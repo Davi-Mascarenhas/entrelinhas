@@ -365,6 +365,7 @@ p {
 .app {
   display: grid;
   height: 100%;
+  overflow-x: clip;
   grid-template: 48px minmax(0, 1fr) auto / var(--sidebar-width) minmax(0, 1fr);
   background: var(--bg);
 }
@@ -420,9 +421,11 @@ p {
   color: #fff;
 }
 .sidebar {
+  z-index: 21;
   grid-column: 1;
   grid-row: 2 / 4;
   position: relative;
+  width: var(--sidebar-open-width);
   min-width: 0;
   overflow: hidden;
   background: var(--sidebar);
@@ -560,6 +563,7 @@ p {
 .sidebar-right .sidebar {
   grid-column: 2;
   grid-row: 2 / 4;
+  justify-self: end;
   border-right: 0;
   border-left: 1px solid var(--border);
 }
@@ -572,9 +576,26 @@ p {
   grid-row: 2;
 }
 .sidebar-hidden .sidebar {
-  padding-left: 0;
-  padding-right: 0;
+  padding-inline: 13px;
   visibility: hidden;
+}
+.app:not(.immersive) .sidebar {
+  transition:
+    transform 0.24s cubic-bezier(0.3, 0.4, 0.1, 0.95),
+    visibility 0s;
+}
+.app.sidebar-hidden:not(.immersive) .sidebar {
+  pointer-events: none;
+  transform: translateX(-100%);
+  transition-delay: 0s, 0.24s;
+}
+.app.sidebar-right.sidebar-hidden:not(.immersive) .sidebar {
+  transform: translateX(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app:not(.immersive) .sidebar {
+    transition: none;
+  }
 }
 .workspace {
   grid-column: 2;
@@ -3056,6 +3077,8 @@ body,
   min-height: 0;
 }
 .immersive .sidebar {
+  width: auto;
+  justify-self: stretch;
   padding-inline: 0;
   border-inline: 0;
 }

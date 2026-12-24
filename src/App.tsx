@@ -697,8 +697,16 @@ export default function App() {
     immersive,
     !immersive || formattingVisible,
   )
+  const openSidebarWidth = getWritingLayout(
+    windowWidth,
+    { ...preferences, sidebarVisible: true },
+    tabsVisible,
+    immersive,
+    !immersive || formattingVisible,
+  ).sidebarWidth
   const style = {
     '--sidebar-width': `${layout.sidebarWidth}px`,
+    '--sidebar-open-width': `${openSidebarWidth}px`,
     '--writing-width': `${layout.writingWidth}px`,
     '--writing-offset': `${layout.writingOffset}px`,
     '--editor-width': `${preferences.editorWidth}px`,
@@ -854,12 +862,16 @@ export default function App() {
                 <IconButton
                   className="show-navigation"
                   label={tr('Mostrar navegação')}
-                  onClick={() =>
-                    setPreferences((current) => ({
-                      ...current,
-                      sidebarVisible: true,
-                    }))
-                  }
+                  onClick={(event) => {
+                    const focused = document.activeElement === event.currentTarget
+                    setPreferences((current) => ({ ...current, sidebarVisible: true }))
+                    if (focused)
+                      requestAnimationFrame(() =>
+                        document
+                          .querySelector<HTMLButtonElement>('.sidebar-heading .icon-button')
+                          ?.focus(),
+                      )
+                  }}
                 >
                   <PanelLeftOpen size={17} />
                 </IconButton>
@@ -1021,12 +1033,16 @@ export default function App() {
                 <IconButton
                   className="show-navigation"
                   label={tr('Mostrar navegação')}
-                  onClick={() =>
-                    setPreferences((current) => ({
-                      ...current,
-                      sidebarVisible: true,
-                    }))
-                  }
+                  onClick={(event) => {
+                    const focused = document.activeElement === event.currentTarget
+                    setPreferences((current) => ({ ...current, sidebarVisible: true }))
+                    if (focused)
+                      requestAnimationFrame(() =>
+                        document
+                          .querySelector<HTMLButtonElement>('.sidebar-heading .icon-button')
+                          ?.focus(),
+                      )
+                  }}
                 >
                   <PanelRightOpen size={17} />
                 </IconButton>
