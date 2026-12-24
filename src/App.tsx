@@ -28,17 +28,9 @@ import {
   Focus,
   Check,
 } from 'lucide-react'
-import {
-  createNote,
-  countText,
-  moveItem,
-  updateNote,
-  noteTitle,
-  hasFormatting,
-  textFromDocument,
-} from './core/notes'
-import { forNote, noteLength, NOTE_LIMIT } from './core/companion'
-import { serializeHtml } from './editor/serialization'
+import { createNote, countText, moveItem, updateNote, noteTitle } from './core/notes'
+import { noteLength, NOTE_LIMIT } from './core/companion'
+import { prepareCompanionNote } from './native/companionNote'
 import { getWritingLayout } from './core/layout'
 import { defaultPreferences, readPreferences } from './core/preferences'
 import { shortcutAction } from './core/shortcuts'
@@ -745,18 +737,10 @@ export default function App() {
       !companion.status.syncEnabled
     )
       return
-    const json = activeEditor.getJSON()
-    const formatted = hasFormatting(json)
-    const images = formatted && /<img\b/i.test(activeEditor.getHTML())
-    let content: string
-    if (formatted) {
-      const container = document.createElement('div')
-      container.innerHTML = activeEditor.getHTML()
-      for (const image of container.querySelectorAll('img'))
-        image.replaceWith(document.createTextNode(image.getAttribute('alt') ?? ''))
-      content = serializeHtml(container.innerHTML).content
-    } else content = textFromDocument(json)
-    const text = forNote(content)
+    const { text, format, images } = prepareCompanionNote(
+      activeEditor.getJSON(),
+      activeEditor.getHTML(),
+    )
     const count = noteLength(text)
     if (!text.trim()) {
       setSendError(tr('A nota está vazia.'))
@@ -779,7 +763,7 @@ export default function App() {
         activeNote.titleIsDefault && !activeNote.path
           ? ''
           : activeNote.title.replace(/\.(md|markdown|txt)$/i, '')
-      await backend.sendToAmargem(text, title, formatted ? 'md' : 'txt')
+      await backend.sendToAmargem(text, title, format)
       notify(
         tr(
           images
