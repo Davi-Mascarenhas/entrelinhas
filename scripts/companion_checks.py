@@ -47,7 +47,7 @@ def exercise(app, output, wait, passed):
     wait(lambda: app.js('return document.documentElement.dataset.theme') == 'sepia', 'aparência recebida')
     app.key(',', ctrl=True)
     app.click('[data-section=appearance]')
-    app.click('[aria-label="Usar tema Escuro"]')
+    app.click('[aria-label="Escuro"]')
     wait(lambda: json.loads(shared.read_text())['theme'] == 'dark', 'publicar tema local')
     assert json.loads(shared.read_text())['unknownFromPeer'] == {'keep': True}
     app.click('.modal-header button')
