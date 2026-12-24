@@ -160,12 +160,14 @@ def windows_exercise(app, output, wait, passed):
     app.click('.modal-header button')
     passed('Windows não mostra integração nem botão do À Margem')
     app.click('[aria-label="Mostrar navegação"]')
-    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).transitionDuration.includes("0.24s")')
+    reduced, durations = app.js('return [matchMedia("(prefers-reduced-motion: reduce)").matches, getComputedStyle(document.querySelector(".sidebar")).transitionDuration]')
+    seconds = [float(value.strip().removesuffix('s')) for value in durations.split(',')]
+    assert max(seconds) == (0 if reduced else 0.24), (reduced, durations)
+    wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir navegação')
     app.screenshot(output/'sidebar-open.png')
     app.click('[aria-label="Ocultar navegação"]')
-    time.sleep(.3)
-    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden'
-    passed('barra lateral anima dos dois lados e termina fora do teclado')
+    wait(lambda: app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden', 'fechar navegação')
+    passed('barra lateral respeita a preferência de movimento do Windows e termina fora do teclado')
     preferences=app.ipc('load_library')['preferences']
     preferences['lastSeenRelease']='2.4.11'
     app.ipc('save_preferences',preferences=preferences)
