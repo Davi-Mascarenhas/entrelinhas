@@ -1,3 +1,4 @@
+mod companion;
 mod database;
 mod files;
 mod language;
@@ -217,6 +218,8 @@ pub fn run() {
                     .add_provider(&css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
             }
 
+            #[cfg(target_os = "linux")]
+            companion::start_monitor(&app.handle());
             let data = app.path().app_data_dir()?;
             app.manage(AppState {
                 database: data.join("library.sqlite3"),
@@ -226,6 +229,10 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             load_library,
+            companion::companion_status,
+            companion::companion_import,
+            companion::companion_update,
+            companion::send_to_amargem,
             language::language_bootstrap,
             links::open_link,
             take_open_requests,
