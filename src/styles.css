@@ -3711,10 +3711,103 @@ body,
   box-shadow: var(--shadow);
   font-size: 12px;
 }
+.news-media img[src='/news/stable-2.4.12-companion.png'],
+.news-media img[src='/news/stable-2.4.12-sidebar.png'],
 .news-media img[src='/news/companion-sync-2.4.12-rc.1.png'],
 .news-media img[src='/news/sidebar-slide-2.4.12-rc.1.png'] {
   box-sizing: border-box;
   padding: 0;
   object-fit: contain;
   object-position: center;
+}
+
+.companion-dialog {
+  width: 420px;
+}
+.companion-offer {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.companion-dialog .companion-offer {
+  padding: 22px 28px 16px;
+  overflow-y: auto;
+}
+.companion-offer .offer-icon {
+  display: block;
+  margin: 0 auto 12px;
+}
+.companion-offer h3 {
+  margin: 0 0 8px;
+  font:
+    23px/1.25 Georgia,
+    serif;
+}
+.companion-offer p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0 auto;
+  max-width: 41ch;
+}
+.offer-actions {
+  display: grid;
+  gap: 7px;
+  margin: 18px auto 0;
+  max-width: 360px;
+}
+.offer-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+.offer-actions svg {
+  flex-shrink: 0;
+}
+.offer-actions button:not(.primary):not(:last-child),
+.companion-import button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.offer-actions button:not(.primary):hover,
+.companion-import button:hover {
+  background: var(--hover);
+}
+.offer-actions button:last-child {
+  color: var(--muted);
+}
+.companion-offer p[role],
+.companion-settings p[role] {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.companion-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.companion-heading h3 {
+  margin: 0;
+}
+.companion-heading small {
+  color: var(--muted);
+}
+.companion-settings > .muted {
+  line-height: 1.6;
+  margin: 16px 0;
+}
+.companion-controls {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 15px;
+}
+.companion-controls .setting-row:last-child {
+  border-bottom: 0;
+}
+.companion-import {
+  flex-wrap: wrap;
+  gap: 10px;
 }

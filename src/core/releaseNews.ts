@@ -2,7 +2,7 @@ import { createNote } from './notes'
 import type { Preferences } from './types'
 import { tr } from '../i18n'
 
-export type NewsAction = 'about' | 'window' | 'table' | 'zen' | 'themes' | 'toolbar'
+export type NewsAction = 'about' | 'window' | 'table' | 'zen' | 'themes' | 'toolbar' | 'companion'
 export interface NewsPage {
   release: string
   title: string
@@ -154,6 +154,28 @@ export const releaseCatalog = [
         action: 'about',
         label: 'Ver nas configurações',
         image: '/news/stable-2.4.11-companion.png',
+      },
+    ],
+  },
+  {
+    version: '2.4.12',
+    pages: [
+      {
+        platform: 'linux',
+        title: 'Da guia para uma nota.',
+        description:
+          'Envie até 1.200 caracteres ao À Margem e continue escrevendo na mesma guia. Nas configurações, importe a aparência uma vez ou mantenha os dois aplicativos sincronizados.',
+        action: 'companion',
+        label: 'Ver nas configurações',
+        image: '/news/stable-2.4.12-companion.png',
+      },
+      {
+        title: 'Abra espaço para escrever.',
+        description:
+          'A navegação desliza pela borda que você escolheu. O texto ocupa seu lugar de imediato e a barra respeita a preferência de movimento do sistema.',
+        action: 'themes',
+        label: 'Explorar a aparência',
+        image: '/news/stable-2.4.12-sidebar.png',
       },
     ],
   },

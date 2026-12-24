@@ -10,8 +10,10 @@ const repository = 'https://github.com/Davi-Mascarenhas/a-margem'
 export function CompanionApp({
   platform,
   installed = false,
+  onConfigure,
 }: {
   platform: string
+  onConfigure?: () => void
   installed?: boolean
 }) {
   const [busy, setBusy] = useState(false)
@@ -44,6 +46,11 @@ export function CompanionApp({
                 'Conheça o À Margem, um aplicativo independente de notas e lembretes para Linux/GNOME.',
               )}
         </p>
+        {installed && onConfigure && (
+          <button type="button" onClick={onConfigure}>
+            {tr('Configurar integração')}
+          </button>
+        )}
         {!installed && (
           <button type="button" disabled={busy} onClick={() => void openRepository()}>
             {tr('Conhecer o À Margem')}

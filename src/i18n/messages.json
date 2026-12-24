@@ -5920,5 +5920,82 @@
     "La barra lateral ahora se desliza al abrirse y cerrarse en ambos lados, con el texto ya en su posición final.",
     "La barra lateral ahora se desliza al abrirse y cerrarse en ambos lados, con el texto ya en su posición final.",
     "側邊欄現在可從兩側滑動開合，文字始終保持在最終位置。"
+  ],
+  [
+    "Configurar integração",
+    "Configure integration",
+    "連携を設定",
+    "配置集成",
+    "Integration einrichten",
+    "Configurar integração",
+    "Configurar integración",
+    "Configurar integración",
+    "設定整合"
+  ],
+  [
+    "Aparência do À Margem",
+    "À Margem appearance",
+    "À Margem の外観",
+    "À Margem 外观",
+    "Erscheinungsbild von À Margem",
+    "Aspeto do À Margem",
+    "Apariencia de À Margem",
+    "Apariencia de À Margem",
+    "À Margem 外觀"
+  ],
+  [
+    "Aparência importada.",
+    "Appearance imported.",
+    "外観を読み込みました。",
+    "已导入外观。",
+    "Erscheinungsbild importiert.",
+    "Aspeto importado.",
+    "Apariencia importada.",
+    "Apariencia importada.",
+    "已匯入外觀。"
+  ],
+  [
+    "Da guia para uma nota.",
+    "From a tab to a sticky note.",
+    "タブから付箋へ。",
+    "从标签页到便笺。",
+    "Vom Tab zum Haftzettel.",
+    "Do separador para uma nota.",
+    "De la pestaña a una nota.",
+    "De la pestaña a una nota.",
+    "從分頁到便利貼。"
+  ],
+  [
+    "Envie até 1.200 caracteres ao À Margem e continue escrevendo na mesma guia. Nas configurações, importe a aparência uma vez ou mantenha os dois aplicativos sincronizados.",
+    "Send up to 1,200 characters to À Margem and keep writing in the same tab. In Settings, import the appearance once or keep both apps in sync.",
+    "最大1,200文字を À Margem に送って、同じタブで執筆を続けられます。設定では外観を一度だけ読み込むことも、両方のアプリで同期することもできます。",
+    "将最多 1,200 个字符发送到 À Margem，然后在当前标签页继续写作。在设置中可一次性导入外观，也可让两个应用保持同步。",
+    "Sende bis zu 1.200 Zeichen an À Margem und schreibe im selben Tab weiter. In den Einstellungen kannst du das Erscheinungsbild einmal importieren oder beide Apps synchron halten.",
+    "Envie até 1.200 caracteres para o À Margem e continue a escrever no mesmo separador. Nas definições, importe o aspeto uma vez ou mantenha as duas aplicações sincronizadas.",
+    "Envía hasta 1.200 caracteres a À Margem y sigue escribiendo en la misma pestaña. En los ajustes puedes importar la apariencia una vez o mantener ambas aplicaciones sincronizadas.",
+    "Envía hasta 1.200 caracteres a À Margem y sigue escribiendo en la misma pestaña. En los ajustes puedes importar la apariencia una vez o mantener ambas aplicaciones sincronizadas.",
+    "傳送最多 1,200 個字元至 À Margem，並在同一分頁繼續寫作。你可以在設定中匯入一次外觀，或讓兩個應用程式保持同步。"
+  ],
+  [
+    "Abra espaço para escrever.",
+    "Make room to write.",
+    "書くためのスペースを。",
+    "为写作留出空间。",
+    "Mehr Platz zum Schreiben.",
+    "Abra espaço para escrever.",
+    "Haz espacio para escribir.",
+    "Haz espacio para escribir.",
+    "為寫作留出空間。"
+  ],
+  [
+    "A navegação desliza pela borda que você escolheu. O texto ocupa seu lugar de imediato e a barra respeita a preferência de movimento do sistema.",
+    "Navigation slides in from your chosen edge. The text takes its place immediately, and the sidebar follows your system motion preference.",
+    "ナビゲーションは選んだ側からスライドします。本文はすぐに配置され、サイドバーはシステムの動作設定に従います。",
+    "导航栏从所选一侧滑出。文字立即就位，侧栏遵循系统的动态效果设置。",
+    "Die Navigation gleitet von der gewählten Seite herein. Der Text nimmt sofort seinen Platz ein und die Seitenleiste berücksichtigt die Bewegungseinstellung des Systems.",
+    "A navegação desliza a partir do lado escolhido. O texto ocupa de imediato o seu lugar e a barra respeita a preferência de movimento do sistema.",
+    "La navegación se desliza desde el lado elegido. El texto se coloca de inmediato y la barra respeta la preferencia de movimiento del sistema.",
+    "La navegación se desliza desde el lado elegido. El texto se coloca de inmediato y la barra respeta la preferencia de movimiento del sistema.",
+    "導覽列從所選的一側滑入。文字立即就位，側欄遵循系統的動態效果設定。"
   ]
 ]

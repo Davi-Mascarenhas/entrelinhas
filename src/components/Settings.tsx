@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { ThemeChoices } from './ThemeChoices'
 import { AppIcon } from './AppIcon'
+import companionIcon from '../../assets/a-margem.svg'
 import { CompanionApp } from './CompanionApp'
 import type { CompanionStatus } from '../native/api'
 import { DefaultAppControl } from './DefaultAppControl'
@@ -62,12 +63,12 @@ const sections = [
     label: 'Linguagem',
     icon: Languages,
   },
+  { id: 'companion', label: 'À Margem', icon: StickyNote },
   {
     id: 'about',
     label: 'Sobre',
     icon: Info,
   },
-  { id: 'companion', label: 'À Margem', icon: StickyNote },
 ]
 export function Settings({
   preferences: p,
@@ -81,7 +82,7 @@ export function Settings({
   companionStatus = null,
   onCompanionRefresh = async () => {},
   onCompanionSync = async () => {},
-  onCompanionImport = async () => {},
+  onCompanionImport = async () => false,
 }: {
   preferences: Preferences
   platform: string
@@ -94,11 +95,12 @@ export function Settings({
   companionStatus?: CompanionStatus | null
   onCompanionRefresh?: () => Promise<void>
   onCompanionSync?: (enabled: boolean) => Promise<void>
-  onCompanionImport?: () => Promise<void>
+  onCompanionImport?: () => Promise<boolean>
 }) {
   const [section, setSection] = useState(initialSection),
     [capturing, setCapturing] = useState<ShortcutAction | null>(null)
   const [companionBusy, setCompanionBusy] = useState(false)
+  const [importNotice, setImportNotice] = useState('')
   const [companionError, setCompanionError] = useState('')
   useEffect(() => {
     if (platform === 'linux') void onCompanionRefresh()
@@ -106,6 +108,7 @@ export function Settings({
   const companionAction = async (action: () => Promise<void>) => {
     setCompanionBusy(true)
     setCompanionError('')
+    setImportNotice('')
     try {
       await action()
     } catch {
@@ -162,16 +165,19 @@ export function Settings({
         <div className="settings-content">
           {section === 'companion' && platform === 'linux' && companionStatus?.available && (
             <div className="companion-settings">
-              <h3>{tr('À Margem')}</h3>
+              <div className="companion-heading">
+                <img src={companionIcon} alt="" width="44" height="44" />
+                <div>
+                  <h3>{tr('À Margem')}</h3>
+                  <small>
+                    {tr('À Margem instalado.')} {companionStatus.installedVersion}
+                  </small>
+                </div>
+              </div>
               <p className="muted">
                 {tr(
                   'Compartilhe tema, fonte, tamanho e cursor entre os dois aplicativos. Ligar ou desligar vale nos dois.',
                 )}
-              </p>
-              <p>
-                {companionStatus?.available
-                  ? tr('À Margem instalado.')
-                  : tr('À Margem não encontrado ou precisa da versão 0.2.0 ou mais nova.')}
               </p>
               {companionStatus?.state === 'newer' && (
                 <p role="alert">{tr('O arquivo de sincronização é de uma versão mais nova.')}</p>
@@ -181,32 +187,47 @@ export function Settings({
                   {tr('O arquivo de sincronização é inválido; sua aparência atual foi preservada.')}
                 </p>
               )}
-              <label className="setting-row">
-                <span>
-                  <strong>{tr('Sincronizar aparência')}</strong>
-                  <small>{tr('Desligar mantém a aparência atual de cada aplicativo.')}</small>
-                </span>
-                <input
-                  className="switch"
-                  type="checkbox"
-                  checked={!!companionStatus?.syncEnabled}
-                  disabled={
-                    !companionStatus?.available ||
-                    companionBusy ||
-                    companionStatus?.state === 'newer'
-                  }
-                  onChange={(event) =>
-                    void companionAction(() => onCompanionSync(event.target.checked))
-                  }
-                />
-              </label>
-              <button
-                type="button"
-                disabled={!companionStatus?.available || companionBusy}
-                onClick={() => void companionAction(onCompanionImport)}
-              >
-                {tr('Importar aparência agora')}
-              </button>
+              <div className="companion-controls">
+                <label className="setting-row">
+                  <span>
+                    <strong>{tr('Sincronizar aparência')}</strong>
+                    <small>{tr('Desligar mantém a aparência atual de cada aplicativo.')}</small>
+                  </span>
+                  <input
+                    className="switch"
+                    type="checkbox"
+                    checked={!!companionStatus?.syncEnabled}
+                    disabled={
+                      !companionStatus?.available ||
+                      companionBusy ||
+                      companionStatus?.state === 'newer'
+                    }
+                    onChange={(event) =>
+                      void companionAction(() => onCompanionSync(event.target.checked))
+                    }
+                  />
+                </label>
+                <div className="setting-row companion-import">
+                  <strong>{tr('Aparência do À Margem')}</strong>
+                  <button
+                    type="button"
+                    disabled={companionBusy}
+                    onClick={() =>
+                      void companionAction(async () => {
+                        const found = await onCompanionImport()
+                        setImportNotice(
+                          found
+                            ? tr('Aparência importada.')
+                            : tr('Nenhuma aparência do À Margem foi encontrada.'),
+                        )
+                      })
+                    }
+                  >
+                    {tr('Importar aparência agora')}
+                  </button>
+                </div>
+              </div>
+              {importNotice && <p role="status">{importNotice}</p>}
               {companionError && <p role="alert">{companionError}</p>}
             </div>
           )}
@@ -663,7 +684,11 @@ export function Settings({
               </p>
               <p className="small muted">{tr('Por Davi Mascarenhas · Licença MIT')}</p>
               <UpdateControl updates={updates} onWhatsNew={onWhatsNew} />
-              <CompanionApp platform={platform} installed={!!companionStatus?.available} />
+              <CompanionApp
+                onConfigure={() => setSection('companion')}
+                platform={platform}
+                installed={!!companionStatus?.available}
+              />
             </div>
           )}
         </div>

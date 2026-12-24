@@ -195,10 +195,21 @@ export default function App() {
   }
   const tryNews = (action: NewsAction) => {
     setImmersive(false)
-    if (action === 'about' || action === 'themes' || action === 'toolbar') {
+    if (
+      action === 'companion' ||
+      action === 'about' ||
+      action === 'themes' ||
+      action === 'toolbar'
+    ) {
       setNewsSuspended(true)
       setSettingsStart(
-        action === 'themes' ? 'appearance' : action === 'toolbar' ? 'toolbar' : 'about',
+        action === 'companion' && companion.status?.available
+          ? 'companion'
+          : action === 'themes'
+            ? 'appearance'
+            : action === 'toolbar'
+              ? 'toolbar'
+              : 'about',
       )
       setSettings(true)
       return
@@ -1353,7 +1364,11 @@ export default function App() {
         />
       )}
       {offerCompanion && preferences.onboardingCompleted && newsPages.length === 0 && !settings && (
-        <Modal title={tr('À Margem')} onClose={() => void chooseCompanion('separate')}>
+        <Modal
+          className="companion-dialog"
+          title={tr('À Margem')}
+          onClose={() => void chooseCompanion('separate')}
+        >
           <CompanionOffer onChoose={chooseCompanion} />
         </Modal>
       )}
@@ -1368,8 +1383,7 @@ export default function App() {
           onCompanionSync={(enabled) => companion.setSync(enabled)}
           onCompanionImport={async () => {
             const imported = await companion.importNow()
-            if (!Object.keys(imported).length)
-              notify(tr('Nenhuma aparência do À Margem foi encontrada.'))
+            return Object.keys(imported).length > 0
           }}
           updates={updates}
           initialSection={settingsStart}
