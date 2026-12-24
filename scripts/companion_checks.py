@@ -33,6 +33,7 @@ def exercise(app, output, wait, passed):
     app.screenshot(output/'companion-settings-enabled.png')
     app.click('.modal-header button')
     wait(lambda: app.js('return !!document.querySelector(".companion-send")'), 'botão da nota')
+    assert app.js('return !!document.querySelector(".document-actions .companion-send")')
     app.screenshot(output/'companion-button.png')
     passed('configurações ligam o arquivo comum e mostram o botão na guia')
 
@@ -83,6 +84,7 @@ def exercise(app, output, wait, passed):
     passed('nota longa recebida abre inteira e o mesmo caminho não duplica a guia')
 
     app.click('[aria-label^="Nova guia"]')
+    assert app.js('return !!document.querySelector(".tabs .companion-send")')
     app.editor('editor.commands.setContent("<h1>Ideias no seu ritmo</h1><p>Um espaço para escrever com calma.</p>");return true')
     wait(lambda: app.editor('return editor.getText().includes("Ideias no seu ritmo")'), 'documento visual de teste')
 
