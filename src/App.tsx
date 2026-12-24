@@ -155,6 +155,14 @@ export default function App() {
     setSendError('')
     setSendTooLong(false)
   }, [activeId])
+  useEffect(() => {
+    if (!sendError) return
+    const timer = setTimeout(() => {
+      setSendError('')
+      setSendTooLong(false)
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [sendError])
   const activeEditor = editors.current.get(activeId)
   const onReady = useCallback((id: string, editor: Editor | null) => {
     if (editor) editors.current.set(id, editor)
@@ -218,32 +226,24 @@ export default function App() {
     [preferences.defaultFormat],
   )
   const notify = useCallback((message: string) => setNotice(message), [])
-  const companion = useCompanionSync(
-    platform,
-    preferencesLoaded,
-    preferences,
-    setPreferences,
-    notify,
-  )
+  const companion = useCompanionSync(platform, preferencesLoaded, preferences, setPreferences)
   const offerCompanion =
     platform === 'linux' &&
     companion.ready &&
     companion.status?.available &&
+    companion.status.state !== 'newer' &&
     !companion.status.syncEnabled &&
     !preferences.companionOffered
   const chooseCompanion = async (choice: CompanionChoice) => {
-    if (choice === 'sync') {
+    if (choice === 'sync' || choice === 'import') {
       const imported = await companion.importNow()
-      await companion.setSync(true, imported)
-      if (!Object.keys(imported).length)
-        notify(
-          tr('Nenhuma aparência foi encontrada; a sincronização começou com a aparência atual.'),
-        )
-    } else if (choice === 'import') {
-      const imported = await companion.importNow()
-      if (!Object.keys(imported).length) notify(tr('Nenhuma aparência do À Margem foi encontrada.'))
+      if (!Object.keys(imported).length) return false
+      if (choice === 'sync') await companion.setSync(true, imported)
+    } else if (choice === 'current') {
+      await companion.setSync(true)
     }
     setPreferences((current) => ({ ...current, companionOffered: true }))
+    return true
   }
   const changeZoom = useCallback(
     (zoom: number) => setPreferences((current) => ({ ...current, zoom })),
@@ -293,6 +293,7 @@ export default function App() {
     preferencesLoaded &&
       preferences.onboardingCompleted &&
       !newsPages.length &&
+      (platform !== 'linux' || companion.ready) &&
       !offerCompanion &&
       !updateInstalling,
     openIncoming,
@@ -1299,7 +1300,7 @@ export default function App() {
         <WelcomeTheme
           companionStep={!!offerCompanion}
           onCompanionChoice={async (choice) => {
-            await chooseCompanion(choice)
+            if (!(await chooseCompanion(choice))) return false
             setPreferences((current) => ({
               ...current,
               onboardingCompleted: true,
@@ -1307,6 +1308,7 @@ export default function App() {
               themeChosen: true,
               languageChosen: true,
             }))
+            return true
           }}
           theme={preferences.theme}
           language={preferences.language}

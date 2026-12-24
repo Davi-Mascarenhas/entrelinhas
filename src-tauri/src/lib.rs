@@ -218,8 +218,6 @@ pub fn run() {
                     .add_provider(&css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
             }
 
-            #[cfg(target_os = "linux")]
-            companion::start_monitor(app.handle());
             let data = app.path().app_data_dir()?;
             app.manage(AppState {
                 database: data.join("library.sqlite3"),

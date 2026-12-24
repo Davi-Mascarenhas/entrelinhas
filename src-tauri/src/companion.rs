@@ -4,11 +4,15 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 #[cfg(target_os = "linux")]
 use std::fs::OpenOptions;
+#[cfg(target_os = "linux")]
 use std::fs::{self, File};
+#[cfg(target_os = "linux")]
 use std::io::Read;
 #[cfg(target_os = "linux")]
 use std::io::Write;
+#[cfg(target_os = "linux")]
 use std::path::{Path, PathBuf};
+#[cfg(target_os = "linux")]
 use std::process::Command;
 #[cfg(target_os = "linux")]
 use std::process::Stdio;
@@ -20,27 +24,23 @@ const ID: &str = "io.github.bitdevy.entrelinhas";
 #[cfg(target_os = "linux")]
 const LIMIT: usize = 1200;
 
+#[cfg(target_os = "linux")]
 fn config_home() -> PathBuf {
     let xdg = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
     xdg.filter(|path| path.is_absolute()).unwrap_or_else(|| {
         PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config")
     })
 }
+#[cfg(target_os = "linux")]
 fn sync_path() -> PathBuf {
     config_home().join("entrelinhas-amargem/sync.json")
 }
+#[cfg(target_os = "linux")]
 fn executable(path: &Path) -> bool {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        fs::metadata(path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-    }
-    #[cfg(not(unix))]
-    {
-        let _ = path;
-        false
-    }
+    use std::os::unix::fs::PermissionsExt;
+    fs::metadata(path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
 }
+#[cfg(target_os = "linux")]
 fn detected() -> Option<(PathBuf, String)> {
     let mut paths: Vec<PathBuf> =
         std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
@@ -75,6 +75,7 @@ fn detected() -> Option<(PathBuf, String)> {
     }
     None
 }
+#[cfg(target_os = "linux")]
 fn read_file(path: &Path) -> (String, Map<String, Value>) {
     let file = match File::open(path) {
         Ok(file) => file,
@@ -102,6 +103,7 @@ fn read_file(path: &Path) -> (String, Map<String, Value>) {
     }
     ("ok".into(), document)
 }
+#[cfg(target_os = "linux")]
 fn fields(document: &Map<String, Value>) -> Map<String, Value> {
     let mut valid = Map::new();
     for (name, options) in [
@@ -119,11 +121,8 @@ fn fields(document: &Map<String, Value>) -> Map<String, Value> {
         }
     }
     if let Some(number) = document.get("fontSize").and_then(Value::as_f64) {
-        if number.is_finite() {
-            valid.insert(
-                "fontSize".into(),
-                Value::from(number.round().clamp(12.0, 40.0) as i64),
-            );
+        if (12.0..=40.0).contains(&number) {
+            valid.insert("fontSize".into(), Value::from(number.round() as i64));
         }
     }
     valid
@@ -134,15 +133,44 @@ pub struct Status {
     pub available: bool,
     pub installed_version: Option<String>,
     pub state: String,
+    pub registered: bool,
     pub sync_enabled: bool,
     pub fields: Map<String, Value>,
 }
-fn status() -> Status {
-    let installed = detected();
+#[cfg(target_os = "linux")]
+fn installation(redetect: bool) -> Option<(PathBuf, String)> {
+    static CACHE: std::sync::Mutex<Option<(PathBuf, String)>> = std::sync::Mutex::new(None);
+    let mut cached = CACHE.lock().unwrap_or_else(|error| error.into_inner());
+    if redetect {
+        *cached = detected();
+    }
+    cached.clone().filter(|(path, _)| executable(path))
+}
+
+fn unavailable() -> Status {
+    Status {
+        available: false,
+        installed_version: None,
+        state: "absent".into(),
+        registered: false,
+        sync_enabled: false,
+        fields: Map::new(),
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn status(installed: Option<(PathBuf, String)>, version: &str) -> Status {
+    let Some((_, installed_version)) = installed else {
+        return unavailable();
+    };
     let (state, document) = read_file(&sync_path());
     Status {
-        available: installed.is_some(),
-        installed_version: installed.map(|(_, v)| v),
+        available: true,
+        installed_version: Some(installed_version),
+        registered: document
+            .get("apps")
+            .and_then(|apps| apps.get(ID))
+            .is_some_and(|app| app["protocol"] == 1 && app["version"] == version),
         sync_enabled: state == "ok" && document.get("syncEnabled") == Some(&Value::Bool(true)),
         fields: if state == "ok" {
             fields(&document)
@@ -153,28 +181,39 @@ fn status() -> Status {
     }
 }
 #[tauri::command]
-pub async fn companion_status(app: tauri::AppHandle) -> AppResult<Status> {
+pub async fn companion_status(app: tauri::AppHandle, redetect: Option<bool>) -> AppResult<Status> {
     #[cfg(target_os = "linux")]
     {
-        let handle = app.clone();
-        let _ = app.run_on_main_thread(move || start_monitor(&handle));
+        crate::blocking(move || {
+            let installed = installation(redetect.unwrap_or(true));
+            if installed.is_some() {
+                let handle = app.clone();
+                app.run_on_main_thread(move || start_monitor(&handle))
+                    .map_err(|error| AppError::new("monitor", error.to_string()))?;
+            }
+            Ok(status(installed, &app.package_info().version.to_string()))
+        })
+        .await
     }
     #[cfg(not(target_os = "linux"))]
-    let _ = app;
-    crate::blocking(|| Ok(status())).await
+    {
+        let _ = (app, redetect);
+        Ok(unavailable())
+    }
 }
 #[tauri::command]
 pub async fn companion_import() -> AppResult<Map<String, Value>> {
-    crate::blocking(|| {
-        let path = config_home().join("a-margem/config.json");
-        let (state, values) = read_import(&path);
-        if state != "ok" {
-            return Ok(Map::new());
-        }
-        Ok(values)
-    })
-    .await
+    #[cfg(target_os = "linux")]
+    {
+        crate::blocking(|| Ok(read_import(&config_home().join("a-margem/config.json")).1)).await
+    }
+    #[cfg(not(target_os = "linux"))]
+    Err(AppError::new(
+        "unavailable",
+        "À Margem está disponível apenas no Linux.",
+    ))
 }
+#[cfg(target_os = "linux")]
 fn read_import(path: &Path) -> (String, Map<String, Value>) {
     let Ok(content) = fs::read(path) else {
         return ("absent".into(), Map::new());
@@ -218,12 +257,19 @@ fn read_import(path: &Path) -> (String, Map<String, Value>) {
             );
         }
     }
+    if values.get("cursor") == Some(&Value::from("hidden")) {
+        values.remove("cursor");
+    }
     ("ok".into(), fields(&values))
 }
 #[cfg(target_os = "linux")]
 fn write(changes: Map<String, Value>, replace_invalid: bool, version: &str) -> AppResult<Status> {
+    let installed = installation(false);
+    if installed.is_none() {
+        return Ok(unavailable());
+    }
     write_at(&sync_path(), changes, replace_invalid, version)?;
-    Ok(status())
+    Ok(status(installed, version))
 }
 #[cfg(target_os = "linux")]
 fn write_at(
@@ -235,8 +281,7 @@ fn write_at(
     use rustix::fs::{flock, FlockOperation};
     use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
     let folder = path.parent().unwrap();
-    fs::create_dir_all(folder)?;
-    fs::set_permissions(folder, fs::Permissions::from_mode(0o700))?;
+    make_folder(folder)?;
     let lock = OpenOptions::new()
         .create(true)
         .append(true)
@@ -259,8 +304,12 @@ fn write_at(
             "O arquivo de sincronização é de uma versão mais nova.",
         ));
     }
+    let toggle = changes
+        .get("syncEnabled")
+        .and_then(Value::as_bool)
+        .filter(|_| replace_invalid);
     if state == "invalid" {
-        if !replace_invalid {
+        if toggle.is_none() {
             return Err(AppError::new(
                 "invalid",
                 "O arquivo de sincronização é inválido.",
@@ -268,26 +317,31 @@ fn write_at(
         }
         fs::rename(path, folder.join("sync.json.invalido"))?;
     }
+    if toggle.is_none() && document.get("syncEnabled") != Some(&Value::Bool(true)) {
+        return Ok(());
+    }
     let previous = document.clone();
     document.insert("version".into(), Value::from(1));
-    for (key, value) in changes {
-        if (key == "syncEnabled" && value.is_boolean())
-            || fields(&Map::from_iter([(key.clone(), value.clone())])).contains_key(&key)
-        {
-            document.insert(key, value);
-        }
+    document.extend(fields(&changes));
+    if let Some(value) = toggle {
+        document.insert("syncEnabled".into(), Value::Bool(value));
     }
-    document.entry("syncEnabled").or_insert(Value::Bool(false));
     let apps = document
         .entry("apps")
         .or_insert_with(|| Value::Object(Map::new()));
     if !apps.is_object() {
         *apps = Value::Object(Map::new());
     }
-    apps.as_object_mut().unwrap().insert(
-        ID.into(),
-        serde_json::json!({"version":version,"protocol":1}),
-    );
+    let entry = apps
+        .as_object_mut()
+        .unwrap()
+        .entry(ID)
+        .or_insert(Value::Null);
+    if !entry.is_object() {
+        *entry = Value::Object(Map::new());
+    }
+    entry["protocol"] = Value::from(1);
+    entry["version"] = Value::from(version);
     if document != previous {
         let mut temp = tempfile::NamedTempFile::new_in(folder)?;
         temp.as_file()
@@ -335,7 +389,7 @@ fn normalized(text: &str) -> String {
 }
 #[cfg(target_os = "linux")]
 fn send(text: String, title: String, format: String) -> AppResult<()> {
-    let Some((binary, _)) = detected() else {
+    let Some((binary, _)) = installation(false) else {
         return Err(AppError::new(
             "unavailable",
             "À Margem não está disponível.",
@@ -401,6 +455,7 @@ fn send_with(
         }
         if start.elapsed() >= timeout {
             let _ = child.kill();
+            let _ = child.wait();
             return Err(AppError::new(
                 "timeout",
                 "Não foi possível confirmar o envio.",
@@ -426,7 +481,16 @@ pub async fn send_to_amargem(text: String, title: String, format: String) -> App
 }
 
 #[cfg(target_os = "linux")]
-pub fn start_monitor(app: &tauri::AppHandle) {
+fn make_folder(folder: &Path) -> std::io::Result<()> {
+    use std::os::unix::fs::DirBuilderExt;
+    fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(folder)
+}
+
+#[cfg(target_os = "linux")]
+fn start_monitor(app: &tauri::AppHandle) {
     use gio::prelude::*;
     use tauri::Emitter;
     if MONITOR.with(|slot| slot.borrow().is_some()) {
@@ -434,10 +498,7 @@ pub fn start_monitor(app: &tauri::AppHandle) {
     }
     let path = sync_path();
     let folder = path.parent().unwrap();
-    if !folder.exists() && detected().is_none() {
-        return;
-    }
-    if fs::create_dir_all(folder).is_err() {
+    if make_folder(folder).is_err() {
         return;
     }
     let Ok(monitor) = gio::File::for_path(folder)
@@ -499,7 +560,7 @@ mod tests {
         let path = root.path().join("shared/sync.json");
         let mut changes = Map::new();
         changes.insert("syncEnabled".into(), Value::Bool(true));
-        write_at(&path, changes, false, "2.4.12-rc.1").unwrap();
+        write_at(&path, changes, true, "2.4.12-rc.1").unwrap();
         assert_eq!(
             fs::metadata(path.parent().unwrap())
                 .unwrap()
@@ -513,6 +574,7 @@ mod tests {
             0o600
         );
         let mut doc: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        doc["apps"][ID]["custom"] = Value::from(12);
         doc["unknown"] = Value::from(73);
         doc["apps"]["other"] = serde_json::json!({"custom":true});
         fs::write(&path, serde_json::to_vec(&doc).unwrap()).unwrap();
@@ -554,7 +616,13 @@ mod tests {
             "busy"
         );
         drop(lock);
-        write_at(&path, Map::new(), true, "2.4.12").unwrap();
+        write_at(
+            &path,
+            Map::from_iter([("syncEnabled".into(), Value::Bool(false))]),
+            true,
+            "2.4.12",
+        )
+        .unwrap();
         assert_eq!(
             fs::read_to_string(root.path().join("sync.json.invalido")).unwrap(),
             "invalid"

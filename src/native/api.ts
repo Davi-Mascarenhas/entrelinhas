@@ -25,6 +25,7 @@ export interface CompanionStatus {
   available: boolean
   installedVersion: string | null
   state: 'absent' | 'ok' | 'invalid' | 'newer'
+  registered?: boolean
   syncEnabled: boolean
   fields: Record<string, unknown>
 }
@@ -51,7 +52,7 @@ export function native<T>(command: string, args?: Record<string, unknown>): Prom
 }
 export const backend = {
   openLink: (href: string) => native<void>('open_link', { href }),
-  companionStatus: () => native<CompanionStatus>('companion_status'),
+  companionStatus: (redetect = true) => native<CompanionStatus>('companion_status', { redetect }),
   companionImport: () => native<Record<string, unknown>>('companion_import'),
   companionUpdate: (changes: Record<string, unknown>, replaceInvalid = false) =>
     native<CompanionStatus>('companion_update', { changes, replaceInvalid }),

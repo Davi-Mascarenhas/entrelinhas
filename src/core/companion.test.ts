@@ -14,6 +14,6 @@ describe('nota do À Margem', () => {
   it('ignora só campos inválidos da aparência', () => {
     expect(
       validAppearance({ theme: 'sepia', fontFamily: 'bad', fontSize: 200, cursor: 'hidden' }),
-    ).toEqual({ theme: 'sepia', fontSize: 40, cursor: 'hidden' })
+    ).toEqual({ theme: 'sepia', cursor: 'hidden' })
   })
 })

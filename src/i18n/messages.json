@@ -5746,15 +5746,15 @@
     "在兩個應用程式間共用佈景主題、字型、大小和游標。開啟或關閉同步會同時影響兩者。"
   ],
   [
-    "Nenhuma aparência foi encontrada; a sincronização começou com a aparência atual.",
-    "No appearance was found; sync started with the current appearance.",
-    "外観設定が見つからなかったため、現在の外観で同期を開始しました。",
-    "未找到外观设置；已使用当前外观开始同步。",
-    "Kein Erscheinungsbild gefunden; die Synchronisierung begann mit dem aktuellen Erscheinungsbild.",
-    "Não foi encontrada nenhuma aparência; a sincronização começou com a aparência atual.",
-    "No se encontró ninguna apariencia; la sincronización comenzó con la actual.",
-    "No se encontró ninguna apariencia; la sincronización comenzó con la actual.",
-    "找不到外觀設定；已使用目前的外觀開始同步。"
+    "Sincronizar com a aparência atual",
+    "Sync with the current appearance",
+    "現在の外観で同期",
+    "使用当前外观同步",
+    "Mit dem aktuellen Erscheinungsbild synchronisieren",
+    "Sincronizar com a aparência atual",
+    "Sincronizar con la apariencia actual",
+    "Sincronizar con la apariencia actual",
+    "使用目前的外觀同步"
   ],
   [
     "Nenhuma aparência do À Margem foi encontrada.",

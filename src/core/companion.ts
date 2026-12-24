@@ -22,13 +22,13 @@ export function validAppearance(value: unknown): Partial<SharedAppearance> {
   if (!value || typeof value !== 'object') return {}
   const input = value as Record<string, unknown>
   const output: Partial<SharedAppearance> = {}
-  if (['light', 'dark', 'sepia', 'carmine', 'pride', 'tide'].includes(String(input.theme)))
+  if (['light', 'dark', 'sepia', 'carmine', 'pride', 'tide'].includes(input.theme as string))
     output.theme = input.theme as SharedAppearance['theme']
-  if (['serif', 'sans', 'mono'].includes(String(input.fontFamily)))
+  if (['serif', 'sans', 'mono'].includes(input.fontFamily as string))
     output.fontFamily = input.fontFamily as SharedAppearance['fontFamily']
-  if (['block', 'thin', 'hidden'].includes(String(input.cursor)))
+  if (['block', 'thin', 'hidden'].includes(input.cursor as string))
     output.cursor = input.cursor as SharedAppearance['cursor']
-  if (typeof input.fontSize === 'number' && Number.isFinite(input.fontSize))
-    output.fontSize = Math.max(12, Math.min(40, Math.round(input.fontSize)))
+  if (typeof input.fontSize === 'number' && input.fontSize >= 12 && input.fontSize <= 40)
+    output.fontSize = Math.round(input.fontSize)
   return output
 }

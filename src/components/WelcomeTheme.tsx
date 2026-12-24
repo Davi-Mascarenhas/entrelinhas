@@ -15,7 +15,7 @@ export function WelcomeTheme({
   onThemeChange,
   onComplete,
   companionStep = false,
-  onCompanionChoice = async () => {},
+  onCompanionChoice = async () => true,
 }: {
   theme: Theme
   language?: Language
@@ -24,7 +24,7 @@ export function WelcomeTheme({
   onThemeChange: (theme: Theme) => void
   onComplete: () => void
   companionStep?: boolean
-  onCompanionChoice?: (choice: CompanionChoice) => Promise<void>
+  onCompanionChoice?: (choice: CompanionChoice) => Promise<boolean>
 }) {
   const [step, setStep] = useState(0)
   const page = step - (chooseLanguage ? 1 : 0)

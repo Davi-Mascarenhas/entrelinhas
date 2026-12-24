@@ -143,7 +143,10 @@ export function Settings({
       <div className="settings-layout">
         <nav className="settings-nav" aria-label={tr('Categorias de configurações')}>
           {sections
-            .filter((item) => item.id !== 'companion' || platform === 'linux')
+            .filter(
+              (item) =>
+                item.id !== 'companion' || (platform === 'linux' && companionStatus?.available),
+            )
             .map((item) => (
               <button
                 key={item.id}
@@ -157,7 +160,7 @@ export function Settings({
             ))}
         </nav>
         <div className="settings-content">
-          {section === 'companion' && platform === 'linux' && (
+          {section === 'companion' && platform === 'linux' && companionStatus?.available && (
             <div className="companion-settings">
               <h3>{tr('À Margem')}</h3>
               <p className="muted">
