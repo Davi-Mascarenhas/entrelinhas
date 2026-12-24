@@ -82,10 +82,15 @@ def exercise(app, output, wait, passed):
     assert incoming.read_text()==content
     passed('nota longa recebida abre inteira e o mesmo caminho não duplica a guia')
 
+    app.click('[aria-label^="Nova guia"]')
+    app.editor('editor.commands.setContent("<h1>Ideias no seu ritmo</h1><p>Um espaço para escrever com calma.</p>");return true')
+    wait(lambda: app.editor('return editor.getText().includes("Ideias no seu ritmo")'), 'documento visual de teste')
+
     app.click('[aria-label="Mostrar navegação"]')
     wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir barra')
     assert app.js('return getComputedStyle(document.querySelector(".sidebar")).transitionDuration.includes("0.24s")')
     time.sleep(.3)
+    app.paint()
     app.screenshot(output/'companion-sidebar-open.png')
     app.click('[aria-label="Ocultar navegação"]')
     wait(lambda: app.js('return document.querySelector(".app").classList.contains("sidebar-hidden")'), 'fechar barra')
@@ -99,6 +104,7 @@ def exercise(app, output, wait, passed):
     app.click('.modal-header button')
     app.click('[aria-label="Mostrar navegação"]')
     time.sleep(.3)
+    app.paint()
     assert app.js('return document.querySelector(".app").classList.contains("sidebar-right")')
     app.screenshot(output/'companion-sidebar-right.png')
     passed('barra lateral desliza dos dois lados e termina oculta sem mover a escrita')
