@@ -1,4 +1,6 @@
 """Fluxos reais e focados da integração local e da barra lateral."""
+import json
+import os
 import time
 
 
@@ -20,10 +22,28 @@ def exercise(app, output, wait, passed):
     app.screenshot(output/'companion-settings.png')
     app.click('.companion-settings input[type=checkbox]')
     wait(lambda: app.ipc('companion_status')['syncEnabled'], 'sincronizar')
+    app.screenshot(output/'companion-settings-enabled.png')
     app.click('.modal-header button')
     wait(lambda: app.js('return !!document.querySelector(".companion-send")'), 'botão da nota')
     app.screenshot(output/'companion-button.png')
     passed('configurações ligam o arquivo comum e mostram o botão na guia')
+
+    shared = app.config_home / 'entrelinhas-amargem/sync.json'
+    document = json.loads(shared.read_text())
+    assert document['apps']['io.github.bitdevy.entrelinhas']['protocol'] == 1
+    document['unknownFromPeer'] = {'keep': True}
+    document['theme'] = 'sepia'
+    staged = shared.with_suffix('.next')
+    staged.write_text(json.dumps(document))
+    os.replace(staged, shared)
+    wait(lambda: app.js('return document.documentElement.dataset.theme') == 'sepia', 'aparência recebida')
+    app.key(',', ctrl=True)
+    app.click('[data-section=appearance]')
+    app.click('[aria-label="Usar tema Escuro"]')
+    wait(lambda: json.loads(shared.read_text())['theme'] == 'dark', 'publicar tema local')
+    assert json.loads(shared.read_text())['unknownFromPeer'] == {'keep': True}
+    app.click('.modal-header button')
+    passed('mudança recebida aplica sem eco; mudança local preserva campos desconhecidos')
 
     app.editor('editor.commands.setContent("é".repeat(1201));return true')
     app.click('.companion-send')
@@ -41,13 +61,23 @@ def exercise(app, output, wait, passed):
     app.click('[aria-label="Mostrar navegação"]')
     wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir barra')
     assert app.js('return getComputedStyle(document.querySelector(".sidebar")).transitionDuration.includes("0.24s")')
+    time.sleep(.3)
     app.screenshot(output/'companion-sidebar-open.png')
     app.click('[aria-label="Ocultar navegação"]')
     wait(lambda: app.js('return document.querySelector(".app").classList.contains("sidebar-hidden")'), 'fechar barra')
     time.sleep(.3)
     assert app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden'
     app.screenshot(output/'companion-sidebar-closed.png')
-    passed('barra lateral desliza e termina oculta sem mover a coluna de escrita')
+    app.key(',', ctrl=True)
+    app.click('[data-section=appearance]')
+    app.click('[role=combobox][aria-label="Posição da navegação"]')
+    app.click('[role=option][data-value=right]')
+    app.click('.modal-header button')
+    app.click('[aria-label="Mostrar navegação"]')
+    time.sleep(.3)
+    assert app.js('return document.querySelector(".app").classList.contains("sidebar-right")')
+    app.screenshot(output/'companion-sidebar-right.png')
+    passed('barra lateral desliza dos dois lados e termina oculta sem mover a escrita')
 
     preferences=app.ipc('load_library')['preferences']
     preferences['lastSeenRelease']='2.4.11'

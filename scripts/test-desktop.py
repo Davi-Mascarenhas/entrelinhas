@@ -330,6 +330,7 @@ def main():
         log = (output.parent / 'desktop-driver.log').open('w')
         process = subprocess.Popen([driver, '--port', str(port), '--native-port', str(native_port), '--native-driver', native_driver], env=environment, stdout=log, stderr=log)
         app = Desktop(f'http://127.0.0.1:{port}', (root / args.binary).resolve())
+        app.config_home = config_home
         results = []
         def passed(name):
             results.append(name)
