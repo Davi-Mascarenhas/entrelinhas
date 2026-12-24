@@ -65,6 +65,11 @@ def exercise(app, output, wait, passed):
     assert app.editor('return editor.getText().length') == 1200
     assert app.js('return document.querySelectorAll(".tiptap").length') == 1
     passed('1.201 não envia; 1.200 envia sem fechar nem salvar a guia')
+    wait(lambda: json.loads(shared.read_text()).get('apps', {}).get('io.github.bitdevy.amargem', {}).get('protocol') == 1, 'À Margem registrar sincronização')
+    for text, expected in [('é'*1200,0),('é'*1201,3),('',2)]:
+        result=subprocess.run(['a-margem','--from-entrelinhas','-'],input=text,encoding='utf-8',env=app.test_environment,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+        assert result.returncode == expected, (len(text),result.returncode)
+    passed('À Margem registra a sincronização e confirma os códigos 0, 3 e 2 em sessão isolada')
 
     incoming=app.config_home.parent/'Nota longa do À Margem.md'
     content='Nota longa do À Margem.\n'*100
