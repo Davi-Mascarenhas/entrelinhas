@@ -3683,6 +3683,7 @@ body,
   width: 16px;
   height: 16px;
   background: currentColor;
+  -webkit-mask: url('../assets/a-margem-symbolic.svg') center / contain no-repeat;
   mask: url('../assets/a-margem-symbolic.svg') center / contain no-repeat;
 }
 .companion-send:hover,

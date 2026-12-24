@@ -435,6 +435,7 @@ export default function App() {
           await backend.preferences(pendingPreferences.current)
           pendingPreferences.current = null
         }
+        await companion.flush()
         await getCurrentWindow().destroy()
       } catch (error) {
         notify(errorMessage(error))

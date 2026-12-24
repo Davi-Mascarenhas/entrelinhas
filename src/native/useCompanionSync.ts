@@ -19,19 +19,24 @@ export function useCompanionSync(
   const pending = useRef<Partial<SharedAppearance>>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const retry = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const inFlight = useRef<Promise<void> | null>(null)
   const enabled = useRef(false)
   const publish = useCallback(async () => {
     timer.current = null
     const changes = pending.current
     pending.current = {}
     if (!Object.keys(changes).length || !enabled.current) return
-    try {
-      const next = await backend.companionUpdate(changes)
-      setStatus(next)
-    } catch {
-      pending.current = { ...changes, ...pending.current }
-      retry.current = setTimeout(() => void publish(), 1000)
-    }
+    const operation = backend
+      .companionUpdate(changes)
+      .then(setStatus)
+      .catch(() => {
+        pending.current = { ...changes, ...pending.current }
+        retry.current = setTimeout(() => void publish(), 1000)
+      })
+      .then(() => {})
+    inFlight.current = operation
+    await operation
+    inFlight.current = null
   }, [])
   const refresh = useCallback(async () => {
     if (platform !== 'linux') return
@@ -120,5 +125,21 @@ export function useCompanionSync(
     if (Object.keys(fields).length) setPreferences((previous) => ({ ...previous, ...fields }))
     return fields
   }, [setPreferences])
-  return { status, ready, refresh, setSync, importNow }
+  const flush = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current)
+    if (retry.current) clearTimeout(retry.current)
+    if (inFlight.current) await inFlight.current
+    for (let attempt = 0; Object.keys(pending.current).length; attempt++) {
+      if (attempt >= 5) throw new Error('A sincronização não terminou; tente fechar novamente.')
+      const changes = pending.current
+      pending.current = {}
+      try {
+        setStatus(await backend.companionUpdate(changes))
+      } catch {
+        pending.current = { ...changes, ...pending.current }
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+      }
+    }
+  }, [])
+  return { status, ready, refresh, setSync, importNow, flush }
 }
