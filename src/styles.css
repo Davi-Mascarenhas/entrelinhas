@@ -3674,3 +3674,39 @@ body,
   object-fit: contain;
   object-position: center;
 }
+.companion-send {
+  position: relative;
+  flex: 0 0 auto;
+}
+.companion-symbolic {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url('../assets/a-margem-symbolic.svg') center / contain no-repeat;
+}
+.companion-send:hover,
+.companion-send:focus-visible {
+  color: var(--accent);
+}
+.companion-send.too-long {
+  color: var(--danger);
+}
+.companion-send.too-long:hover,
+.companion-send.too-long:focus-visible {
+  color: var(--danger);
+}
+.companion-alert {
+  position: fixed;
+  z-index: 150;
+  right: 20px;
+  bottom: 45px;
+  max-width: min(400px, 90vw);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+}

@@ -7,7 +7,13 @@ import { backend, errorMessage } from '../native/api'
 // Only open the repository through the native browser, after an explicit click.
 const repository = 'https://github.com/Davi-Mascarenhas/a-margem'
 
-export function CompanionApp({ platform }: { platform: string }) {
+export function CompanionApp({
+  platform,
+  installed = false,
+}: {
+  platform: string
+  installed?: boolean
+}) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   if (platform !== 'linux') return null
@@ -28,16 +34,20 @@ export function CompanionApp({ platform }: { platform: string }) {
     <section className="companion-app" aria-label="À Margem">
       <img src={icon} alt="" width="48" height="48" />
       <div className="companion-app-content">
-        <strong>{tr('Quer fixar notas na área de trabalho?')}</strong>
+        <strong>
+          {installed ? tr('À Margem instalado.') : tr('Quer fixar notas na área de trabalho?')}
+        </strong>
         <p>
           {tr(
             'Conheça o À Margem, um aplicativo independente de notas e lembretes para Linux/GNOME.',
           )}
         </p>
-        <button type="button" disabled={busy} onClick={() => void openRepository()}>
-          {tr('Conhecer o À Margem')}
-          <ExternalLink size={12} aria-hidden="true" />
-        </button>
+        {!installed && (
+          <button type="button" disabled={busy} onClick={() => void openRepository()}>
+            {tr('Conhecer o À Margem')}
+            <ExternalLink size={12} aria-hidden="true" />
+          </button>
+        )}
         {error && <p role="alert">{error}</p>}
       </div>
     </section>

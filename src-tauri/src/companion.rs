@@ -139,7 +139,14 @@ fn status() -> Status {
     }
 }
 #[tauri::command]
-pub async fn companion_status() -> AppResult<Status> {
+pub async fn companion_status(app: tauri::AppHandle) -> AppResult<Status> {
+    #[cfg(target_os = "linux")]
+    {
+        let handle = app.clone();
+        let _ = app.run_on_main_thread(move || start_monitor(&handle));
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = app;
     crate::blocking(|| Ok(status())).await
 }
 #[tauri::command]
@@ -388,6 +395,9 @@ pub async fn send_to_amargem(text: String, title: String, format: String) -> App
 pub fn start_monitor(app: &tauri::AppHandle) {
     use gio::prelude::*;
     use tauri::Emitter;
+    if MONITOR.with(|slot| slot.borrow().is_some()) {
+        return;
+    }
     let path = sync_path();
     let folder = path.parent().unwrap();
     if !folder.exists() && detected().is_none() {

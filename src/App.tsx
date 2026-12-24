@@ -28,12 +28,22 @@ import {
   Focus,
   Check,
 } from 'lucide-react'
-import { createNote, countText, moveItem, updateNote, noteTitle } from './core/notes'
+import {
+  createNote,
+  countText,
+  moveItem,
+  updateNote,
+  noteTitle,
+  hasFormatting,
+  textFromDocument,
+} from './core/notes'
+import { forNote, noteLength, NOTE_LIMIT } from './core/companion'
+import { serializeHtml } from './editor/serialization'
 import { getWritingLayout } from './core/layout'
 import { defaultPreferences, readPreferences } from './core/preferences'
 import { shortcutAction } from './core/shortcuts'
 import type { Note, Preferences, RegisteredDocument, Project } from './core/types'
-import { backend, errorMessage } from './native/api'
+import { backend, errorMessage, errorCode } from './native/api'
 import { useDocuments } from './documents/useDocuments'
 import { useDialog } from './components/useDialog'
 import { open as openNative } from '@tauri-apps/plugin-dialog'
@@ -52,6 +62,8 @@ import { useWindowShape } from './native/useWindowShape'
 import { WindowResize } from './native/WindowResize'
 import { useIncomingFiles } from './native/useIncomingFiles'
 import { useUpdates } from './native/useUpdates'
+import { useCompanionSync } from './native/useCompanionSync'
+import { CompanionOffer, type CompanionChoice } from './components/CompanionOffer'
 import { Sidebar } from './components/Sidebar'
 import { LibrarySearch } from './components/LibrarySearch'
 import { FindBar } from './components/FindBar'
@@ -139,11 +151,18 @@ export default function App() {
   }
   const [selectionRect, setSelectionRect] = useState<DOMRect | null>(null)
   const [notice, setNotice] = useState('')
+  const [sendError, setSendError] = useState('')
+  const [sendTooLong, setSendTooLong] = useState(false)
+  const [sendingCompanion, setSendingCompanion] = useState(false)
   const editors = useRef(new Map<string, Editor>())
   const edgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const dragged = useRef<string | null>(null)
   const activeNote = notes.find((note) => note.id === activeId) ?? notes[0]
+  useEffect(() => {
+    setSendError('')
+    setSendTooLong(false)
+  }, [activeId])
   const activeEditor = editors.current.get(activeId)
   const onReady = useCallback((id: string, editor: Editor | null) => {
     if (editor) editors.current.set(id, editor)
@@ -207,6 +226,33 @@ export default function App() {
     [preferences.defaultFormat],
   )
   const notify = useCallback((message: string) => setNotice(message), [])
+  const companion = useCompanionSync(
+    platform,
+    preferencesLoaded,
+    preferences,
+    setPreferences,
+    notify,
+  )
+  const offerCompanion =
+    platform === 'linux' &&
+    companion.ready &&
+    companion.status?.available &&
+    !companion.status.syncEnabled &&
+    !preferences.companionOffered
+  const chooseCompanion = async (choice: CompanionChoice) => {
+    if (choice === 'sync') {
+      const imported = await companion.importNow()
+      await companion.setSync(true, imported)
+      if (!Object.keys(imported).length)
+        notify(
+          tr('Nenhuma aparência foi encontrada; a sincronização começou com a aparência atual.'),
+        )
+    } else if (choice === 'import') {
+      const imported = await companion.importNow()
+      if (!Object.keys(imported).length) notify(tr('Nenhuma aparência do À Margem foi encontrada.'))
+    }
+    setPreferences((current) => ({ ...current, companionOffered: true }))
+  }
   const changeZoom = useCallback(
     (zoom: number) => setPreferences((current) => ({ ...current, zoom })),
     [],
@@ -252,7 +298,11 @@ export default function App() {
     [fileOps.openPath],
   )
   useIncomingFiles(
-    preferencesLoaded && preferences.onboardingCompleted && !newsPages.length && !updateInstalling,
+    preferencesLoaded &&
+      preferences.onboardingCompleted &&
+      !newsPages.length &&
+      !offerCompanion &&
+      !updateInstalling,
     openIncoming,
     notify,
   )
@@ -476,6 +526,10 @@ export default function App() {
   const onStats = useCallback((text: string) => setStats(countText(text)), [])
   const onChange = useCallback(
     (id: string) => {
+      if (id === activeId) {
+        setSendError('')
+        setSendTooLong(false)
+      }
       setEditorVersion((value) => value + 1)
       if (editors.current.get(id)?.isEmpty && id === activeId) setImmersive(false)
       setNotes((current) =>
@@ -682,6 +736,85 @@ export default function App() {
     !librarySearch &&
     link === null,
   )
+  const sendToCompanion = async () => {
+    if (
+      sendingCompanion ||
+      !activeEditor ||
+      !companion.status?.available ||
+      !companion.status.syncEnabled
+    )
+      return
+    const json = activeEditor.getJSON()
+    const formatted = hasFormatting(json)
+    const images = formatted && /<img\b/i.test(activeEditor.getHTML())
+    let content: string
+    if (formatted) {
+      const container = document.createElement('div')
+      container.innerHTML = activeEditor.getHTML()
+      for (const image of container.querySelectorAll('img'))
+        image.replaceWith(document.createTextNode(image.getAttribute('alt') ?? ''))
+      content = serializeHtml(container.innerHTML).content
+    } else content = textFromDocument(json)
+    const text = forNote(content)
+    const count = noteLength(text)
+    if (!text.trim()) {
+      setSendError(tr('A nota está vazia.'))
+      return
+    }
+    if (count > NOTE_LIMIT) {
+      setSendTooLong(true)
+      setSendError(
+        tr('Este texto tem {count} caracteres. Uma nota do À Margem recebe até 1.200.', {
+          count: count.toLocaleString(language),
+        }),
+      )
+      return
+    }
+    setSendError('')
+    setSendTooLong(false)
+    setSendingCompanion(true)
+    try {
+      const title =
+        activeNote.titleIsDefault && !activeNote.path
+          ? ''
+          : activeNote.title.replace(/\.(md|markdown|txt)$/i, '')
+      await backend.sendToAmargem(text, title, formatted ? 'md' : 'txt')
+      notify(
+        tr(
+          images
+            ? 'Enviada ao À Margem. As imagens ficaram no Entrelinhas.'
+            : 'Enviada ao À Margem.',
+        ),
+      )
+    } catch (error) {
+      const code = errorCode(error)
+      setSendTooLong(code === 'too_long')
+      setSendError(
+        tr(
+          code === 'timeout'
+            ? 'Não foi possível confirmar o envio ao À Margem.'
+            : code === 'too_long'
+              ? 'Uma nota do À Margem recebe até 1.200 caracteres.'
+              : code === 'invalid'
+                ? 'Não foi possível enviar este texto.'
+                : 'Não foi possível enviar ao À Margem.',
+        ),
+      )
+    } finally {
+      setSendingCompanion(false)
+    }
+  }
+  const companionButton = () => (
+    <IconButton
+      className={`companion-send ${sendTooLong ? 'too-long' : ''}`}
+      label={tr('Enviar para o À Margem')}
+      title={tr('À Margem')}
+      disabled={sendingCompanion}
+      onClick={() => void sendToCompanion()}
+    >
+      <span className="companion-symbolic" aria-hidden="true" />
+    </IconButton>
+  )
   const formattingVisible =
     (!immersive || !preferences.zenHideFormatting) && (toolbar || selectionToolsVisible)
   const tabsVisible = notes.length > 1
@@ -853,6 +986,10 @@ export default function App() {
             >
               <Plus size={16} />
             </IconButton>
+            {platform === 'linux' &&
+              companion.status?.available &&
+              companion.status.syncEnabled &&
+              companionButton()}
           </div>
         )}
         <div className="document-area">
@@ -983,14 +1120,20 @@ export default function App() {
             </div>
             <div className="document-actions">
               {!tabsVisible && (
-                <IconButton
-                  label={tr('Nova guia ({0})', {
-                    0: newTabShortcut,
-                  })}
-                  onClick={() => newNote()}
-                >
-                  <Plus size={16} />
-                </IconButton>
+                <>
+                  <IconButton
+                    label={tr('Nova guia ({0})', {
+                      0: newTabShortcut,
+                    })}
+                    onClick={() => newNote()}
+                  >
+                    <Plus size={16} />
+                  </IconButton>
+                  {platform === 'linux' &&
+                    companion.status?.available &&
+                    companion.status.syncEnabled &&
+                    companionButton()}
+                </>
               )}
               <ProjectAssignment
                 projects={projects}
@@ -1169,6 +1312,17 @@ export default function App() {
       </div>
       {preferencesLoaded && !preferences.onboardingCompleted && (
         <WelcomeTheme
+          companionStep={!!offerCompanion}
+          onCompanionChoice={async (choice) => {
+            await chooseCompanion(choice)
+            setPreferences((current) => ({
+              ...current,
+              onboardingCompleted: true,
+              lastSeenRelease: version,
+              themeChosen: true,
+              languageChosen: true,
+            }))
+          }}
           theme={preferences.theme}
           language={preferences.language}
           chooseLanguage={platform !== 'windows'}
@@ -1211,12 +1365,25 @@ export default function App() {
           }}
         />
       )}
+      {offerCompanion && preferences.onboardingCompleted && newsPages.length === 0 && !settings && (
+        <Modal title={tr('À Margem')} onClose={() => void chooseCompanion('separate')}>
+          <CompanionOffer onChoose={chooseCompanion} />
+        </Modal>
+      )}
       {librarySearch && (
         <LibrarySearch onClose={() => setLibrarySearch(false)} onOpen={fileOps.openPath} />
       )}
       {settings && (
         <Settings
           platform={platform}
+          companionStatus={companion.status}
+          onCompanionRefresh={companion.refresh}
+          onCompanionSync={(enabled) => companion.setSync(enabled)}
+          onCompanionImport={async () => {
+            const imported = await companion.importNow()
+            if (!Object.keys(imported).length)
+              notify(tr('Nenhuma aparência do À Margem foi encontrada.'))
+          }}
           updates={updates}
           initialSection={settingsStart}
           returnToNews={newsSuspended}
@@ -1298,6 +1465,11 @@ export default function App() {
       {dialog.element}
       <WindowResize onError={notify} />
       <TooltipLayer />
+      {sendError && (
+        <div className="companion-alert" role="alert">
+          {sendError}
+        </div>
+      )}
       {notice && (
         <div className="toast" role="status" aria-live="polite" aria-atomic="true">
           {tr(notice)}

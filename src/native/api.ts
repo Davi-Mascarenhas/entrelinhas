@@ -21,6 +21,13 @@ export interface DefaultAppStatus {
   text: boolean
   requiresSettings: boolean
 }
+export interface CompanionStatus {
+  available: boolean
+  installedVersion: string | null
+  state: 'absent' | 'ok' | 'invalid' | 'newer'
+  syncEnabled: boolean
+  fields: Record<string, unknown>
+}
 export interface UpdateInfo {
   version: string
   notes: string
@@ -44,6 +51,12 @@ export function native<T>(command: string, args?: Record<string, unknown>): Prom
 }
 export const backend = {
   openLink: (href: string) => native<void>('open_link', { href }),
+  companionStatus: () => native<CompanionStatus>('companion_status'),
+  companionImport: () => native<Record<string, unknown>>('companion_import'),
+  companionUpdate: (changes: Record<string, unknown>, replaceInvalid = false) =>
+    native<CompanionStatus>('companion_update', { changes, replaceInvalid }),
+  sendToAmargem: (text: string, title: string, format: 'md' | 'txt') =>
+    native<void>('send_to_amargem', { text, title, format }),
   languageBootstrap: () =>
     native<{ platform: string; installerLanguage: Language | null }>('language_bootstrap'),
   checkUpdate: () => native<UpdateInfo | null>('check_update'),

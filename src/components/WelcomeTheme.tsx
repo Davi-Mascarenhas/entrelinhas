@@ -6,6 +6,7 @@ import { ThemeChoices } from './ThemeChoices'
 import { LanguageChoices } from './LanguageChoices'
 import { tr, type Language } from '../i18n'
 import { Modal } from './ui'
+import { CompanionOffer, type CompanionChoice } from './CompanionOffer'
 export function WelcomeTheme({
   theme,
   language = 'pt-BR',
@@ -13,6 +14,8 @@ export function WelcomeTheme({
   onLanguageChange = () => {},
   onThemeChange,
   onComplete,
+  companionStep = false,
+  onCompanionChoice = async () => {},
 }: {
   theme: Theme
   language?: Language
@@ -20,6 +23,8 @@ export function WelcomeTheme({
   onLanguageChange?: (language: Language) => void
   onThemeChange: (theme: Theme) => void
   onComplete: () => void
+  companionStep?: boolean
+  onCompanionChoice?: (choice: CompanionChoice) => Promise<void>
 }) {
   const [step, setStep] = useState(0)
   const page = step - (chooseLanguage ? 1 : 0)
@@ -28,6 +33,7 @@ export function WelcomeTheme({
     tr('Boas-vindas'),
     tr('Seu tema'),
     tr('Seus arquivos'),
+    ...(companionStep ? [tr('À Margem')] : []),
   ]
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -95,13 +101,14 @@ export function WelcomeTheme({
             </p>
           </>
         )}
+        {page === 3 && <CompanionOffer onChoose={onCompanionChoice} />}
         {page === 2 && (
           <>
             <h3 ref={heading} tabIndex={-1}>
               {tr('Suas ideias, a um clique.')}
             </h3>
             <p className="muted">{tr('Quer abrir seus documentos aqui por padrão?')}</p>
-            <DefaultAppControl onComplete={onComplete} />
+            <DefaultAppControl onComplete={companionStep ? () => setStep(step + 1) : onComplete} />
             <p className="welcome-footnote">
               {tr('A escolha é sua. Esta opção também fica em Configurações → Arquivos.')}
             </p>
@@ -133,11 +140,11 @@ export function WelcomeTheme({
             >
               {tr('Continuar')}
             </button>
-          ) : (
-            <button type="button" onClick={onComplete}>
+          ) : page === 2 ? (
+            <button type="button" onClick={companionStep ? () => setStep(step + 1) : onComplete}>
               {tr('Agora não')}
             </button>
-          )}
+          ) : null}
         </div>
       </footer>
     </Modal>

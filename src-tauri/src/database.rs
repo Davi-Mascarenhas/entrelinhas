@@ -74,6 +74,7 @@ pub fn preferences(path: &Path, value: serde_json::Value) -> AppResult<()> {
         "theme",
         "themeChosen",
         "onboardingCompleted",
+        "companionOffered",
         "lastSeenRelease",
         "cursor",
         "autoImmersive",

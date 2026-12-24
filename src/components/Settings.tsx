@@ -1,5 +1,5 @@
 import { version } from '../../package.json'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Paintbrush,
   Type,
@@ -10,10 +10,12 @@ import {
   Info,
   Languages,
   PanelBottom,
+  StickyNote,
 } from 'lucide-react'
 import { ThemeChoices } from './ThemeChoices'
 import { AppIcon } from './AppIcon'
 import { CompanionApp } from './CompanionApp'
+import type { CompanionStatus } from '../native/api'
 import { DefaultAppControl } from './DefaultAppControl'
 import { UpdateControl } from './UpdateControl'
 import type { UpdatesController } from '../native/useUpdates'
@@ -65,6 +67,7 @@ const sections = [
     label: 'Sobre',
     icon: Info,
   },
+  { id: 'companion', label: 'À Margem', icon: StickyNote },
 ]
 export function Settings({
   preferences: p,
@@ -75,6 +78,10 @@ export function Settings({
   onWhatsNew,
   initialSection = 'appearance',
   returnToNews = false,
+  companionStatus = null,
+  onCompanionRefresh = async () => {},
+  onCompanionSync = async () => {},
+  onCompanionImport = async () => {},
 }: {
   preferences: Preferences
   platform: string
@@ -84,9 +91,29 @@ export function Settings({
   onWhatsNew: () => void
   initialSection?: string
   returnToNews?: boolean
+  companionStatus?: CompanionStatus | null
+  onCompanionRefresh?: () => Promise<void>
+  onCompanionSync?: (enabled: boolean) => Promise<void>
+  onCompanionImport?: () => Promise<void>
 }) {
   const [section, setSection] = useState(initialSection),
     [capturing, setCapturing] = useState<ShortcutAction | null>(null)
+  const [companionBusy, setCompanionBusy] = useState(false)
+  const [companionError, setCompanionError] = useState('')
+  useEffect(() => {
+    if (platform === 'linux') void onCompanionRefresh()
+  }, [platform, onCompanionRefresh])
+  const companionAction = async (action: () => Promise<void>) => {
+    setCompanionBusy(true)
+    setCompanionError('')
+    try {
+      await action()
+    } catch {
+      setCompanionError(tr('Não foi possível atualizar a integração.'))
+    } finally {
+      setCompanionBusy(false)
+    }
+  }
   const toggle = (
     key:
       'autoImmersive' | 'askBeforeDiscard' | 'spellcheck' | 'selectionTools' | 'zenHideFormatting',
@@ -115,19 +142,71 @@ export function Settings({
     <Modal title={tr('Configurações')} onClose={onClose} wide returnToNews={returnToNews}>
       <div className="settings-layout">
         <nav className="settings-nav" aria-label={tr('Categorias de configurações')}>
-          {sections.map((item) => (
-            <button
-              key={item.id}
-              data-section={item.id}
-              className={section === item.id ? 'selected' : ''}
-              onClick={() => setSection(item.id)}
-            >
-              <item.icon size={16} />
-              {tr(item.label)}
-            </button>
-          ))}
+          {sections
+            .filter((item) => item.id !== 'companion' || platform === 'linux')
+            .map((item) => (
+              <button
+                key={item.id}
+                data-section={item.id}
+                className={section === item.id ? 'selected' : ''}
+                onClick={() => setSection(item.id)}
+              >
+                <item.icon size={16} />
+                {tr(item.label)}
+              </button>
+            ))}
         </nav>
         <div className="settings-content">
+          {section === 'companion' && platform === 'linux' && (
+            <div className="companion-settings">
+              <h3>{tr('À Margem')}</h3>
+              <p className="muted">
+                {tr(
+                  'Compartilhe tema, fonte, tamanho e cursor entre os dois aplicativos. Ligar ou desligar vale nos dois.',
+                )}
+              </p>
+              <p>
+                {companionStatus?.available
+                  ? tr('À Margem instalado.')
+                  : tr('À Margem não encontrado ou precisa da versão 0.2.0 ou mais nova.')}
+              </p>
+              {companionStatus?.state === 'newer' && (
+                <p role="alert">{tr('O arquivo de sincronização é de uma versão mais nova.')}</p>
+              )}
+              {companionStatus?.state === 'invalid' && (
+                <p role="alert">
+                  {tr('O arquivo de sincronização é inválido; sua aparência atual foi preservada.')}
+                </p>
+              )}
+              <label className="setting-row">
+                <span>
+                  <strong>{tr('Sincronizar aparência')}</strong>
+                  <small>{tr('Desligar mantém a aparência atual de cada aplicativo.')}</small>
+                </span>
+                <input
+                  className="switch"
+                  type="checkbox"
+                  checked={!!companionStatus?.syncEnabled}
+                  disabled={
+                    !companionStatus?.available ||
+                    companionBusy ||
+                    companionStatus?.state === 'newer'
+                  }
+                  onChange={(event) =>
+                    void companionAction(() => onCompanionSync(event.target.checked))
+                  }
+                />
+              </label>
+              <button
+                type="button"
+                disabled={!companionStatus?.available || companionBusy}
+                onClick={() => void companionAction(onCompanionImport)}
+              >
+                {tr('Importar aparência agora')}
+              </button>
+              {companionError && <p role="alert">{companionError}</p>}
+            </div>
+          )}
           {section === 'appearance' && (
             <>
               <h3>{tr('Seu espaço, sua luz.')}</h3>
@@ -581,7 +660,7 @@ export function Settings({
               </p>
               <p className="small muted">{tr('Por Davi Mascarenhas · Licença MIT')}</p>
               <UpdateControl updates={updates} onWhatsNew={onWhatsNew} />
-              <CompanionApp platform={platform} />
+              <CompanionApp platform={platform} installed={!!companionStatus?.available} />
             </div>
           )}
         </div>

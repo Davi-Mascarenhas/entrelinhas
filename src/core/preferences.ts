@@ -9,6 +9,7 @@ export const defaultPreferences: Preferences = {
   theme: 'light',
   themeChosen: false,
   onboardingCompleted: false,
+  companionOffered: false,
   lastSeenRelease: '',
   cursor: 'block',
   autoImmersive: true,
@@ -83,6 +84,7 @@ export function readPreferences(value: unknown): Preferences {
     result.lineHeight = defaultPreferences.lineHeight
   for (const key of [
     'themeChosen',
+    'companionOffered',
     'autoImmersive',
     'askBeforeDiscard',
     'sidebarVisible',
