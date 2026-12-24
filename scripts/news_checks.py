@@ -5,7 +5,7 @@ import time
 
 def exercise(app, output, wait, passed):
     version = app.ipc('plugin:app|version')
-    if version == '2.4.12-rc.1':
+    if version in ('2.4.12-rc.1', '2.4.12'):
         from companion_checks import exercise as check_companion
         return check_companion(app, output, wait, passed)
     if version in ('2.4.11-rc.1', '2.4.11'):

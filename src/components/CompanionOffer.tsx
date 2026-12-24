@@ -26,7 +26,7 @@ export function CompanionOffer({
   return (
     <div className="companion-offer">
       <img className="offer-icon" src={icon} alt="" width="48" height="48" />
-      <h3>{tr('Traga sua aparência do À Margem.')}</h3>
+      <h3>{tr('Usar a mesma aparência?')}</h3>
       <p>
         {tr(
           'Você pode usar o mesmo tema, fonte, tamanho e cursor nos dois aplicativos. A sincronização fica no seu computador.',

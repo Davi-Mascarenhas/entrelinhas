@@ -299,7 +299,7 @@ def main():
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    if args.batch == 'news' and json.loads((root / 'package.json').read_text())['version'] == '2.4.12-rc.1':
+    if args.batch == 'news' and json.loads((root / 'package.json').read_text())['version'] in ('2.4.12-rc.1', '2.4.12'):
         args.batch = 'companion'
     if args.batch == 'companion':
         # O À Margem usa o barramento para encaminhar notas e para encerrar.
@@ -922,7 +922,7 @@ def main():
             (output.parent / 'desktop-results.json').write_text(json.dumps({'passed': len(results), 'checks': results, 'engine': 'Tauri 2 / WebKitGTK', 'platform': 'Ubuntu 26.10 / Wayland', 'gtkBackend': os.environ.get('GDK_BACKEND', 'auto'), 'version': native_version, 'binary': args.binary, 'sha256': hashlib.sha256((root / args.binary).read_bytes()).hexdigest(), 'developmentServer': development_server, 'fileChooser': provider}, ensure_ascii=False, indent=2))
             print(f'\n{len(results)} verificações desktop passaram.', flush=True)
         finally:
-            if args.batch == 'companion':
+            if args.batch == 'companion' and json.loads((root / 'package.json').read_text())['version'] == '2.4.12-rc.1':
                 try: subprocess.run(['a-margem','--quit'],env=environment,timeout=5,check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 except (OSError,subprocess.TimeoutExpired): pass
             app.stop()

@@ -1,4 +1,4 @@
-name: Capture 2.4.12-rc.1 integration
+name: Entrelinhas Linux integration
 on:
   workflow_dispatch:
 permissions:
@@ -40,15 +40,19 @@ jobs:
             ~/.cargo/git
             src-tauri/target
           key: linux-integration-${{ hashFiles('src-tauri/Cargo.lock') }}
-          restore-keys: linux-stable-
+          restore-keys: |
+            linux-integration-
+            linux-stable-
       - name: Build and exercise the isolated integration
         run: |
           set -euo pipefail
           a-margem --version
           npm run package
+          version=$(node -p "require('./package.json').version")
+          echo "PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
           python3 scripts/prepare-deb-preview.py
           mkdir -p artifacts/companion-capture/extracted
-          dpkg-deb -x src-tauri/target/release/bundle/deb/Entrelinhas_2.4.12-rc.1_amd64.deb artifacts/companion-capture/extracted
+          dpkg-deb -x src-tauri/target/release/bundle/deb/Entrelinhas_${version}_amd64.deb artifacts/companion-capture/extracted
           xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & python3 scripts/test-desktop-direct.py --batch companion --binary artifacts/companion-capture/extracted/usr/bin/entrelinhas --screenshots artifacts/companion-capture/screenshots'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -62,5 +66,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: entrelinhas-linux-amd64
-          path: src-tauri/target/release/bundle/deb/Entrelinhas_2.4.12-rc.1_amd64.deb
+          path: src-tauri/target/release/bundle/deb/Entrelinhas_${{ env.PACKAGE_VERSION }}_amd64.deb
           if-no-files-found: error

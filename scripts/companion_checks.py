@@ -7,6 +7,9 @@ import time
 
 
 def exercise(app, output, wait, passed):
+    if app.ipc('plugin:app|version') == '2.4.12':
+        from companion_stable_checks import exercise as stable
+        return stable(app, output, wait, passed)
     assert app.ipc('plugin:app|version') == '2.4.12-rc.1'
     if app.ipc('language_bootstrap')['platform'] != 'linux':
         return windows_exercise(app, output, wait, passed)
