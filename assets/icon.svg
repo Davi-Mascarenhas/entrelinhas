@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
   <title>Entrelinhas</title>
   <!-- Two warm paper sheets and a golden pencil: the selected option 8. -->
-  <rect x="12" y="10" width="82" height="98" rx="11" fill="#fbf4e5" stroke="#e8e0d1" stroke-width="1"/>
+  <rect x="12" y="10" width="82" height="98" rx="11" fill="#fbf4e5" stroke="#777d68" stroke-width="1.6"/>
   <rect x="22" y="22" width="88" height="99" rx="12" fill="#b9bda4"/>
   <rect x="24" y="23" width="86" height="97" rx="11" fill="#f9f0e0" stroke="#777d68" stroke-width="1.6"/>
   <g stroke="#666c59" stroke-width="4.1" stroke-linecap="round">
