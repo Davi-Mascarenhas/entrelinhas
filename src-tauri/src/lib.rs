@@ -219,7 +219,7 @@ pub fn run() {
             }
 
             #[cfg(target_os = "linux")]
-            companion::start_monitor(&app.handle());
+            companion::start_monitor(app.handle());
             let data = app.path().app_data_dir()?;
             app.manage(AppState {
                 database: data.join("library.sqlite3"),

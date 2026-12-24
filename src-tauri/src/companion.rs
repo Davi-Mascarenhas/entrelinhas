@@ -2,13 +2,22 @@
 use crate::models::{AppError, AppResult};
 use serde::Serialize;
 use serde_json::{Map, Value};
-use std::fs::{self, File, OpenOptions};
-use std::io::{Read, Write};
+#[cfg(target_os = "linux")]
+use std::fs::OpenOptions;
+use std::fs::{self, File};
+use std::io::Read;
+#[cfg(target_os = "linux")]
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+#[cfg(target_os = "linux")]
+use std::process::Stdio;
+#[cfg(target_os = "linux")]
 use std::time::{Duration, Instant};
 
+#[cfg(target_os = "linux")]
 const ID: &str = "io.github.bitdevy.entrelinhas";
+#[cfg(target_os = "linux")]
 const LIMIT: usize = 1200;
 
 fn config_home() -> PathBuf {
@@ -243,7 +252,7 @@ fn write_at(
         }
         std::thread::sleep(Duration::from_millis(20));
     }
-    let (state, mut document) = read_file(&path);
+    let (state, mut document) = read_file(path);
     if state == "newer" {
         return Err(AppError::new(
             "newer",
@@ -257,14 +266,14 @@ fn write_at(
                 "O arquivo de sincronização é inválido.",
             ));
         }
-        fs::rename(&path, folder.join("sync.json.invalido"))?;
+        fs::rename(path, folder.join("sync.json.invalido"))?;
     }
     let previous = document.clone();
     document.insert("version".into(), Value::from(1));
     for (key, value) in changes {
-        if key == "syncEnabled" && value.is_boolean() {
-            document.insert(key, value);
-        } else if fields(&Map::from_iter([(key.clone(), value.clone())])).contains_key(&key) {
+        if (key == "syncEnabled" && value.is_boolean())
+            || fields(&Map::from_iter([(key.clone(), value.clone())])).contains_key(&key)
+        {
             document.insert(key, value);
         }
     }
@@ -290,7 +299,7 @@ fn write_at(
         )?;
         temp.write_all(b"\n")?;
         temp.as_file().sync_all()?;
-        temp.persist(&path)
+        temp.persist(path)
             .map_err(|e| AppError::new("io", e.to_string()))?;
     }
     drop(lock);
@@ -316,6 +325,7 @@ pub async fn companion_update(
         ))
     }
 }
+#[cfg(target_os = "linux")]
 fn normalized(text: &str) -> String {
     text.replace('\0', "")
         .replace("\r\n", "\n")
