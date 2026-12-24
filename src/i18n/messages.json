@@ -5876,5 +5876,49 @@
     "Abre la configuración de À Margem para ver el estado de la sincronización.",
     "Abre los ajustes de À Margem para ver el estado de la sincronización.",
     "在 À Margem 的設定中查看同步狀態。"
+  ],
+  [
+    "Entrelinhas e À Margem, lado a lado.",
+    "Entrelinhas and À Margem, side by side.",
+    "Entrelinhas と À Margem を並べて。",
+    "Entrelinhas 与 À Margem 并肩协作。",
+    "Entrelinhas und À Margem, Seite an Seite.",
+    "Entrelinhas e À Margem, lado a lado.",
+    "Entrelinhas y À Margem, juntos.",
+    "Entrelinhas y À Margem, juntos.",
+    "Entrelinhas 與 À Margem 並肩合作。"
+  ],
+  [
+    "Compartilhe a aparência entre os dois aplicativos e envie o texto da guia atual para uma nota, sem fechar seu documento.",
+    "Share the appearance between both apps and send the current tab’s text to a note without closing your document.",
+    "両方のアプリで外観を共有し、文書を閉じずに現在のタブのテキストをメモに送れます。",
+    "在两个应用间共享外观，并将当前标签页的文本发送到便签，无需关闭文档。",
+    "Teilen Sie das Erscheinungsbild beider Apps und senden Sie den Text des aktuellen Tabs an eine Notiz, ohne Ihr Dokument zu schließen.",
+    "Partilhe a aparência entre as duas aplicações e envie o texto do separador atual para uma nota, sem fechar o documento.",
+    "Comparte la apariencia entre ambas aplicaciones y envía el texto de la pestaña actual a una nota sin cerrar el documento.",
+    "Comparte la apariencia entre ambas aplicaciones y envía el texto de la pestaña actual a una nota sin cerrar el documento.",
+    "在兩個應用程式間共用外觀，並將目前分頁的文字傳送到便箋，無須關閉文件。"
+  ],
+  [
+    "Navegação que acompanha seu ritmo.",
+    "Navigation that follows your rhythm.",
+    "あなたのペースに合わせたナビゲーション。",
+    "随你的节奏切换导航。",
+    "Navigation in Ihrem Rhythmus.",
+    "Navegação que acompanha o seu ritmo.",
+    "Navegación a tu ritmo.",
+    "Navegación a tu ritmo.",
+    "隨你的節奏切換導覽。"
+  ],
+  [
+    "A barra lateral agora desliza ao abrir e fechar, dos dois lados, com o texto já na posição certa.",
+    "The sidebar now slides open and closed from either side, while the text stays in its final position.",
+    "サイドバーは左右どちらからでも滑らかに開閉し、テキストは最初から正しい位置に収まります。",
+    "侧边栏现在可从两侧滑动开合，文字始终保持在最终位置。",
+    "Die Seitenleiste gleitet nun auf beiden Seiten beim Öffnen und Schließen, während der Text bereits an der richtigen Stelle bleibt.",
+    "A barra lateral desliza agora ao abrir e fechar, de ambos os lados, com o texto já na posição certa.",
+    "La barra lateral ahora se desliza al abrirse y cerrarse en ambos lados, con el texto ya en su posición final.",
+    "La barra lateral ahora se desliza al abrirse y cerrarse en ambos lados, con el texto ya en su posición final.",
+    "側邊欄現在可從兩側滑動開合，文字始終保持在最終位置。"
   ]
 ]

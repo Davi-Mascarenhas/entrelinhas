@@ -3710,3 +3710,10 @@ body,
   box-shadow: var(--shadow);
   font-size: 12px;
 }
+.news-media img[src='/news/companion-sync-2.4.12-rc.1.png'],
+.news-media img[src='/news/sidebar-slide-2.4.12-rc.1.png'] {
+  box-sizing: border-box;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+}

@@ -79,6 +79,8 @@ class Desktop:
                 self.click('[aria-label="Usar tema Claro"]')
                 self.click('.welcome-actions .primary')
                 self.click('.welcome-actions button:last-child')
+                if self.js('return !!document.querySelector(".companion-offer")'):
+                    self.click('.companion-offer button:last-of-type')
                 wait(lambda: self.ipc('load_library')['preferences'].get('onboardingCompleted'), 'concluir apresentação')
 
     def call(self, path, value=None, method=None, read_only=False):
@@ -291,7 +293,7 @@ def native_chooser(data_home, filename=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression','themes','rc3','stable','news'], default='all')
+    parser.add_argument('--batch', choices=['all','core','language','features','image-list-zen','window-table','regression','themes','rc3','stable','news','companion'], default='all')
     parser.add_argument('--binary', default='src-tauri/target/debug/entrelinhas')
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
@@ -312,6 +314,11 @@ def main():
         (config_home / 'user-dirs.dirs').write_text(f'XDG_DOCUMENTS_DIR="{downloads}"\n', encoding='utf-8')
         port, native_port = free_port(), free_port()
         environment = {**os.environ, 'XDG_DATA_HOME': str(data_home), 'XDG_CONFIG_HOME': str(directory / 'config')}
+        if args.batch == 'companion':
+            bin_dir = directory / 'bin'
+            bin_dir.mkdir()
+            (bin_dir / 'entrelinhas').symlink_to((root / args.binary).resolve())
+            environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
         applications = data_home / 'applications'
         applications.mkdir(parents=True)
         desktop_entry = applications / 'entrelinhas.desktop'
@@ -329,10 +336,10 @@ def main():
             print('OK · ' + name, flush=True)
         try:
             wait(lambda: urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=1).status == 200, 'WebDriver')
-            if args.batch in ('themes','rc3','stable','news'):
-                app.start(choose_theme=args.batch in ('rc3','stable','news'))
+            if args.batch in ('themes','rc3','stable','news','companion'):
+                app.start(choose_theme=args.batch in ('rc3','stable','news','companion'))
                 from importlib import import_module
-                exercise = import_module({'rc3':'rc3_checks','stable':'stable_checks','news':'news_checks'}.get(args.batch,'theme_checks')).exercise
+                exercise = import_module({'rc3':'rc3_checks','stable':'stable_checks','news':'news_checks','companion':'companion_checks'}.get(args.batch,'theme_checks')).exercise
                 exercise(app, output, wait, passed)
                 (output.parent / 'desktop-results.json').write_text(json.dumps({
                     'passed':len(results), 'checks':results, 'batch':args.batch,
@@ -900,6 +907,9 @@ def main():
             (output.parent / 'desktop-results.json').write_text(json.dumps({'passed': len(results), 'checks': results, 'engine': 'Tauri 2 / WebKitGTK', 'platform': 'Ubuntu 26.10 / Wayland', 'gtkBackend': os.environ.get('GDK_BACKEND', 'auto'), 'version': native_version, 'binary': args.binary, 'sha256': hashlib.sha256((root / args.binary).read_bytes()).hexdigest(), 'developmentServer': development_server, 'fileChooser': provider}, ensure_ascii=False, indent=2))
             print(f'\n{len(results)} verificações desktop passaram.', flush=True)
         finally:
+            if args.batch == 'companion':
+                try: subprocess.run(['a-margem','--quit'],env=environment,timeout=5,check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                except (OSError,subprocess.TimeoutExpired): pass
             app.stop()
             process.terminate()
             try: process.wait(timeout=5)

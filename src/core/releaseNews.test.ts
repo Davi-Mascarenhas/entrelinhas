@@ -134,3 +134,10 @@ it('mostra a nova identidade em todas as plataformas e o À Margem exclusivament
   expect(stable.map((page) => page.description).join(' ')).not.toMatch(/prévia|\bRC\b|beta/)
   expect(releaseNewsFor('2.4.11', preview, false, 'windows')).toHaveLength(1)
 })
+it('separa a integração Linux da animação comum na 2.4.12-rc.1', () => {
+  expect(releaseNewsFor('2.4.12-rc.1', '', true, 'linux')).toHaveLength(2)
+  expect(releaseNewsFor('2.4.12-rc.1', '', true, 'windows')).toHaveLength(1)
+  expect(releaseNewsFor('2.4.12-rc.1', '', true, 'windows')[0].title).toBe(
+    'Navegação que acompanha seu ritmo.',
+  )
+})

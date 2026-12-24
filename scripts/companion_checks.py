@@ -1,0 +1,97 @@
+"""Fluxos reais e focados da integração local e da barra lateral."""
+import time
+
+
+def exercise(app, output, wait, passed):
+    assert app.ipc('plugin:app|version') == '2.4.12-rc.1'
+    if app.ipc('language_bootstrap')['platform'] != 'linux':
+        return windows_exercise(app, output, wait, passed)
+    status = app.ipc('companion_status')
+    assert status['available'] and status['installedVersion'] >= '0.2.0', status
+    assert not status['syncEnabled']
+    assert app.ipc('load_library')['preferences']['companionOffered']
+    assert not app.js('return !!document.querySelector(".companion-send")')
+    passed('oferta inicial aparece uma vez e começar separado não liga a sincronização')
+
+    app.key(',', ctrl=True)
+    wait(lambda: app.js('return !!document.querySelector(".settings-layout")'), 'configurações')
+    app.click('[data-section=companion]')
+    assert app.js('return document.querySelector(".companion-settings").innerText.includes("À Margem instalado")')
+    app.screenshot(output/'companion-settings.png')
+    app.click('.companion-settings input[type=checkbox]')
+    wait(lambda: app.ipc('companion_status')['syncEnabled'], 'sincronizar')
+    app.click('.modal-header button')
+    wait(lambda: app.js('return !!document.querySelector(".companion-send")'), 'botão da nota')
+    app.screenshot(output/'companion-button.png')
+    passed('configurações ligam o arquivo comum e mostram o botão na guia')
+
+    app.editor('editor.commands.setContent("é".repeat(1201));return true')
+    app.click('.companion-send')
+    assert app.js('return document.querySelector(".companion-send").classList.contains("too-long")')
+    assert app.js('return document.querySelector(".companion-alert[role=alert]").innerText.includes("1.201")')
+    app.screenshot(output/'companion-limit.png')
+    app.editor('editor.commands.setContent("é".repeat(1200));return true')
+    wait(lambda: not app.js('return document.querySelector(".companion-send").classList.contains("too-long")'), 'limpar limite ao editar')
+    app.click('.companion-send')
+    wait(lambda: app.js('return !!document.querySelector(".toast") && document.querySelector(".toast").innerText.includes("Enviada")'), 'enviar 1.200 caracteres')
+    assert app.editor('return editor.getText().length') == 1200
+    assert app.js('return document.querySelectorAll(".tiptap").length') == 1
+    passed('1.201 não envia; 1.200 envia sem fechar nem salvar a guia')
+
+    app.click('[aria-label="Mostrar navegação"]')
+    wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir barra')
+    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).transitionDuration.includes("0.24s")')
+    app.screenshot(output/'companion-sidebar-open.png')
+    app.click('[aria-label="Ocultar navegação"]')
+    wait(lambda: app.js('return document.querySelector(".app").classList.contains("sidebar-hidden")'), 'fechar barra')
+    time.sleep(.3)
+    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden'
+    app.screenshot(output/'companion-sidebar-closed.png')
+    passed('barra lateral desliza e termina oculta sem mover a coluna de escrita')
+
+    preferences=app.ipc('load_library')['preferences']
+    preferences['lastSeenRelease']='2.4.11'
+    app.ipc('save_preferences',preferences=preferences)
+    app.click('[aria-label="Fechar aplicativo"]')
+    time.sleep(.2); app.stop(); app.start()
+    wait(lambda: app.js('return !!document.querySelector(".whats-new")'), 'novidades da prévia')
+    assert app.js('return document.querySelector(".news-eyebrow").textContent') == 'Etapa 1 de 2'
+    app.screenshot(output/'companion-news-1.png')
+    app.click('[data-news-next]')
+    app.screenshot(output/'companion-news-2.png')
+    app.click('[data-news-next]')
+    app.key(',',ctrl=True)
+    app.click('[data-section=about]')
+    app.click('[data-news-reopen]')
+    assert app.js('return document.querySelector(".news-eyebrow").textContent') == 'Etapa 1 de 2'
+    passed('novidades próprias abrem após atualizar e reabrem em Sobre')
+
+
+def windows_exercise(app, output, wait, passed):
+    assert not app.ipc('companion_status')['available']
+    assert not app.js('return !!document.querySelector(".companion-send")')
+    app.key(',', ctrl=True)
+    assert not app.js('return !!document.querySelector("[data-section=companion]")')
+    app.click('.modal-header button')
+    passed('Windows não mostra integração nem botão do À Margem')
+    app.click('[aria-label="Mostrar navegação"]')
+    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).transitionDuration.includes("0.24s")')
+    app.screenshot(output/'sidebar-open.png')
+    app.click('[aria-label="Ocultar navegação"]')
+    time.sleep(.3)
+    assert app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden'
+    passed('barra lateral anima dos dois lados e termina fora do teclado')
+    preferences=app.ipc('load_library')['preferences']
+    preferences['lastSeenRelease']='2.4.11'
+    app.ipc('save_preferences',preferences=preferences)
+    app.click('[aria-label="Fechar aplicativo"]')
+    time.sleep(.2);app.stop();app.start()
+    wait(lambda: app.js('return !!document.querySelector(".whats-new")'), 'novidades Windows')
+    assert app.js('return document.querySelector(".news-eyebrow").textContent') == 'Etapa 1 de 1'
+    app.screenshot(output/'companion-news-1.png')
+    app.click('[data-news-next]')
+    app.key(',',ctrl=True)
+    app.click('[data-section=about]')
+    app.click('[data-news-reopen]')
+    assert app.js('return document.querySelector(".news-eyebrow").textContent') == 'Etapa 1 de 1'
+    passed('Windows mostra somente a animação nas novidades da prévia')

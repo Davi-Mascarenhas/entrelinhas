@@ -230,6 +230,28 @@ export const previewCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.12-rc.1',
+    pages: [
+      {
+        platform: 'linux',
+        title: 'Entrelinhas e À Margem, lado a lado.',
+        description:
+          'Compartilhe a aparência entre os dois aplicativos e envie o texto da guia atual para uma nota, sem fechar seu documento.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/companion-sync-2.4.12-rc.1.png',
+      },
+      {
+        title: 'Navegação que acompanha seu ritmo.',
+        description:
+          'A barra lateral agora desliza ao abrir e fechar, dos dois lados, com o texto já na posição certa.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/sidebar-slide-2.4.12-rc.1.png',
+      },
+    ],
+  },
 ] as const
 
 export function compareReleaseVersions(left: string, right: string) {
