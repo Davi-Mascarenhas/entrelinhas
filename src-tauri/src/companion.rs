@@ -67,14 +67,19 @@ fn detected() -> Option<(PathBuf, String)> {
     None
 }
 fn read_file(path: &Path) -> (String, Map<String, Value>) {
-    let Ok(file) = File::open(path) else {
-        return ("absent".into(), Map::new());
+    let file = match File::open(path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return ("absent".into(), Map::new())
+        }
+        Err(_) => return ("invalid".into(), Map::new()),
     };
     let mut bytes = Vec::new();
     if file.take(65537).read_to_end(&mut bytes).is_err() || bytes.len() > 65536 {
         return ("invalid".into(), Map::new());
     }
-    let Ok(Value::Object(document)) = serde_json::from_slice::<Value>(&bytes) else {
+    let content = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes);
+    let Ok(Value::Object(document)) = serde_json::from_slice::<Value>(content) else {
         return ("invalid".into(), Map::new());
     };
     let Some(version) = document.get("version").and_then(Value::as_u64) else {
@@ -208,9 +213,18 @@ fn read_import(path: &Path) -> (String, Map<String, Value>) {
 }
 #[cfg(target_os = "linux")]
 fn write(changes: Map<String, Value>, replace_invalid: bool, version: &str) -> AppResult<Status> {
+    write_at(&sync_path(), changes, replace_invalid, version)?;
+    Ok(status())
+}
+#[cfg(target_os = "linux")]
+fn write_at(
+    path: &Path,
+    changes: Map<String, Value>,
+    replace_invalid: bool,
+    version: &str,
+) -> AppResult<()> {
     use rustix::fs::{flock, FlockOperation};
     use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-    let path = sync_path();
     let folder = path.parent().unwrap();
     fs::create_dir_all(folder)?;
     fs::set_permissions(folder, fs::Permissions::from_mode(0o700))?;
@@ -280,7 +294,7 @@ fn write(changes: Map<String, Value>, replace_invalid: bool, version: &str) -> A
             .map_err(|e| AppError::new("io", e.to_string()))?;
     }
     drop(lock);
-    Ok(status())
+    Ok(())
 }
 #[tauri::command]
 pub async fn companion_update(
@@ -317,6 +331,16 @@ fn send(text: String, title: String, format: String) -> AppResult<()> {
             "À Margem não está disponível.",
         ));
     };
+    send_with(&binary, text, title, format, Duration::from_secs(20))
+}
+#[cfg(target_os = "linux")]
+fn send_with(
+    binary: &Path,
+    text: String,
+    title: String,
+    format: String,
+    timeout: Duration,
+) -> AppResult<()> {
     if format != "md" && format != "txt" {
         return Err(AppError::new("invalid", "Formato desconhecido."));
     }
@@ -365,7 +389,7 @@ fn send(text: String, title: String, format: String) -> AppResult<()> {
                 )),
             };
         }
-        if start.elapsed() >= Duration::from_secs(20) {
+        if start.elapsed() >= timeout {
             let _ = child.kill();
             return Err(AppError::new(
                 "timeout",
@@ -428,3 +452,167 @@ pub fn start_monitor(app: &tauri::AppHandle) {
 }
 #[cfg(target_os = "linux")]
 thread_local! { static MONITOR: std::cell::RefCell<Option<gio::FileMonitor>> = const { std::cell::RefCell::new(None) }; }
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn reads_valid_fields_without_losing_bad_neighbors() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("sync.json");
+        assert_eq!(read_file(&path).0, "absent");
+        for text in ["oops", "[]", "{}", "{\"version\":0}"] {
+            fs::write(&path, text).unwrap();
+            assert_eq!(read_file(&path).0, "invalid");
+        }
+        fs::write(&path, "x".repeat(65537)).unwrap();
+        assert_eq!(read_file(&path).0, "invalid");
+        fs::write(&path, r#"{"version":2,"theme":"dark"}"#).unwrap();
+        assert_eq!(read_file(&path).0, "newer");
+        fs::write(
+            &path,
+            r#"{"version":1,"theme":"sepia","fontFamily":"bad","fontSize":22,"cursor":"thin"}"#,
+        )
+        .unwrap();
+        let (state, doc) = read_file(&path);
+        assert_eq!(state, "ok");
+        let selected = fields(&doc);
+        assert_eq!(selected.get("theme"), Some(&Value::from("sepia")));
+        assert!(!selected.contains_key("fontFamily"));
+        assert_eq!(selected.get("fontSize"), Some(&Value::from(22)));
+    }
+    #[test]
+    fn writes_atomically_and_preserves_unknown_values() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("shared/sync.json");
+        let mut changes = Map::new();
+        changes.insert("syncEnabled".into(), Value::Bool(true));
+        write_at(&path, changes, false, "2.4.12-rc.1").unwrap();
+        assert_eq!(
+            fs::metadata(path.parent().unwrap())
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777,
+            0o700
+        );
+        assert_eq!(
+            fs::metadata(&path).unwrap().permissions().mode() & 0o777,
+            0o600
+        );
+        let mut doc: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        doc["unknown"] = Value::from(73);
+        doc["apps"]["other"] = serde_json::json!({"custom":true});
+        fs::write(&path, serde_json::to_vec(&doc).unwrap()).unwrap();
+        let before = fs::metadata(&path).unwrap().modified().unwrap();
+        write_at(&path, Map::new(), false, "2.4.12-rc.1").unwrap();
+        assert_eq!(before, fs::metadata(&path).unwrap().modified().unwrap());
+        let mut theme = Map::new();
+        theme.insert("theme".into(), Value::from("dark"));
+        write_at(&path, theme, false, "2.4.12-rc.1").unwrap();
+        let doc: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(doc["unknown"], 73);
+        assert_eq!(doc["apps"]["other"]["custom"], true);
+        assert_eq!(doc["apps"][ID]["protocol"], 1);
+        assert_eq!(doc["theme"], "dark");
+    }
+    #[test]
+    fn respects_lock_and_invalid_file() {
+        use rustix::fs::{flock, FlockOperation};
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("sync.json");
+        fs::write(&path, "invalid").unwrap();
+        assert_eq!(
+            write_at(&path, Map::new(), false, "2.4.12")
+                .unwrap_err()
+                .code,
+            "invalid"
+        );
+        assert_eq!(fs::read_to_string(&path).unwrap(), "invalid");
+        let lock = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(root.path().join("sync.lock"))
+            .unwrap();
+        flock(&lock, FlockOperation::LockExclusive).unwrap();
+        assert_eq!(
+            write_at(&path, Map::new(), true, "2.4.12")
+                .unwrap_err()
+                .code,
+            "busy"
+        );
+        drop(lock);
+        write_at(&path, Map::new(), true, "2.4.12").unwrap();
+        assert_eq!(
+            fs::read_to_string(root.path().join("sync.json.invalido")).unwrap(),
+            "invalid"
+        );
+    }
+    #[test]
+    fn sends_exact_arguments_and_maps_exit_codes() {
+        let root = tempfile::tempdir().unwrap();
+        let bin = root.path().join("fake");
+        let args = root.path().join("args");
+        let input = root.path().join("input");
+        for code in [0, 1, 2, 3] {
+            fs::write(
+                &bin,
+                format!(
+                    "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\ncat > '{}'\nexit {code}\n",
+                    args.display(),
+                    input.display()
+                ),
+            )
+            .unwrap();
+            fs::set_permissions(&bin, fs::Permissions::from_mode(0o755)).unwrap();
+            let result = send_with(
+                &bin,
+                "\r\né\r\n".into(),
+                "-Título".into(),
+                "md".into(),
+                Duration::from_secs(1),
+            );
+            assert_eq!(
+                result.err().map(|e| e.code),
+                match code {
+                    0 => None,
+                    1 => Some("failed".into()),
+                    2 => Some("invalid".into()),
+                    _ => Some("too_long".into()),
+                }
+            );
+        }
+        assert_eq!(fs::read_to_string(&input).unwrap(), "é");
+        assert_eq!(
+            fs::read_to_string(&args).unwrap(),
+            "--from-entrelinhas\n-\n--format\nmd\n--title\n-Título\n"
+        );
+        assert_eq!(
+            send_with(
+                &bin,
+                "a".repeat(1201),
+                "".into(),
+                "txt".into(),
+                Duration::from_secs(1)
+            )
+            .unwrap_err()
+            .code,
+            "too_long"
+        );
+        fs::write(&bin, "#!/bin/sh\nsleep 2\n").unwrap();
+        assert_eq!(
+            send_with(
+                &bin,
+                "abc".into(),
+                "".into(),
+                "txt".into(),
+                Duration::from_millis(20)
+            )
+            .unwrap_err()
+            .code,
+            "timeout"
+        );
+    }
+}

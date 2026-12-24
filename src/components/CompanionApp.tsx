@@ -38,9 +38,11 @@ export function CompanionApp({
           {installed ? tr('À Margem instalado.') : tr('Quer fixar notas na área de trabalho?')}
         </strong>
         <p>
-          {tr(
-            'Conheça o À Margem, um aplicativo independente de notas e lembretes para Linux/GNOME.',
-          )}
+          {installed
+            ? tr('Abra as configurações do À Margem para acompanhar a sincronização.')
+            : tr(
+                'Conheça o À Margem, um aplicativo independente de notas e lembretes para Linux/GNOME.',
+              )}
         </p>
         {!installed && (
           <button type="button" disabled={busy} onClick={() => void openRepository()}>
