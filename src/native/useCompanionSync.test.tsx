@@ -45,3 +45,32 @@ it('aplica o arquivo sem eco e publica somente o campo alterado aqui', async () 
     ).toBe(true),
   )
 })
+
+it('mantém a aparência em memória quando o arquivo se torna inválido', async () => {
+  const ok = {
+    available: true,
+    installedVersion: '0.2.3',
+    state: 'ok' as const,
+    syncEnabled: true,
+    fields: { theme: 'sepia' },
+  }
+  vi.spyOn(backend, 'companionStatus')
+    .mockResolvedValueOnce(ok)
+    .mockResolvedValueOnce({ ...ok, state: 'invalid', syncEnabled: false, fields: {} })
+  vi.spyOn(backend, 'companionUpdate').mockResolvedValue(ok)
+  const notify = vi.fn()
+  const { result } = renderHook(() => {
+    const [preferences, setPreferences] = useState<Preferences>({ ...defaultPreferences })
+    return {
+      preferences,
+      sync: useCompanionSync('linux', true, preferences, setPreferences, notify),
+    }
+  })
+  await waitFor(() => expect(result.current.preferences.theme).toBe('sepia'))
+  await act(async () => {
+    await result.current.sync.refresh()
+  })
+  expect(result.current.preferences.theme).toBe('sepia')
+  expect(result.current.sync.status?.state).toBe('invalid')
+  expect(result.current.sync.status?.syncEnabled).toBe(true)
+})
