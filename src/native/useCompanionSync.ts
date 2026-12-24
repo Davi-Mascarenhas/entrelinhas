@@ -42,13 +42,29 @@ export function useCompanionSync(
     if (platform !== 'linux') return
     try {
       const next = await backend.companionStatus()
-      setStatus(next)
-      enabled.current = next.available && next.syncEnabled
       if (next.state === 'newer') {
+        enabled.current = false
+        setStatus(next)
         notify('O arquivo de sincronização é de uma versão mais nova.')
+        setReady(true)
         return
       }
-      if (next.state === 'invalid') return
+      if (next.state === 'invalid') {
+        setStatus((previous) =>
+          previous
+            ? {
+                ...previous,
+                state: 'invalid',
+                available: next.available,
+                installedVersion: next.installedVersion,
+              }
+            : next,
+        )
+        setReady(true)
+        return
+      }
+      setStatus(next)
+      enabled.current = next.available && next.syncEnabled
       if (!enabled.current) {
         known.current = appearance(preferencesRef.current)
         pending.current = {}
