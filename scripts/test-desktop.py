@@ -331,6 +331,7 @@ def main():
         process = subprocess.Popen([driver, '--port', str(port), '--native-port', str(native_port), '--native-driver', native_driver], env=environment, stdout=log, stderr=log)
         app = Desktop(f'http://127.0.0.1:{port}', (root / args.binary).resolve())
         app.config_home = config_home
+        app.test_environment = environment
         results = []
         def passed(name):
             results.append(name)

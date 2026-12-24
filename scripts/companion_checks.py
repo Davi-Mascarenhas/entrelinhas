@@ -1,6 +1,7 @@
 """Fluxos reais e focados da integração local e da barra lateral."""
 import json
 import os
+import subprocess
 import time
 
 
@@ -14,6 +15,13 @@ def exercise(app, output, wait, passed):
     assert app.ipc('load_library')['preferences']['companionOffered']
     assert not app.js('return !!document.querySelector(".companion-send")')
     passed('oferta inicial aparece uma vez e começar separado não liga a sincronização')
+
+    config = app.config_home / 'a-margem/config.json'
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(json.dumps({'theme':'dark','default_font':'mono','default_font_size':15,'cursor':'thin'}))
+    imported=app.ipc('companion_import')
+    assert imported=={'theme':'dark','fontFamily':'mono','fontSize':20,'cursor':'thin'}, imported
+    passed('importação lê somente a configuração do À Margem e converte o tamanho uma vez')
 
     app.key(',', ctrl=True)
     wait(lambda: app.js('return !!document.querySelector(".settings-layout")'), 'configurações')
@@ -57,6 +65,17 @@ def exercise(app, output, wait, passed):
     assert app.editor('return editor.getText().length') == 1200
     assert app.js('return document.querySelectorAll(".tiptap").length') == 1
     passed('1.201 não envia; 1.200 envia sem fechar nem salvar a guia')
+
+    incoming=app.config_home.parent/'Nota longa do À Margem.md'
+    content='Nota longa do À Margem.\n'*100
+    incoming.write_text(content)
+    subprocess.run([str(app.application),str(incoming)],env=app.test_environment,timeout=5,check=True)
+    wait(lambda: app.js('return document.querySelectorAll(".tiptap").length') == 2, 'abrir nota recebida')
+    assert app.editor('return editor.getText().length') > 1200
+    subprocess.run([str(app.application),str(incoming)],env=app.test_environment,timeout=5,check=True)
+    assert app.js('return document.querySelectorAll(".tiptap").length') == 2
+    assert incoming.read_text()==content
+    passed('nota longa recebida abre inteira e o mesmo caminho não duplica a guia')
 
     app.click('[aria-label="Mostrar navegação"]')
     wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir barra')
