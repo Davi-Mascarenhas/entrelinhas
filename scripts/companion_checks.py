@@ -1,6 +1,7 @@
 """Fluxos reais e focados da integração local e da barra lateral."""
 import json
 import os
+from pathlib import Path
 import subprocess
 import time
 
@@ -23,6 +24,17 @@ def exercise(app, output, wait, passed):
     assert imported=={'theme':'dark','fontFamily':'mono','fontSize':20,'cursor':'thin'}, imported
     passed('importação lê somente a configuração do À Margem e converte o tamanho uma vez')
 
+    # A instância GTK real lê comandos do roteiro pela entrada privada do processo.
+    # CLI, preferências, entrega e confirmação continuam usando os caminhos de produção.
+    source = Path(__file__).resolve().parents[1] / 'external/a-margem'
+    peer_env = {**app.test_environment, 'ENTRELINHAS_TEST_CONFIG': str(app.config_home), 'PYTHONPATH': str(source if (source / 'amargem').exists() else Path('/usr/share/a-margem'))}
+    peer = subprocess.Popen(['/usr/bin/python3', str(Path(__file__).with_name('companion_peer.py'))],
+                            env=peer_env, stdin=subprocess.PIPE, text=True)
+    def peer_action(command):
+        peer.stdin.write(command + '\n')
+        peer.stdin.flush()
+    wait(lambda: (app.config_home / 'peer-ready').exists(), 'iniciar o À Margem isolado')
+
     app.key(',', ctrl=True)
     wait(lambda: app.js('return !!document.querySelector(".settings-layout")'), 'configurações')
     app.click('[data-section=companion]')
@@ -41,18 +53,27 @@ def exercise(app, output, wait, passed):
     document = json.loads(shared.read_text())
     assert document['apps']['io.github.bitdevy.entrelinhas']['protocol'] == 1
     document['unknownFromPeer'] = {'keep': True}
-    document['theme'] = 'sepia'
+    initial_theme = document['theme']
     staged = shared.with_suffix('.next')
     staged.write_text(json.dumps(document))
     os.replace(staged, shared)
-    wait(lambda: app.js('return document.documentElement.dataset.theme') == 'sepia', 'aparência recebida')
+    wait(lambda: json.loads(config.read_text()).get('theme') == initial_theme, 'À Margem aplicar aparência do Entrelinhas')
+    start = time.monotonic()
+    peer_action('appearance')
+    wait(lambda: app.js('return document.documentElement.dataset.theme') == 'sepia', 'tema recebido do À Margem', 1)
+    incoming_ms = round((time.monotonic() - start) * 1000)
+    assert json.loads(shared.read_text())['fontSize'] == 24
     app.key(',', ctrl=True)
     app.click('[data-section=appearance]')
+    start = time.monotonic()
     app.click('[aria-label="Escuro"]')
-    wait(lambda: json.loads(shared.read_text())['theme'] == 'dark', 'publicar tema local')
+    wait(lambda: json.loads(config.read_text())['theme'] == 'dark', 'tema recebido no À Margem', 1)
+    outgoing_ms = round((time.monotonic() - start) * 1000)
+    assert json.loads(shared.read_text())['fontSize'] == 24
+    assert incoming_ms < 1000 and outgoing_ms < 1000, (incoming_ms, outgoing_ms)
     assert json.loads(shared.read_text())['unknownFromPeer'] == {'keep': True}
     app.click('.modal-header button')
-    passed('mudança recebida aplica sem eco; mudança local preserva campos desconhecidos')
+    passed(f'tema do À Margem ao Entrelinhas em {incoming_ms} ms e de volta em {outgoing_ms} ms; tamanho e campo desconhecido preservados')
 
     app.editor('editor.commands.setContent("é".repeat(1201));return true')
     app.click('.companion-send')
@@ -72,16 +93,18 @@ def exercise(app, output, wait, passed):
         assert result.returncode == expected, (len(text),result.returncode)
     passed('À Margem registra a sincronização e confirma os códigos 0, 3 e 2 em sessão isolada')
 
-    incoming=app.config_home.parent/'Nota longa do À Margem.md'
-    content='Nota longa do À Margem.\n'*100
-    incoming.write_text(content)
-    subprocess.run([str(app.application),str(incoming)],env=app.test_environment,timeout=5,check=True)
-    wait(lambda: app.js('return document.querySelectorAll(".tiptap").length') == 2, 'abrir nota recebida')
-    assert app.editor('return editor.getText().length') > 1200
-    subprocess.run([str(app.application),str(incoming)],env=app.test_environment,timeout=5,check=True)
+    result = app.config_home / 'peer-delivery'
+    peer_action('deliver')
+    wait(lambda: result.exists() and result.read_text() == 'opened', 'À Margem confirmar a entrega')
     assert app.js('return document.querySelectorAll(".tiptap").length') == 2
-    assert incoming.read_text()==content
-    passed('nota longa recebida abre inteira e o mesmo caminho não duplica a guia')
+    assert app.editor('return editor.getText().length') > 1200
+    app.editor('editor.commands.insertContent("Edição local.");return true')
+    result.unlink()
+    peer_action('deliver')
+    wait(lambda: result.exists() and result.read_text() == 'opened', 'À Margem confirmar o reenvio')
+    assert app.js('return document.querySelectorAll(".tiptap").length') == 2
+    assert app.editor('return editor.getText().includes("Edição local.")')
+    passed('À Margem confirma a abertura de nota longa e o reenvio preserva a guia editada')
 
     app.click('[aria-label^="Nova guia"]')
     assert app.js('return !!document.querySelector(".tabs .companion-send")')

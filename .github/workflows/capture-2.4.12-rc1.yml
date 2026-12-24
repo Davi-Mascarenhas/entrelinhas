@@ -46,6 +46,7 @@ jobs:
           set -euo pipefail
           a-margem --version
           npm run package
+          python3 scripts/prepare-deb-preview.py
           mkdir -p artifacts/companion-capture/extracted
           dpkg-deb -x src-tauri/target/release/bundle/deb/Entrelinhas_2.4.12-rc.1_amd64.deb artifacts/companion-capture/extracted
           xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & python3 scripts/test-desktop-direct.py --batch companion --binary artifacts/companion-capture/extracted/usr/bin/entrelinhas --screenshots artifacts/companion-capture/screenshots'
@@ -58,3 +59,8 @@ jobs:
             artifacts/companion-capture/desktop-results.json
             artifacts/companion-capture/desktop-driver.log
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrelinhas-linux-amd64
+          path: src-tauri/target/release/bundle/deb/Entrelinhas_2.4.12-rc.1_amd64.deb
+          if-no-files-found: error

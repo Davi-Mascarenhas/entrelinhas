@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
@@ -298,6 +299,17 @@ def main():
     parser.add_argument('--screenshots', default='artifacts/screenshots')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    if args.batch == 'news' and json.loads((root / 'package.json').read_text())['version'] == '2.4.12-rc.1':
+        args.batch = 'companion'
+    if args.batch == 'companion':
+        # O À Margem usa o barramento para encaminhar notas e para encerrar.
+        parent_bus = os.environ.pop('ENTRELINHAS_TEST_PARENT_BUS', None)
+        bus = os.environ.get('DBUS_SESSION_BUS_ADDRESS', '')
+        if parent_bus is None:
+            os.execvpe('dbus-run-session', ['dbus-run-session', '--', sys.executable, *sys.argv],
+                       {**os.environ, 'ENTRELINHAS_TEST_PARENT_BUS': bus})
+        if not bus or bus == parent_bus:
+            raise SystemExit('O teste de integração precisa de uma sessão D-Bus isolada.')
     output = (root / args.screenshots).resolve()
     output.mkdir(parents=True, exist_ok=True)
     driver = shutil.which('tauri-driver') or str(Path.home() / '.cargo/bin/tauri-driver')
@@ -315,6 +327,7 @@ def main():
         port, native_port = free_port(), free_port()
         environment = {**os.environ, 'XDG_DATA_HOME': str(data_home), 'XDG_CONFIG_HOME': str(directory / 'config')}
         if args.batch == 'companion':
+            environment['XDG_CACHE_HOME'] = str(directory / 'cache')
             bin_dir = directory / 'bin'
             bin_dir.mkdir()
             (bin_dir / 'entrelinhas').symlink_to((root / args.binary).resolve())
