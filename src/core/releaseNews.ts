@@ -135,6 +135,28 @@ export const releaseCatalog = [
       },
     ],
   },
+  {
+    version: '2.4.11',
+    pages: [
+      {
+        title: 'Uma nova identidade para suas palavras.',
+        description:
+          'Duas folhas com contornos suaves e um lápis dourado formam o novo ícone do Entrelinhas.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/stable-2.4.11-icon.png',
+      },
+      {
+        platform: 'linux',
+        title: 'Ideias também na área de trabalho.',
+        description:
+          'O À Margem aparece em Sobre como sugestão opcional para fixar notas e lembretes na área de trabalho do Linux/GNOME.',
+        action: 'about',
+        label: 'Ver nas configurações',
+        image: '/news/stable-2.4.11-companion.png',
+      },
+    ],
+  },
 ] as const
 
 // Pré-release tem identidade própria. Nunca é reutilizada como texto da estável.

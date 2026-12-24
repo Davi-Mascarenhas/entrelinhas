@@ -128,5 +128,9 @@ it('mostra a nova identidade em todas as plataformas e o À Margem exclusivament
       'linux',
     ),
   ).toBe(false)
-  expect(releaseNewsFor('2.4.11', '2.4.10', false, 'linux')).toEqual([])
+  const stable = releaseNewsFor('2.4.11', preview, false, 'linux')
+  expect(stable).toHaveLength(2)
+  expect(stable.every((page) => page.release === '2.4.11')).toBe(true)
+  expect(stable.map((page) => page.description).join(' ')).not.toMatch(/prévia|\bRC\b|beta/)
+  expect(releaseNewsFor('2.4.11', preview, false, 'windows')).toHaveLength(1)
 })

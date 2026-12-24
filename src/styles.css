@@ -3643,7 +3643,9 @@ body,
 
 /* Current captures of the actual identity and Linux companion settings. */
 .news-media img[src='/news/icon-2.4.11-rc.1.png'],
-.news-media img[src='/news/companion-2.4.11-rc.1.png'] {
+.news-media img[src='/news/companion-2.4.11-rc.1.png'],
+.news-media img[src='/news/stable-2.4.11-icon.png'],
+.news-media img[src='/news/stable-2.4.11-companion.png'] {
   box-sizing: border-box;
   padding: 0;
   object-fit: contain;

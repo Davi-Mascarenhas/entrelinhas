@@ -1,0 +1,55 @@
+name: Capture 2.4.11 stable news
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: 2
+      GDK_BACKEND: x11
+      WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: linux-stable-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: linux-rc1-
+      - name: Install desktop requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev webkit2gtk-driver build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev xdg-desktop-portal xdg-desktop-portal-gtk zenity desktop-file-utils xvfb xauth dbus-x11 openbox fonts-noto-core fonts-ubuntu
+          rustup update stable --no-self-update
+          rustup default stable
+          npm ci
+          python -m pip install -r scripts/requirements-release.txt
+      - name: Build and capture the stable presentation
+        run: |
+          set -euo pipefail
+          npm run package
+          mkdir -p artifacts/stable-capture/extracted
+          dpkg-deb -x src-tauri/target/release/bundle/deb/Entrelinhas_2.4.11_amd64.deb artifacts/stable-capture/extracted
+          xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & python scripts/test-desktop-direct.py --batch news --binary artifacts/stable-capture/extracted/usr/bin/entrelinhas --screenshots artifacts/stable-capture/screenshots'
+          test -s artifacts/stable-capture/screenshots/identity-icon.png
+          test -s artifacts/stable-capture/screenshots/identity-about.png
+          test -s artifacts/stable-capture/screenshots/identity-news-1.png
+          test -s artifacts/stable-capture/screenshots/identity-news-2.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stable-capture
+          path: artifacts/stable-capture/screenshots
+          if-no-files-found: warn

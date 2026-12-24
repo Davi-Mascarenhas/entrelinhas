@@ -5,7 +5,7 @@ import time
 
 def exercise(app, output, wait, passed):
     version = app.ipc('plugin:app|version')
-    if version == '2.4.11-rc.1':
+    if version in ('2.4.11-rc.1', '2.4.11'):
         from identity_checks import exercise as check_identity
         return check_identity(app, output, wait, passed)
     rect = app.call('/window/rect')

@@ -1,4 +1,4 @@
-"""Verificações focadas da identidade e apresentação da 2.4.11-rc.1."""
+"""Verificações focadas da identidade e apresentação da 2.4.11."""
 import time
 
 
@@ -7,7 +7,7 @@ def exercise(app, output, wait, passed):
     platform = app.ipc('language_bootstrap')['platform']
     linux = platform == 'linux'
     pages = 2 if linux else 1
-    assert version == '2.4.11-rc.1'
+    assert version in ('2.4.11-rc.1', '2.4.11')
     assert app.ipc('load_library')['preferences']['lastSeenRelease'] == version
     assert not app.js('return !!document.querySelector(".whats-new, .companion-app")')
     passed('primeira abertura sem publicidade ou segundo pop-up')
@@ -20,6 +20,8 @@ def exercise(app, output, wait, passed):
 
     def verify_about():
         wait(lambda: app.js('const i=document.querySelector(".about .app-icon");return i&&i.complete&&i.naturalWidth>0'), 'novo ícone local')
+        if not (output/'identity-icon.png').exists():
+            app.screenshot(output/'identity-icon.png')
         assert app.js('return !!document.querySelector(".companion-app")') == linux
         if linux:
             assert app.js('return document.querySelector(".companion-app").innerText.includes("À Margem")')
@@ -49,7 +51,7 @@ def exercise(app, output, wait, passed):
     wait(lambda: app.js('return !!document.querySelector(".whats-new")'), 'novidades após atualização')
     for index in range(pages):
         assert app.js('return document.querySelector(".news-eyebrow").textContent') == f'Etapa {index+1} de {pages}'
-        assert app.js('return !!document.querySelector(".news-preview")')
+        assert app.js('return !!document.querySelector(".news-preview")') == ('-' in version)
         wait(lambda: app.js('const i=document.querySelector(".news-media img");return i&&i.complete&&i.naturalWidth>0'), 'imagem da prévia')
         app.screenshot(output/f'identity-news-{index+1}.png')
         app.click('[data-news-action=about]')
@@ -62,7 +64,7 @@ def exercise(app, output, wait, passed):
             app.click('[data-news-next]')
     app.click('[data-news-next]')
     wait(lambda: app.ipc('load_library')['preferences'].get('lastSeenRelease') == version, 'registrar leitura')
-    passed('atualização exibe a prévia exata e retorno preserva a página em cada plataforma')
+    passed('atualização exibe a versão exata e retorno preserva a página em cada plataforma')
 
     about()
     app.click('[data-news-reopen]')
