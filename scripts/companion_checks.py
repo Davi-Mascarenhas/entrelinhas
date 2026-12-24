@@ -164,9 +164,11 @@ def windows_exercise(app, output, wait, passed):
     seconds = [float(value.strip().removesuffix('s')) for value in durations.split(',')]
     assert max(seconds) == (0 if reduced else 0.24), (reduced, durations)
     wait(lambda: app.js('return !document.querySelector(".app").classList.contains("sidebar-hidden")'), 'abrir navegação')
+    wait(lambda: app.ipc('load_library')['preferences'].get('sidebarVisible') is True, 'gravar abertura da barra')
     app.screenshot(output/'sidebar-open.png')
     app.click('[aria-label="Ocultar navegação"]')
     wait(lambda: app.js('return getComputedStyle(document.querySelector(".sidebar")).visibility') == 'hidden', 'fechar navegação')
+    wait(lambda: app.ipc('load_library')['preferences'].get('sidebarVisible') is False, 'gravar fechamento da barra')
     passed('barra lateral respeita a preferência de movimento do Windows e termina fora do teclado')
     preferences=app.ipc('load_library')['preferences']
     preferences['lastSeenRelease']='2.4.11'
@@ -181,4 +183,6 @@ def windows_exercise(app, output, wait, passed):
     app.click('[data-section=about]')
     app.click('[data-news-reopen]')
     assert app.js('return document.querySelector(".news-eyebrow").textContent') == 'Etapa 1 de 1'
+    app.click('.whats-new .modal-header button')
+    wait(lambda: not app.js('return !!document.querySelector(".whats-new")'), 'fechar apresentação')
     passed('Windows mostra somente a animação nas novidades da prévia')
